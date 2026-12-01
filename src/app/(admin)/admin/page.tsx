@@ -11,17 +11,17 @@ export default async function AdminDashboardPage() {
     perbaikan: 0,
     diterima: 0,
   };
-  let recentPendaftar: Awaited<ReturnType<typeof prisma.pendaftaran.findMany>> =
+  let recentPendaftar: Awaited<ReturnType<typeof prisma.registration.findMany>> =
     [];
 
   try {
     const [total, menunggu, perbaikan, diterima, recent] = await Promise.all([
-      prisma.pendaftaran.count(),
-      prisma.pendaftaran.count({ where: { status: "MENUNGGU_VERIFIKASI" } }),
-      prisma.pendaftaran.count({ where: { status: "PERLU_PERBAIKAN" } }),
-      prisma.pendaftaran.count({ where: { status: "DITERIMA" } }),
-      prisma.pendaftaran.findMany({
-        take: 5,
+      prisma.registration.count(),
+      prisma.registration.count({ where: { status: "MENUNGGU_VERIFIKASI" } }),
+      prisma.registration.count({ where: { status: "PERLU_PERBAIKAN" } }),
+      prisma.registration.count({ where: { status: "DITERIMA" } }),
+      prisma.registration.findMany({
+        take: 6,
         orderBy: { createdAt: "desc" },
       }),
     ]);
@@ -29,7 +29,7 @@ export default async function AdminDashboardPage() {
     stats = { total, menunggu, perbaikan, diterima };
     recentPendaftar = recent;
   } catch {
-    // Fallback jika database belum dijalankan
+    // Fallback jika database belum terkoneksi
   }
 
   const cards = [
@@ -37,36 +37,37 @@ export default async function AdminDashboardPage() {
       label: "Total Pendaftar",
       value: stats.total,
       icon: Users,
-      accent: "text-blue-600 bg-sky-50",
+      accent: "border-slate-200 bg-slate-50 text-blue-900",
     },
     {
       label: "Menunggu Verifikasi",
       value: stats.menunggu,
       icon: Clock,
-      accent: "text-blue-600 bg-sky-50",
+      accent: "border-blue-200 bg-blue-50 text-blue-700",
     },
     {
-      label: "Perlu Perbaikan",
+      label: "Perlu Revisi",
       value: stats.perbaikan,
       icon: FileWarning,
-      accent: "text-amber-600 bg-amber-50",
+      accent: "border-amber-200 bg-amber-50 text-amber-700",
     },
     {
       label: "Siswa Diterima",
       value: stats.diterima,
       icon: CheckCircle2,
-      accent: "text-emerald-600 bg-emerald-50",
+      accent: "border-emerald-200 bg-emerald-50 text-emerald-700",
     },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-sky-100 bg-white p-6 shadow-xs">
-        <h1 className="text-xl font-bold text-slate-900">
-          Dashboard Panitia SPMB
+      <div className="rounded-lg border border-slate-200 bg-white p-6">
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          Dasbor Operasional Tata Usaha SPMB
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Ringkasan data penerimaan murid baru SD My Dolphin Christian School.
+          Ringkasan pendaftaran calon siswa baru SD My Dolphin Christian School
+          Bandar Lampung.
         </p>
       </div>
 
@@ -76,19 +77,19 @@ export default async function AdminDashboardPage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-sky-100 bg-white p-5 shadow-xs"
+              className="rounded-lg border border-slate-200 bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-500">
                   {card.label}
                 </span>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.accent}`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-md border ${card.accent}`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-slate-900">
+              <p className="mt-3 text-2xl font-bold text-slate-900 tabular-nums">
                 {card.value}
               </p>
             </div>
@@ -96,16 +97,16 @@ export default async function AdminDashboardPage() {
         })}
       </div>
 
-      <div className="rounded-2xl border border-sky-100 bg-white p-6 shadow-xs">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-6">
+        <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
+          <h2 className="text-base font-semibold text-blue-900">
             Pendaftar Terbaru
           </h2>
           <Link href="/admin/pendaftar">
             <Button
               variant="outline"
               size="sm"
-              className="border-sky-200 text-blue-700 hover:bg-sky-50"
+              className="border-slate-200 bg-white text-blue-900 hover:bg-slate-50"
             >
               Lihat Semua
             </Button>
@@ -117,7 +118,7 @@ export default async function AdminDashboardPage() {
             Belum ada data pendaftar masuk.
           </p>
         ) : (
-          <div className="divide-y divide-sky-100">
+          <div className="divide-y divide-slate-200">
             {recentPendaftar.map((item) => (
               <div
                 key={item.id}
@@ -127,8 +128,11 @@ export default async function AdminDashboardPage() {
                   <p className="font-medium text-slate-900">
                     {item.namaLengkap}
                   </p>
-                  <p className="text-xs text-slate-500">
-                    {item.noPendaftaran} • WA: {item.noWhatsappOrtu}
+                  <p className="text-xs text-slate-500 tabular-nums">
+                    <span className="font-mono font-medium text-blue-700">
+                      {item.registrationCode}
+                    </span>{" "}
+                    • WA: {item.noWhatsappOrtu}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -136,10 +140,10 @@ export default async function AdminDashboardPage() {
                   <Link href={`/admin/pendaftar/${item.id}`}>
                     <Button
                       size="sm"
-                      variant="ghost"
-                      className="text-blue-600 hover:bg-sky-50"
+                      variant="outline"
+                      className="border-slate-200 bg-white text-blue-900 hover:bg-slate-50"
                     >
-                      Detail
+                      Periksa
                     </Button>
                   </Link>
                 </div>

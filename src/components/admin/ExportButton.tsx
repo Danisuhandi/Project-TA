@@ -17,9 +17,9 @@ export function ExportButton({ rows }: ExportButtonProps) {
       type="button"
       onClick={() => downloadPendaftarExcelClient(rows)}
       disabled={rows.length === 0}
-      className="bg-blue-600 text-white hover:bg-blue-700"
+      className="bg-blue-900 text-white hover:bg-blue-800"
     >
-      <Download className="mr-2 h-4 w-4" />
+      <Download className="mr-2 h-4 w-4" strokeWidth={1.75} />
       Export Excel (.xlsx)
     </Button>
   );

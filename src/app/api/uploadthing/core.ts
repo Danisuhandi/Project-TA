@@ -1,5 +1,4 @@
 import { createUploadthing, type FileRouter } from "uploadthing/next";
-import { auth } from "@/lib/auth";
 
 const f = createUploadthing();
 
@@ -9,15 +8,11 @@ export const ourFileRouter = {
     pdf: { maxFileSize: "4MB", maxFileCount: 1 },
   })
     .middleware(async () => {
-      const session = await auth();
-      if (!session?.user) {
-        throw new Error("Unauthorized");
-      }
-      return { userId: session.user.id };
+      // Portal pendaftaran orang tua terbuka tanpa login
+      return { uploadedAt: Date.now() };
     })
-    .onUploadComplete(async ({ metadata, file }) => {
+    .onUploadComplete(async ({ file }) => {
       return {
-        uploadedBy: metadata.userId,
         fileUrl: file.ufsUrl,
         fileName: file.name,
       };

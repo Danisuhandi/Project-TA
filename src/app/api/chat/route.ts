@@ -10,16 +10,15 @@ export async function POST(req: Request) {
     const messages = body.messages ?? [];
 
     let knowledgeList = [] as Awaited<
-      ReturnType<typeof prisma.chatbotKnowledge.findMany>
+      ReturnType<typeof prisma.knowledgeBase.findMany>
     >;
 
     try {
-      knowledgeList = await prisma.chatbotKnowledge.findMany({
+      knowledgeList = await prisma.knowledgeBase.findMany({
         where: { isActive: true },
         orderBy: { updatedAt: "desc" },
       });
     } catch {
-      // Fallback jika database belum terkoneksi saat pengembangan awal
       knowledgeList = [];
     }
 

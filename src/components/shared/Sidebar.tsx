@@ -4,10 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bot,
-  ClipboardCheck,
   FileSpreadsheet,
-  FileText,
-  Home,
   LayoutDashboard,
   Users,
 } from "lucide-react";
@@ -16,21 +13,11 @@ import { cn } from "@/lib/utils";
 export interface SidebarItem {
   label: string;
   href: string;
-  icon:
-    | "home"
-    | "dashboard"
-    | "biodata"
-    | "berkas"
-    | "users"
-    | "chatbot"
-    | "laporan";
+  icon: "dashboard" | "users" | "chatbot" | "laporan";
 }
 
 const iconMap = {
-  home: Home,
   dashboard: LayoutDashboard,
-  biodata: ClipboardCheck,
-  berkas: FileText,
   users: Users,
   chatbot: Bot,
   laporan: FileSpreadsheet,
@@ -45,9 +32,9 @@ export function Sidebar({ title, items }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-full shrink-0 border-b border-sky-100 bg-white lg:min-h-[calc(100vh-4rem)] lg:w-64 lg:border-b-0 lg:border-r">
+    <aside className="w-full shrink-0 border-b border-slate-200 bg-white lg:min-h-[calc(100vh-6.25rem)] lg:w-64 lg:border-b-0 lg:border-r print:hidden">
       <div className="p-4">
-        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-blue-600">
+        <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           {title}
         </p>
         <nav className="flex flex-row gap-1 overflow-x-auto lg:flex-col">
@@ -55,8 +42,8 @@ export function Sidebar({ title, items }: SidebarProps) {
             const Icon = iconMap[item.icon];
             const isActive =
               pathname === item.href ||
-              (item.href !== "/dashboard" &&
-                item.href !== "/admin" &&
+              (item.href !== "/admin" &&
+                item.href !== "/kepala-sekolah" &&
                 pathname.startsWith(item.href));
 
             return (
@@ -64,13 +51,13 @@ export function Sidebar({ title, items }: SidebarProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 hover:bg-sky-50 hover:text-blue-700"
+                    ? "bg-blue-900 text-white"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-blue-900"
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{item.label}</span>
               </Link>
             );

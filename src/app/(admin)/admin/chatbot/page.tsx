@@ -9,12 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default async function AdminChatbotPage() {
-  let knowledgeList: Awaited<
-    ReturnType<typeof prisma.chatbotKnowledge.findMany>
-  > = [];
+  let knowledgeList: Awaited<ReturnType<typeof prisma.knowledgeBase.findMany>> =
+    [];
 
   try {
-    knowledgeList = await prisma.chatbotKnowledge.findMany({
+    knowledgeList = await prisma.knowledgeBase.findMany({
       orderBy: { createdAt: "desc" },
     });
   } catch {
@@ -23,13 +22,13 @@ export default async function AdminChatbotPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-sky-100 bg-white p-6 shadow-xs">
-        <h1 className="text-xl font-bold text-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-6">
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">
           Manajemen Basis Pengetahuan Chatbot AI
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Kelola informasi resmi sekolah yang digunakan oleh Gemini AI saat
-          menjawab pertanyaan calon wali murid.
+          menjawab pertanyaan orang tua calon siswa.
         </p>
       </div>
 
@@ -37,18 +36,21 @@ export default async function AdminChatbotPage() {
 
       <div className="space-y-3">
         {knowledgeList.length === 0 ? (
-          <div className="rounded-2xl border border-sky-100 bg-white p-8 text-center text-sm text-slate-500">
+          <div className="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
             Belum ada data basis pengetahuan chatbot.
           </div>
         ) : (
           knowledgeList.map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-xs"
+              className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-slate-200 bg-white p-5"
             >
               <div className="max-w-2xl space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <Badge className="bg-sky-100 text-blue-700 hover:bg-sky-100">
+                  <Badge
+                    variant="outline"
+                    className="border-blue-200 bg-blue-50 text-blue-900"
+                  >
                     {item.kategori}
                   </Badge>
                   <Badge
@@ -79,7 +81,7 @@ export default async function AdminChatbotPage() {
                     type="submit"
                     variant="outline"
                     size="sm"
-                    className="border-sky-200 text-blue-700 hover:bg-sky-50"
+                    className="border-slate-200 bg-white text-blue-900 hover:bg-slate-50"
                   >
                     {item.isActive ? "Nonaktifkan" : "Aktifkan"}
                   </Button>
@@ -97,7 +99,7 @@ export default async function AdminChatbotPage() {
                     size="sm"
                     className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" strokeWidth={1.75} />
                   </Button>
                 </form>
               </div>

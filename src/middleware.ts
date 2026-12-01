@@ -33,10 +33,10 @@ export default auth((req) => {
   const { pathname } = req.nextUrl;
   const session = req.auth;
 
-  const isWaliMuridRoute = pathname.startsWith("/dashboard");
   const isAdminRoute = pathname.startsWith("/admin");
+  const isKepsekRoute = pathname.startsWith("/kepala-sekolah");
 
-  if (!session && (isWaliMuridRoute || isAdminRoute)) {
+  if (!session && (isAdminRoute || isKepsekRoute)) {
     const loginUrl = new URL("/login", req.nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
@@ -44,15 +44,17 @@ export default auth((req) => {
 
   if (session && pathname === "/login") {
     const redirectPath =
-      session.user.role === "ADMIN" ? "/admin" : "/dashboard";
+      session.user.role === "KEPALA_SEKOLAH" ? "/kepala-sekolah" : "/admin";
     return NextResponse.redirect(new URL(redirectPath, req.nextUrl.origin));
   }
 
   if (session && isAdminRoute && session.user.role !== "ADMIN") {
-    return NextResponse.redirect(new URL("/dashboard", req.nextUrl.origin));
+    return NextResponse.redirect(
+      new URL("/kepala-sekolah", req.nextUrl.origin)
+    );
   }
 
-  if (session && isWaliMuridRoute && session.user.role === "ADMIN") {
+  if (session && isKepsekRoute && session.user.role !== "KEPALA_SEKOLAH") {
     return NextResponse.redirect(new URL("/admin", req.nextUrl.origin));
   }
 
@@ -60,5 +62,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/kepala-sekolah/:path*", "/login"],
 };

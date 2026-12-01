@@ -22,11 +22,12 @@ export async function createKnowledgeAction(
     };
   }
 
-  await prisma.chatbotKnowledge.create({
+  await prisma.knowledgeBase.create({
     data: parsed.data,
   });
 
   revalidatePath("/admin/chatbot");
+  revalidatePath("/kepala-sekolah");
 
   return {
     success: true,
@@ -43,12 +44,13 @@ export async function toggleKnowledgeAction(
     return { success: false, message: "Akses ditolak." };
   }
 
-  await prisma.chatbotKnowledge.update({
+  await prisma.knowledgeBase.update({
     where: { id },
     data: { isActive },
   });
 
   revalidatePath("/admin/chatbot");
+  revalidatePath("/kepala-sekolah");
 
   return {
     success: true,
@@ -62,11 +64,12 @@ export async function deleteKnowledgeAction(id: string): Promise<ActionResult> {
     return { success: false, message: "Akses ditolak." };
   }
 
-  await prisma.chatbotKnowledge.delete({
+  await prisma.knowledgeBase.delete({
     where: { id },
   });
 
   revalidatePath("/admin/chatbot");
+  revalidatePath("/kepala-sekolah");
 
   return {
     success: true,

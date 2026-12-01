@@ -12,11 +12,11 @@ import {
 } from "@/components/ui/table";
 
 export default async function AdminLaporanPage() {
-  let pendaftarList: Awaited<ReturnType<typeof prisma.pendaftaran.findMany>> =
+  let pendaftarList: Awaited<ReturnType<typeof prisma.registration.findMany>> =
     [];
 
   try {
-    pendaftarList = await prisma.pendaftaran.findMany({
+    pendaftarList = await prisma.registration.findMany({
       orderBy: { createdAt: "desc" },
     });
   } catch {
@@ -24,7 +24,7 @@ export default async function AdminLaporanPage() {
   }
 
   const exportRows: ExportPendaftarRow[] = pendaftarList.map((item) => ({
-    "No. Pendaftaran": item.noPendaftaran,
+    "Kode Pendaftaran": item.registrationCode,
     "Nama Lengkap": item.namaLengkap,
     NIK: item.nik,
     "Tempat, Tanggal Lahir": `${item.tempatLahir}, ${new Date(
@@ -36,16 +36,17 @@ export default async function AdminLaporanPage() {
     "Nama Ibu": item.namaIbu,
     "No. WhatsApp": item.noWhatsappOrtu,
     "Asal TK": item.asalTk ?? "-",
+    "Tahun Ajaran": item.tahunAjaran,
     "Status Pendaftaran": item.status,
-    "Catatan Admin": item.catatanAdmin ?? "-",
+    "Catatan Tata Usaha": item.catatanAdmin ?? "-",
   }));
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-100 bg-white p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-6">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">
-            Laporan & Export Data Pendaftar
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            Laporan & Ekspor Data Pendaftar
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             Unduh rekapitulasi seluruh calon siswa baru dalam format Excel
@@ -55,14 +56,15 @@ export default async function AdminLaporanPage() {
         <ExportButton rows={exportRows} />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         <Table>
-          <TableHeader className="bg-sky-50/70">
+          <TableHeader className="bg-slate-50">
             <TableRow>
-              <TableHead>No. Pendaftaran</TableHead>
+              <TableHead>Kode Pendaftaran</TableHead>
               <TableHead>Nama Lengkap</TableHead>
               <TableHead>NIK</TableHead>
               <TableHead>Orang Tua</TableHead>
+              <TableHead>No. WhatsApp</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -70,7 +72,7 @@ export default async function AdminLaporanPage() {
             {pendaftarList.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={5}
+                  colSpan={6}
                   className="py-8 text-center text-sm text-slate-500"
                 >
                   Belum ada data laporan untuk ditampilkan.
@@ -79,13 +81,20 @@ export default async function AdminLaporanPage() {
             ) : (
               pendaftarList.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="font-medium text-blue-700">
-                    {item.noPendaftaran}
+                  <TableCell className="font-mono font-semibold text-blue-900 tabular-nums">
+                    {item.registrationCode}
                   </TableCell>
-                  <TableCell>{item.namaLengkap}</TableCell>
-                  <TableCell>{item.nik}</TableCell>
-                  <TableCell>
+                  <TableCell className="font-medium text-slate-900">
+                    {item.namaLengkap}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs text-slate-600 tabular-nums">
+                    {item.nik}
+                  </TableCell>
+                  <TableCell className="text-sm text-slate-700">
                     {item.namaAyah} / {item.namaIbu}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs text-slate-600 tabular-nums">
+                    {item.noWhatsappOrtu}
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={item.status} />

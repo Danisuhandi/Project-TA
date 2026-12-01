@@ -1,10 +1,10 @@
 import type {
   Berkas,
-  ChatbotKnowledge,
   JenisBerkas,
   JenisKelamin,
-  NotifikasiLog,
-  Pendaftaran,
+  KnowledgeBase,
+  NotificationLog,
+  Registration,
   Role,
   StatusBerkas,
   StatusPendaftaran,
@@ -13,21 +13,20 @@ import type {
 
 export type {
   Berkas,
-  ChatbotKnowledge,
   JenisBerkas,
   JenisKelamin,
-  NotifikasiLog,
-  Pendaftaran,
+  KnowledgeBase,
+  NotificationLog,
+  Registration,
   Role,
   StatusBerkas,
   StatusPendaftaran,
   User,
 };
 
-export interface PendaftaranWithRelations extends Pendaftaran {
-  user?: Pick<User, "id" | "name" | "email" | "noWhatsapp">;
+export interface RegistrationWithRelations extends Registration {
   berkas: Berkas[];
-  notifikasiLog?: NotifikasiLog[];
+  notificationLogs?: NotificationLog[];
 }
 
 export interface ActionResult<T = unknown> {

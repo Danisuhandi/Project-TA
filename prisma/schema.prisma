@@ -8,11 +8,10 @@ datasource db {
 
 enum Role {
   ADMIN
-  WALI_MURID
+  KEPALA_SEKOLAH
 }
 
 enum StatusPendaftaran {
-  DRAFT
   MENUNGGU_VERIFIKASI
   PERLU_PERBAIKAN
   DITERIMA
@@ -35,66 +34,64 @@ enum JenisBerkas {
 enum StatusBerkas {
   MENUNGGU
   VALID
-  TIDAK_VALID
+  REVISI
 }
 
 model User {
-  id          String       @id @default(cuid())
-  name        String
-  email       String       @unique
-  password    String
-  noWhatsapp  String?
-  role        Role         @default(WALI_MURID)
-  pendaftaran Pendaftaran?
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  password   String
+  noWhatsapp String?
+  role       Role     @default(ADMIN)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
-model Pendaftaran {
-  id             String            @id @default(cuid())
-  noPendaftaran  String            @unique
-  userId         String            @unique
-  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  namaLengkap    String
-  namaPanggilan  String?
-  nik            String            @unique
-  tempatLahir    String
-  tanggalLahir   DateTime
-  jenisKelamin   JenisKelamin
-  agama          String            @default("Kristen")
-  anakKe         Int?
-  alamat         String
-  namaAyah       String
-  pekerjaanAyah  String?
-  namaIbu        String
-  pekerjaanIbu   String?
-  noWhatsappOrtu String
-  asalTk         String?
-  tahunAjaran    String            @default("2026/2027")
-  status         StatusPendaftaran @default(DRAFT)
-  catatanAdmin   String?
-  berkas         Berkas[]
-  notifikasiLog  NotifikasiLog[]
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
+model Registration {
+  id               String            @id @default(cuid())
+  registrationCode String            @unique
+  accessPin        String
+  namaLengkap      String
+  namaPanggilan    String?
+  nik              String            @unique
+  tempatLahir      String
+  tanggalLahir     DateTime
+  jenisKelamin     JenisKelamin
+  agama            String            @default("Kristen")
+  anakKe           Int?
+  alamat           String
+  namaAyah         String
+  pekerjaanAyah    String?
+  namaIbu          String
+  pekerjaanIbu     String?
+  noWhatsappOrtu   String
+  asalTk           String?
+  tahunAjaran      String            @default("2027/2028")
+  status           StatusPendaftaran @default(MENUNGGU_VERIFIKASI)
+  catatanAdmin     String?
+  berkas           Berkas[]
+  notificationLogs NotificationLog[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 }
 
 model Berkas {
-  id            String       @id @default(cuid())
-  pendaftaranId String
-  pendaftaran   Pendaftaran  @relation(fields: [pendaftaranId], references: [id], onDelete: Cascade)
-  jenisBerkas   JenisBerkas
-  fileName      String
-  fileUrl       String
-  status        StatusBerkas @default(MENUNGGU)
-  catatan       String?
-  uploadedAt    DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
+  id             String       @id @default(cuid())
+  registrationId String
+  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  jenisBerkas    JenisBerkas
+  fileName       String
+  fileUrl        String
+  status         StatusBerkas @default(MENUNGGU)
+  catatan        String?
+  uploadedAt     DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 
-  @@unique([pendaftaranId, jenisBerkas])
+  @@unique([registrationId, jenisBerkas])
 }
 
-model ChatbotKnowledge {
+model KnowledgeBase {
   id        String   @id @default(cuid())
   judul     String
   kategori  String
@@ -104,13 +101,13 @@ model ChatbotKnowledge {
   updatedAt DateTime @updatedAt
 }
 
-model NotifikasiLog {
-  id            String       @id @default(cuid())
-  pendaftaranId String?
-  pendaftaran   Pendaftaran? @relation(fields: [pendaftaranId], references: [id], onDelete: SetNull)
-  noTujuan      String
-  pesan         String
-  statusKirim   String
-  provider      String       @default("FONNTE")
-  createdAt     DateTime     @default(now())
+model NotificationLog {
+  id             String        @id @default(cuid())
+  registrationId String?
+  registration   Registration? @relation(fields: [registrationId], references: [id], onDelete: SetNull)
+  noTujuan       String
+  pesan          String
+  statusKirim    String
+  provider       String        @default("FONNTE")
+  createdAt      DateTime      @default(now())
 }

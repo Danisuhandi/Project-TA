@@ -39,21 +39,21 @@ export function KnowledgeForm() {
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className="space-y-4 rounded-2xl border border-sky-100 bg-white p-6 shadow-xs"
+      className="space-y-4 rounded-lg border border-slate-200 bg-white p-6"
     >
-      <h3 className="text-base font-semibold text-blue-700">
+      <h3 className="border-b border-slate-200 pb-3 text-base font-semibold text-blue-900">
         Tambah Basis Pengetahuan Chatbot AI
       </h3>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">
             Judul Informasi
           </label>
           <Input
             {...form.register("judul")}
-            placeholder="Contoh: Jadwal Pendaftaran Gelombang 1"
-            className="border-sky-200"
+            placeholder="Contoh: Jadwal Pendaftaran Gelombang I"
+            className="border-slate-200 focus-visible:ring-blue-700"
           />
           {form.formState.errors.judul ? (
             <p className="mt-1 text-xs text-rose-600">
@@ -63,12 +63,12 @@ export function KnowledgeForm() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">
             Kategori
           </label>
           <select
             {...form.register("kategori")}
-            className="flex h-9 w-full rounded-md border border-sky-200 bg-white px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="flex h-9 w-full rounded-md border border-slate-200 bg-white px-3 py-1 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
           >
             <option value="Persyaratan">Persyaratan</option>
             <option value="Jadwal">Jadwal</option>
@@ -80,14 +80,14 @@ export function KnowledgeForm() {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700">
+        <label className="mb-1.5 block text-sm font-medium text-slate-700">
           Detail Konten Pengetahuan
         </label>
         <textarea
           {...form.register("konten")}
           rows={4}
           placeholder="Tuliskan informasi lengkap yang akan dijadikan referensi jawaban oleh Gemini AI..."
-          className="w-full rounded-md border border-sky-200 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
         />
         {form.formState.errors.konten ? (
           <p className="mt-1 text-xs text-rose-600">
@@ -97,7 +97,7 @@ export function KnowledgeForm() {
       </div>
 
       {feedback ? (
-        <p className="rounded-lg bg-sky-50 px-3 py-2 text-xs font-medium text-blue-700">
+        <p className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-900">
           {feedback}
         </p>
       ) : null}
@@ -105,12 +105,12 @@ export function KnowledgeForm() {
       <Button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="bg-blue-600 text-white hover:bg-blue-700"
+        className="bg-blue-900 text-white hover:bg-blue-800"
       >
         {form.formState.isSubmitting ? (
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" strokeWidth={1.75} />
         ) : (
-          <Plus className="mr-2 h-4 w-4" />
+          <Plus className="mr-2 h-4 w-4" strokeWidth={1.75} />
         )}
         Tambah Knowledge
       </Button>

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SPMB SD My Dolphin Christian School",
+  title: "SPMB SD My Dolphin Christian School | Bandar Lampung",
   description:
-    "Smart Student Admission System Berbasis Web dengan Integrasi Chatbot AI dan Notifikasi Otomatis pada SD My Dolphin Christian School",
+    "Sistem Penerimaan Murid Baru (SPMB) Resmi SD My Dolphin Christian School Bandar Lampung dengan verifikasi dokumen terpadu dan notifikasi WhatsApp.",
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-sky-50 text-slate-800 flex flex-col">
+      <body className="flex min-h-full flex-col bg-white text-slate-900">
         {children}
       </body>
     </html>

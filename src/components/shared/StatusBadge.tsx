@@ -8,37 +8,33 @@ const statusConfig: Record<
   CombinedStatus,
   { label: string; className: string }
 > = {
-  DRAFT: {
-    label: "Draft",
-    className: "bg-slate-100 text-slate-700 border-slate-200",
-  },
   MENUNGGU_VERIFIKASI: {
     label: "Menunggu Verifikasi",
-    className: "bg-sky-100 text-blue-700 border-sky-200",
+    className: "border-blue-200 bg-blue-50 text-blue-800",
   },
   PERLU_PERBAIKAN: {
-    label: "Perlu Perbaikan",
-    className: "bg-amber-100 text-amber-800 border-amber-200",
+    label: "Perlu Revisi",
+    className: "border-amber-200 bg-amber-50 text-amber-800",
   },
   DITERIMA: {
     label: "Diterima",
-    className: "bg-emerald-100 text-emerald-800 border-emerald-200",
+    className: "border-emerald-200 bg-emerald-50 text-emerald-800",
   },
   DITOLAK: {
-    label: "Tidak Diterima",
-    className: "bg-rose-100 text-rose-800 border-rose-200",
+    label: "Belum Diterima",
+    className: "border-rose-200 bg-rose-50 text-rose-800",
   },
   MENUNGGU: {
     label: "Menunggu Review",
-    className: "bg-sky-100 text-blue-700 border-sky-200",
+    className: "border-slate-200 bg-slate-100 text-slate-700",
   },
   VALID: {
     label: "Valid",
-    className: "bg-emerald-100 text-emerald-800 border-emerald-200",
+    className: "border-emerald-200 bg-emerald-50 text-emerald-800",
   },
-  TIDAK_VALID: {
-    label: "Tidak Valid",
-    className: "bg-rose-100 text-rose-800 border-rose-200",
+  REVISI: {
+    label: "Revisi",
+    className: "border-amber-200 bg-amber-50 text-amber-800",
   },
 };
 
@@ -47,7 +43,7 @@ export function StatusBadge({ status }: { status: CombinedStatus }) {
   return (
     <Badge
       variant="outline"
-      className={cn("font-medium", config.className)}
+      className={cn("rounded-md font-medium", config.className)}
     >
       {config.label}
     </Badge>

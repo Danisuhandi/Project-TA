@@ -1,7 +1,7 @@
 import * as XLSX from "xlsx";
 
 export interface ExportPendaftarRow {
-  "No. Pendaftaran": string;
+  "Kode Pendaftaran": string;
   "Nama Lengkap": string;
   NIK: string;
   "Tempat, Tanggal Lahir": string;
@@ -10,8 +10,9 @@ export interface ExportPendaftarRow {
   "Nama Ibu": string;
   "No. WhatsApp": string;
   "Asal TK": string;
+  "Tahun Ajaran": string;
   "Status Pendaftaran": string;
-  "Catatan Admin": string;
+  "Catatan Tata Usaha": string;
 }
 
 export function buildPendaftarExcelBuffer(rows: ExportPendaftarRow[]): Uint8Array {

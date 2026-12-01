@@ -12,14 +12,17 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const adminPassword = await bcrypt.hash("admin123", 10);
-  const waliPassword = await bcrypt.hash("wali123", 10);
+  const kepsekPassword = await bcrypt.hash("kepsek123", 10);
 
   await prisma.user.upsert({
-    where: { email: "admin@mydolphin.sch.id" },
-    update: {},
+    where: { email: "admin@sdmydolphin.sch.id" },
+    update: {
+      name: "Staf Tata Usaha SPMB",
+      role: "ADMIN",
+    },
     create: {
-      name: "Panitia SPMB My Dolphin",
-      email: "admin@mydolphin.sch.id",
+      name: "Staf Tata Usaha SPMB",
+      email: "admin@sdmydolphin.sch.id",
       password: adminPassword,
       noWhatsapp: "081200000001",
       role: "ADMIN",
@@ -27,40 +30,43 @@ async function main() {
   });
 
   await prisma.user.upsert({
-    where: { email: "wali@mydolphin.sch.id" },
-    update: {},
+    where: { email: "kepsek@sdmydolphin.sch.id" },
+    update: {
+      name: "Kepala Sekolah SD My Dolphin",
+      role: "KEPALA_SEKOLAH",
+    },
     create: {
-      name: "Budi Santoso (Wali Murid)",
-      email: "wali@mydolphin.sch.id",
-      password: waliPassword,
+      name: "Kepala Sekolah SD My Dolphin",
+      email: "kepsek@sdmydolphin.sch.id",
+      password: kepsekPassword,
       noWhatsapp: "081200000002",
-      role: "WALI_MURID",
+      role: "KEPALA_SEKOLAH",
     },
   });
 
-  const existingKnowledge = await prisma.chatbotKnowledge.count();
+  const existingKnowledge = await prisma.knowledgeBase.count();
   if (existingKnowledge === 0) {
-    await prisma.chatbotKnowledge.createMany({
+    await prisma.knowledgeBase.createMany({
       data: [
         {
           judul: "Persyaratan Berkas Pendaftaran",
           kategori: "Persyaratan",
           konten:
-            "Calon siswa kelas 1 SD minimal berusia 6 tahun per 1 Juli tahun ajaran berjalan. Berkas yang wajib diunggah: Akta Kelahiran, Kartu Keluarga, Pas Foto 3x4, KTP Orang Tua, dan Surat Keterangan dari TK/PAUD (jika ada).",
+            "Calon siswa kelas 1 SD minimal berusia 6 tahun per 1 Juli tahun ajaran berjalan. Berkas wajib yang diunggah saat pendaftaran: Akta Kelahiran, Kartu Keluarga (KK), KTP Orang Tua, dan Pas Foto berwarna 3x4 (format JPG/PNG/PDF maksimal 4MB). Surat Keterangan TK/PAUD bersifat opsional.",
           isActive: true,
         },
         {
           judul: "Alur Pendaftaran Online SPMB",
           kategori: "Umum",
           konten:
-            "1) Buat akun wali murid melalui halaman Login/Daftar. 2) Isi biodata calon siswa dan orang tua. 3) Unggah seluruh berkas persyaratan. 4) Ajukan pendaftaran untuk verifikasi panitia. 5) Pantau notifikasi WhatsApp otomatis terkait hasil verifikasi.",
+            "Orang tua tidak perlu membuat akun. 1) Buka halaman utama portal SPMB dan isi Tab Formulir Pendaftaran Baru beserta unggah 4 berkas wajib. 2) Setelah dikirim, sistem memberikan Kode Pendaftaran dan PIN 6 Digit yang juga dikirim ke WhatsApp orang tua. 3) Tata Usaha memverifikasi data dan berkas. 4) Gunakan Tab Cek Status & Revisi Berkas dengan Kode Pendaftaran dan PIN untuk memantau status atau mengunggah ulang berkas berstatus REVISI.",
           isActive: true,
         },
         {
-          judul: "Jadwal Pendaftaran Tahun Ajaran 2026/2027",
+          judul: "Jadwal Pendaftaran Tahun Ajaran 2027/2028",
           kategori: "Jadwal",
           konten:
-            "Gelombang 1 dibuka bulan Oktober - Desember. Gelombang 2 dibuka bulan Januari - Maret. Observasi kesiapan belajar dan wawancara orang tua dijadwalkan setelah berkas dinyatakan valid oleh panitia.",
+            "Gelombang I dibuka bulan Oktober - Desember. Gelombang II dibuka bulan Januari - Maret. Observasi kesiapan belajar dan wawancara orang tua dijadwalkan oleh Tata Usaha setelah seluruh berkas dinyatakan VALID.",
           isActive: true,
         },
       ],

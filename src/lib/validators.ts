@@ -5,15 +5,24 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Password minimal 6 karakter"),
 });
 
-export const registerSchema = z.object({
-  name: z.string().min(3, "Nama lengkap minimal 3 karakter"),
-  email: z.string().email("Format email tidak valid"),
-  noWhatsapp: z
-    .string()
-    .min(10, "Nomor WhatsApp minimal 10 digit")
-    .regex(/^[0-9+]+$/, "Nomor WhatsApp hanya boleh berisi angka"),
-  password: z.string().min(6, "Password minimal 6 karakter"),
+export const berkasItemSchema = z.object({
+  jenisBerkas: z.enum([
+    "AKTA_KELAHIRAN",
+    "KARTU_KELUARGA",
+    "PAS_FOTO",
+    "KTP_ORANG_TUA",
+    "SURAT_KETERANGAN_TK",
+  ]),
+  fileName: z.string().min(1, "Nama file wajib ada"),
+  fileUrl: z.string().url("URL berkas tidak valid"),
 });
+
+export const REQUIRED_BERKAS_TYPES = [
+  "AKTA_KELAHIRAN",
+  "KARTU_KELUARGA",
+  "KTP_ORANG_TUA",
+  "PAS_FOTO",
+] as const;
 
 export const biodataSchema = z.object({
   namaLengkap: z.string().min(3, "Nama lengkap calon siswa wajib diisi"),
@@ -39,10 +48,47 @@ export const biodataSchema = z.object({
   asalTk: z.string().optional(),
 });
 
+export const publicRegistrationSchema = biodataSchema.extend({
+  berkas: z
+    .array(berkasItemSchema)
+    .refine(
+      (items) =>
+        REQUIRED_BERKAS_TYPES.every((reqType) =>
+          items.some((item) => item.jenisBerkas === reqType)
+        ),
+      {
+        message:
+          "Keempat berkas wajib (Akta Kelahiran, Kartu Keluarga, KTP Orang Tua, dan Pas Foto) harus diunggah.",
+      }
+    ),
+});
+
+export const checkStatusSchema = z.object({
+  registrationCode: z
+    .string()
+    .trim()
+    .min(5, "Masukkan Kode Pendaftaran yang valid"),
+  accessPin: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{6}$/, "PIN akses harus berupa 6 digit angka"),
+});
+
 export const verifikasiSchema = z.object({
-  pendaftaranId: z.string().min(1),
-  status: z.enum(["MENUNGGU_VERIFIKASI", "PERLU_PERBAIKAN", "DITERIMA", "DITOLAK"]),
+  registrationId: z.string().min(1),
+  status: z.enum([
+    "MENUNGGU_VERIFIKASI",
+    "PERLU_PERBAIKAN",
+    "DITERIMA",
+    "DITOLAK",
+  ]),
   catatanAdmin: z.string().optional(),
+});
+
+export const verifikasiBerkasSchema = z.object({
+  berkasId: z.string().min(1),
+  status: z.enum(["MENUNGGU", "VALID", "REVISI"]),
+  catatan: z.string().optional(),
 });
 
 export const knowledgeSchema = z.object({
@@ -53,7 +99,10 @@ export const knowledgeSchema = z.object({
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
-export type RegisterInput = z.infer<typeof registerSchema>;
+export type BerkasItemInput = z.infer<typeof berkasItemSchema>;
 export type BiodataInput = z.infer<typeof biodataSchema>;
+export type PublicRegistrationInput = z.infer<typeof publicRegistrationSchema>;
+export type CheckStatusInput = z.infer<typeof checkStatusSchema>;
 export type VerifikasiInput = z.infer<typeof verifikasiSchema>;
+export type VerifikasiBerkasInput = z.infer<typeof verifikasiBerkasSchema>;
 export type KnowledgeInput = z.infer<typeof knowledgeSchema>;
