@@ -11,103 +11,12 @@ enum Role {
   KEPALA_SEKOLAH
 }
 
-enum StatusPendaftaran {
-  MENUNGGU_VERIFIKASI
-  PERLU_PERBAIKAN
-  DITERIMA
-  DITOLAK
-}
-
-enum JenisKelamin {
-  LAKI_LAKI
-  PEREMPUAN
-}
-
-enum JenisBerkas {
-  AKTA_KELAHIRAN
-  KARTU_KELUARGA
-  PAS_FOTO
-  KTP_ORANG_TUA
-  SURAT_KETERANGAN_TK
-}
-
-enum StatusBerkas {
-  MENUNGGU
-  VALID
-  REVISI
-}
-
 model User {
-  id         String   @id @default(cuid())
-  name       String
-  email      String   @unique
-  password   String
-  noWhatsapp String?
-  role       Role     @default(ADMIN)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-}
-
-model Registration {
-  id               String            @id @default(cuid())
-  registrationCode String            @unique
-  accessPin        String
-  namaLengkap      String
-  namaPanggilan    String?
-  nik              String            @unique
-  tempatLahir      String
-  tanggalLahir     DateTime
-  jenisKelamin     JenisKelamin
-  agama            String            @default("Kristen")
-  anakKe           Int?
-  alamat           String
-  namaAyah         String
-  pekerjaanAyah    String?
-  namaIbu          String
-  pekerjaanIbu     String?
-  noWhatsappOrtu   String
-  asalTk           String?
-  tahunAjaran      String            @default("2027/2028")
-  status           StatusPendaftaran @default(MENUNGGU_VERIFIKASI)
-  catatanAdmin     String?
-  berkas           Berkas[]
-  notificationLogs NotificationLog[]
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
-}
-
-model Berkas {
-  id             String       @id @default(cuid())
-  registrationId String
-  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
-  jenisBerkas    JenisBerkas
-  fileName       String
-  fileUrl        String
-  status         StatusBerkas @default(MENUNGGU)
-  catatan        String?
-  uploadedAt     DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-
-  @@unique([registrationId, jenisBerkas])
-}
-
-model KnowledgeBase {
   id        String   @id @default(cuid())
-  judul     String
-  kategori  String
-  konten    String
-  isActive  Boolean  @default(true)
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
-
-model NotificationLog {
-  id             String        @id @default(cuid())
-  registrationId String?
-  registration   Registration? @relation(fields: [registrationId], references: [id], onDelete: SetNull)
-  noTujuan       String
-  pesan          String
-  statusKirim    String
-  provider       String        @default("FONNTE")
-  createdAt      DateTime      @default(now())
 }

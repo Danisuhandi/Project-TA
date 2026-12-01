@@ -1,36 +1,34 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
 import { LoginForm } from "@/components/forms/LoginForm";
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ portal?: string }>;
-}) {
-  const { portal } = await searchParams;
-
+export default function LoginPage() {
   return (
-    <div className="flex min-h-[calc(100vh-12rem)] flex-col items-center justify-center px-4 py-12">
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Login Staf Internal SPMB
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Halaman ini khusus untuk Tata Usaha dan Kepala Sekolah SD My Dolphin
-          Christian School.
-        </p>
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#F4F6F9] p-4">
+      <div className="w-full max-w-[440px] overflow-hidden rounded-2xl border-x border-b border-t-[5px] border-slate-200/80 border-t-blue-700 bg-white shadow-sm">
+        <div className="px-8 py-9 sm:px-10 sm:py-10">
+          {/* Header Kartu (Rata Tengah) */}
+          <div className="text-center">
+            <Image
+              src="/images/P1.jpg"
+              alt="Logo SD My Dolphin Christian School"
+              width={96}
+              height={96}
+              priority
+              className="mx-auto h-24 w-24 object-contain"
+            />
 
-      <LoginForm portalHint={portal} />
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-blue-700">
+              Portal Login SPMB 2027
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              Masukkan email dan kata sandi staf untuk mengakses sistem
+              administrasi pendaftaran.
+            </p>
+          </div>
 
-      <div className="mt-5 text-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:underline"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Kembali ke Portal Pendaftaran Orang Tua
-        </Link>
+          {/* Form Input & Tautan Bawah */}
+          <LoginForm />
+        </div>
       </div>
     </div>
   );

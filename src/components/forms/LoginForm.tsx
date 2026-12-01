@@ -1,21 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Loader2, LogIn } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 import { loginAction } from "@/actions/auth";
 import { loginSchema, type LoginInput } from "@/lib/validators";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
-interface LoginFormProps {
-  portalHint?: string;
-}
-
-export function LoginForm({ portalHint }: LoginFormProps) {
+export function LoginForm() {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const form = useForm<LoginInput>({
@@ -34,86 +30,107 @@ export function LoginForm({ portalHint }: LoginFormProps) {
     router.refresh();
   };
 
-  const hintLabel =
-    portalHint === "kepsek"
-      ? "Portal Kepala Sekolah (Monitoring Read-Only)"
-      : portalHint === "tu"
-        ? "Portal Tata Usaha (Verifikasi & Operasional)"
-        : "Portal Staf Internal Sekolah";
-
   return (
-    <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
-      <div className="mb-6 border-b border-slate-200 pb-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-          {hintLabel}
-        </p>
-        <h2 className="mt-1 text-lg font-semibold text-slate-900">
-          Masuk Akun Staf Sekolah
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Gunakan email resmi sekolah untuk mengakses dasbor Tata Usaha atau
-          Kepala Sekolah.
-        </p>
-      </div>
-
-      {errorMessage ? (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>{errorMessage}</span>
-        </div>
-      ) : null}
-
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <div className="mt-7">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label
+            htmlFor="login-email"
+            className="mb-1.5 block text-sm font-semibold text-slate-700"
+          >
             Email Staf Sekolah
           </label>
-          <Input
+          <input
+            id="login-email"
             type="email"
-            placeholder="nama@sdmydolphin.sch.id"
+            autoComplete="email"
+            placeholder="Contoh: admin@sdmydolphin.sch.id"
             {...form.register("email")}
-            className="border-slate-200 focus-visible:ring-blue-700"
+            className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 focus:outline-none"
           />
           {form.formState.errors.email ? (
-            <p className="mt-1 text-xs text-rose-600">
+            <p className="mt-1.5 text-xs text-rose-700">
               {form.formState.errors.email.message}
             </p>
           ) : null}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-slate-700">
-            Password
+          <label
+            htmlFor="login-password"
+            className="mb-1.5 block text-sm font-semibold text-slate-700"
+          >
+            Kata Sandi
           </label>
-          <Input
-            type="password"
-            placeholder="Masukkan password"
-            {...form.register("password")}
-            className="border-slate-200 focus-visible:ring-blue-700"
-          />
+          <div className="relative">
+            <input
+              id="login-password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="Masukkan kata sandi yang terdaftar"
+              {...form.register("password")}
+              className="h-11 w-full rounded-lg border border-slate-300 bg-white pr-10 pl-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition-colors hover:text-slate-700"
+              aria-label={
+                showPassword
+                  ? "Sembunyikan kata sandi"
+                  : "Tampilkan kata sandi"
+              }
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" strokeWidth={1.75} />
+              ) : (
+                <Eye className="h-4 w-4" strokeWidth={1.75} />
+              )}
+            </button>
+          </div>
           {form.formState.errors.password ? (
-            <p className="mt-1 text-xs text-rose-600">
+            <p className="mt-1.5 text-xs text-rose-700">
               {form.formState.errors.password.message}
             </p>
           ) : null}
         </div>
 
-        <Button
+        {errorMessage ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700"
+          >
+            {errorMessage}
+          </div>
+        ) : null}
+
+        <button
           type="submit"
           disabled={form.formState.isSubmitting}
-          className="w-full bg-blue-900 text-white hover:bg-blue-800"
+          className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-700 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-blue-800 disabled:opacity-60"
         >
           {form.formState.isSubmitting ? (
-            <Loader2
-              className="mr-2 h-4 w-4 animate-spin"
-              strokeWidth={1.75}
-            />
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
+              <span>MEMVERIFIKASI...</span>
+            </>
           ) : (
-            <LogIn className="mr-2 h-4 w-4" strokeWidth={1.75} />
+            <>
+              <KeyRound className="h-4 w-4" strokeWidth={1.75} />
+              <span>MASUK KE SISTEM</span>
+            </>
           )}
-          Masuk ke Portal Internal
-        </Button>
+        </button>
       </form>
+
+      <div className="mt-5 text-center">
+        <Link
+          href="/"
+          className="text-xs font-medium text-blue-700 hover:underline"
+        >
+          Kembali ke Halaman Pendaftaran Wali Murid
+        </Link>
+      </div>
     </div>
   );
 }

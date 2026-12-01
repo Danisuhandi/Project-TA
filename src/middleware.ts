@@ -14,7 +14,6 @@ const { auth } = NextAuth({
       if (user) {
         token.id = user.id as string;
         token.role = user.role;
-        token.noWhatsapp = user.noWhatsapp;
       }
       return token;
     },
@@ -22,7 +21,6 @@ const { auth } = NextAuth({
       if (session.user) {
         session.user.id = token.id as string;
         session.user.role = token.role;
-        session.user.noWhatsapp = token.noWhatsapp;
       }
       return session;
     },

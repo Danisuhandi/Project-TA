@@ -14,19 +14,21 @@ export async function loginAction(
   if (!parsed.success) {
     return {
       success: false,
-      message: parsed.error.issues[0]?.message ?? "Data login tidak valid",
+      message: parsed.error.issues[0]?.message ?? "Data login tidak valid.",
     };
   }
 
+  const normalizedEmail = parsed.data.email.trim().toLowerCase();
+
   try {
     await signIn("credentials", {
-      email: parsed.data.email,
+      email: normalizedEmail,
       password: parsed.data.password,
       redirect: false,
     });
 
     const user = await prisma.user.findUnique({
-      where: { email: parsed.data.email },
+      where: { email: normalizedEmail },
       select: { role: true },
     });
 
@@ -35,14 +37,14 @@ export async function loginAction(
 
     return {
       success: true,
-      message: "Login berhasil",
+      message: "Autentikasi berhasil.",
       data: { redirectTo },
     };
   } catch (error) {
     if (error instanceof AuthError) {
       return {
         success: false,
-        message: "Email atau password staf tidak sesuai.",
+        message: "Email atau kata sandi staf tidak sesuai.",
       };
     }
     throw error;

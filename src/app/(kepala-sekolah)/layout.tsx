@@ -16,9 +16,9 @@ export default async function KepalaSekolahLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 print:bg-white">
+    <div className="min-h-screen bg-slate-50">
       <Navbar userName={session.user.name} userRole={session.user.role} />
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8 print:px-0 print:py-0">
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {children}
       </main>
     </div>
