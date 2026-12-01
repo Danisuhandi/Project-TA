@@ -46,7 +46,7 @@ export function LoginForm() {
             autoComplete="email"
             placeholder="Contoh: admin@sdmydolphin.sch.id"
             {...form.register("email")}
-            className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 focus:outline-none"
+            className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/15"
           />
           {form.formState.errors.email ? (
             <p className="mt-1.5 text-xs text-rose-700">
@@ -69,7 +69,7 @@ export function LoginForm() {
               autoComplete="current-password"
               placeholder="Masukkan kata sandi yang terdaftar"
               {...form.register("password")}
-              className="h-11 w-full rounded-lg border border-slate-300 bg-white pr-10 pl-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/15 focus:outline-none"
+              className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/15"
             />
             <button
               type="button"
@@ -107,7 +107,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={form.formState.isSubmitting}
-          className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-700 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-blue-800 disabled:opacity-60"
+          className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-700 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-blue-800 disabled:opacity-60"
         >
           {form.formState.isSubmitting ? (
             <>
