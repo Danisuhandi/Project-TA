@@ -38,7 +38,7 @@ export function LoginForm() {
             htmlFor="login-email"
             className="mb-1.5 block text-sm font-semibold text-slate-700"
           >
-            Email Staf Sekolah
+            Email
           </label>
           <input
             id="login-email"
