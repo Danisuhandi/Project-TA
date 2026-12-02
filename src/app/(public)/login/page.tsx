@@ -1,10 +1,14 @@
 import Image from "next/image";
 import { LoginForm } from "@/components/forms/LoginForm";
+import { LoginBackground } from "@/components/ui/LoginBackground";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 p-4">
-      <div className="w-full max-w-[440px] overflow-hidden rounded-2xl border-x border-b border-t-[5px] border-slate-200/80 border-t-blue-700 bg-white shadow-sm">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
+      <LoginBackground />
+
+      {/* Kartu Login Utama */}
+      <div className="relative z-10 w-full max-w-[440px] overflow-hidden rounded-2xl border-x border-b border-t-[5px] border-slate-200/80 border-t-blue-700 bg-white shadow-sm">
         <div className="px-8 py-9 sm:px-10 sm:py-10">
           {/* Header Kartu (Rata Tengah) */}
           <div className="text-center">
