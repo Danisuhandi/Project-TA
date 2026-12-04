@@ -374,7 +374,7 @@ export function Footer() {
                 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300"
                 strokeWidth={1.75}
               />
-              <span>Sekretariat Panitia SPMB</span>
+              <span>0812-7249-733</span>
             </li>
             <li className="flex items-start gap-2.5">
               <Mail
