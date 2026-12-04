@@ -367,7 +367,7 @@ export function Footer() {
                 className="mt-0.5 h-4 w-4 shrink-0 text-blue-300"
                 strokeWidth={1.75}
               />
-              <span>Kota Bandar Lampung, Provinsi Lampung</span>
+              <span>Jl. Selat Malaka 3 Gg. Selat Sunda IV No. 9, Panjang Selatan, Kec. Panjang, Kota Bandar Lampung, Lampung</span>
             </li>
             <li className="flex items-start gap-2.5">
               <Phone
