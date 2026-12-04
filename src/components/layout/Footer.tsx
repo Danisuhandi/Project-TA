@@ -251,7 +251,7 @@ export function Footer() {
         <div className="pointer-events-none select-none absolute top-1/2 -left-10 z-0 h-36 w-36 -translate-y-1/2 rotate-12 rounded-[26px] border border-white/[0.05] bg-white/[0.025] sm:h-44 sm:w-44" />
 
         {/* Bingkai Watermark Logo My Dolphin (Sisi Kanan Tengah) */}
-        <div className="pointer-events-none select-none absolute top-1/2 right-4 z-0 flex h-36 w-36 -translate-y-1/2 -rotate-12 items-center justify-center rounded-[26px] border border-white/[0.07] bg-white/[0.035] sm:right-8 sm:h-44 sm:w-44 lg:right-12">
+        <div className="pointer-events-none select-none absolute top-[44%] right-6 z-0 flex h-40 w-40 -translate-y-1/2 -rotate-12 items-center justify-center rounded-[28px] border border-white/[0.07] bg-white/[0.035] sm:right-10 sm:h-48 sm:w-48 lg:right-12">
           <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.06] p-2.5 sm:h-28 sm:w-28">
             <Image
               src="/images/P1.jpg"
@@ -266,9 +266,9 @@ export function Footer() {
       </div>
 
       {/* Grid Konten Utama */}
-      <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-7 px-4 py-8 sm:grid-cols-2 sm:px-6 sm:py-10 lg:grid-cols-12 lg:gap-6">
+      <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 sm:py-10 lg:grid-cols-[1.35fr_0.95fr_0.9fr_1.35fr] lg:gap-8">
         {/* Kolom 1 — Identitas & Akreditasi Sekolah */}
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left lg:col-span-4">
+        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
           <div className="flex flex-col items-center gap-3 sm:flex-row">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
               <Image
@@ -311,8 +311,8 @@ export function Footer() {
         </div>
 
         {/* Kolom 2 — Portal Masuk Pengguna */}
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left lg:col-span-3">
-          <h3 className="mb-3.5 text-xs font-bold tracking-wider text-white uppercase">
+        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+          <h3 className="mb-4 text-xs font-bold tracking-wider text-white uppercase">
             PORTAL MASUK PENGGUNA
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
@@ -334,8 +334,8 @@ export function Footer() {
         </div>
 
         {/* Kolom 3 — Tautan Layanan */}
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left lg:col-span-2">
-          <h3 className="mb-3.5 text-xs font-bold tracking-wider text-white uppercase">
+        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+          <h3 className="mb-4 text-xs font-bold tracking-wider text-white uppercase">
             TAUTAN LAYANAN
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
@@ -357,8 +357,8 @@ export function Footer() {
         </div>
 
         {/* Kolom 4 — Sekretariat & Lokasi */}
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left lg:col-span-3">
-          <h3 className="mb-3.5 text-xs font-bold tracking-wider text-white uppercase">
+        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+          <h3 className="mb-4 text-xs font-bold tracking-wider text-white uppercase">
             SEKRETARIAT &amp; LOKASI
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
