@@ -24,18 +24,61 @@ const SERVICE_LINKS = [
   { label: "Warta & Pengumuman", href: "#warta-pengumuman" },
 ] as const;
 
+const FOOTER_BUBBLES = [
+  { size: "h-2.5 w-2.5", left: "left-[12%]", duration: "9s", delay: "-1s" },
+  { size: "h-4 w-4", left: "left-[26%]", duration: "12s", delay: "-5s" },
+  { size: "h-3 w-3", left: "left-[44%]", duration: "10s", delay: "-3s" },
+  { size: "h-3.5 w-3.5", left: "left-[61%]", duration: "11s", delay: "-7s" },
+  { size: "h-2 w-2", left: "left-[76%]", duration: "8.5s", delay: "-2s" },
+  { size: "h-4 w-4", left: "left-[88%]", duration: "12.5s", delay: "-6s" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="relative w-full overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#16265C] via-[#121F4B] to-[#0E183C] text-white">
-      {/* Ornamen Dekoratif Latar */}
+      {/* Ornamen Dekoratif Latar Bergerak */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 -left-16 h-56 w-56 rotate-12 rounded-3xl border border-white/[0.04] bg-white/[0.03]"
+        className="animate-footer-float-left pointer-events-none absolute top-10 -left-16 h-56 w-56 rotate-12 rounded-3xl border border-white/[0.04] bg-white/[0.03]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 bottom-12 h-64 w-64 -rotate-12 rounded-3xl border border-white/[0.04] bg-white/[0.03]"
+        className="animate-footer-float-right pointer-events-none absolute -right-12 bottom-12 h-64 w-64 -rotate-12 rounded-3xl border border-white/[0.04] bg-white/[0.03]"
       />
+
+      {/* Partikel Gelembung Halus Naik */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {FOOTER_BUBBLES.map((bubble, idx) => (
+          <span
+            key={idx}
+            style={{
+              animationDuration: bubble.duration,
+              animationDelay: bubble.delay,
+            }}
+            className={`animate-footer-bubble absolute bottom-12 rounded-full border border-white/15 bg-white/10 ${bubble.size} ${bubble.left}`}
+          />
+        ))}
+      </div>
+
+      {/* Gelombang SVG Halus Mendatar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 left-0 w-full overflow-hidden leading-none"
+      >
+        <svg
+          viewBox="0 0 2400 120"
+          preserveAspectRatio="none"
+          className="animate-footer-wave h-16 w-[200%] sm:h-20"
+        >
+          <path
+            d="M0,60 C200,20 400,20 600,60 C800,100 1000,100 1200,60 C1400,20 1600,20 1800,60 C2000,100 2200,100 2400,60 L2400,120 L0,120 Z"
+            className="fill-white/[0.04]"
+          />
+        </svg>
+      </div>
 
       {/* Grid Konten Utama */}
       <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
