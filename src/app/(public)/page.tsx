@@ -10,6 +10,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { SchoolOverviewSection } from "@/components/home/SchoolOverviewSection";
 import { PrincipalWelcomeSection } from "@/components/home/PrincipalWelcomeSection";
@@ -262,12 +263,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
-          © {new Date().getFullYear()} SD My Dolphin Christian School Bandar
-          Lampung — Portal Resmi SPMB
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
