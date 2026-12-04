@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, UserRound, Users } from "lucide-react";
+import { ChevronRight, UserRound, Users } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -132,17 +132,7 @@ function TeacherCard({
 }
 
 export function TeachersStaffSection() {
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [directoryOpen, setDirectoryOpen] = useState(false);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    container.scrollBy({
-      left: direction === "left" ? -360 : 360,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <section
@@ -166,34 +156,32 @@ export function TeachersStaffSection() {
           </button>
         </div>
 
-        {/* Deretan Kartu Horizontal + Panah Navigasi */}
-        <div className="group relative">
-          <button
-            type="button"
-            onClick={() => handleScroll("left")}
-            aria-label="Geser daftar guru ke kiri"
-            className="absolute top-1/2 -left-4 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-md transition-colors hover:text-[#1B3180] md:flex"
-          >
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-
+        {/* Seamless Infinite Horizontal Marquee */}
+        <div className="relative overflow-hidden py-1">
           <div
-            ref={scrollContainerRef}
-            className="flex items-stretch gap-4 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {TEACHERS_DATA.map((item) => (
-              <TeacherCard key={item.id} item={item} />
-            ))}
-          </div>
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#F4F6F9] to-transparent sm:w-12"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#F4F6F9] to-transparent sm:w-12"
+          />
 
-          <button
-            type="button"
-            onClick={() => handleScroll("right")}
-            aria-label="Geser daftar guru ke kanan"
-            className="absolute top-1/2 -right-4 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-700 shadow-md transition-colors hover:text-[#1B3180] md:flex"
-          >
-            <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          <div className="animate-teacher-marquee">
+            <div className="flex shrink-0 items-stretch gap-4 pr-4">
+              {TEACHERS_DATA.map((item) => (
+                <TeacherCard key={`a-${item.id}`} item={item} />
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="flex shrink-0 items-stretch gap-4 pr-4"
+            >
+              {TEACHERS_DATA.map((item) => (
+                <TeacherCard key={`b-${item.id}`} item={item} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
