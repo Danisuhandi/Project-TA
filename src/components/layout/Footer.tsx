@@ -246,6 +246,23 @@ export function Footer() {
           ref={canvasRef}
           className="pointer-events-none absolute inset-0 h-full w-full"
         />
+
+        {/* Bingkai Geometri Pelengkap (Sisi Kiri Atas) */}
+        <div className="pointer-events-none select-none absolute -left-12 top-6 z-0 h-48 w-48 rotate-12 rounded-[32px] border border-white/[0.05] bg-white/[0.025] sm:h-56 sm:w-56" />
+
+        {/* Bingkai Watermark Logo My Dolphin (Sisi Kanan Bawah) */}
+        <div className="pointer-events-none select-none absolute -right-6 bottom-8 z-0 flex h-52 w-52 -rotate-12 items-center justify-center rounded-[32px] border border-white/[0.07] bg-white/[0.035] sm:h-64 sm:w-64">
+          <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.06] p-3 sm:h-40 sm:w-40">
+            <Image
+              src="/images/P1.jpg"
+              alt=""
+              width={160}
+              height={160}
+              unoptimized
+              className="h-full w-full rounded-full object-contain opacity-20 grayscale contrast-125"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Grid Konten Utama */}
