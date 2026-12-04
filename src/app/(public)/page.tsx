@@ -6,6 +6,7 @@ import { PrincipalWelcomeSection } from "@/components/home/PrincipalWelcomeSecti
 import { TeachersStaffSection } from "@/components/home/TeachersStaffSection";
 import { VideoGallerySection } from "@/components/home/VideoGallerySection";
 import { NewsAnnouncementsSection } from "@/components/home/NewsAnnouncementsSection";
+import { ChatbotFloatingButton } from "@/components/chatbot/ChatbotFloatingButton";
 
 export default function HomePage() {
   return (
@@ -27,6 +28,8 @@ export default function HomePage() {
       </main>
 
       <Footer />
+
+      <ChatbotFloatingButton />
     </div>
   );
 }
