@@ -1,20 +1,17 @@
 import Link from "next/link";
 import {
   BellRing,
-  Building2,
   CalendarDays,
   CheckCircle2,
   ClipboardList,
-  Clock,
   FileCheck2,
   KeyRound,
-  MapPin,
   SearchCheck,
-  ShieldCheck,
   UserPlus,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { SchoolOverviewSection } from "@/components/home/SchoolOverviewSection";
 
 const ALUR_STEPS = [
   {
@@ -60,91 +57,10 @@ export default function HomePage() {
       <main>
         <HeroBanner />
 
-        {/* Badge Kepercayaan */}
-        <div className="mx-auto max-w-[1140px] px-4 pb-8 sm:px-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 shadow-2xs">
-            <ShieldCheck
-              className="h-4 w-4 text-blue-700"
-              strokeWidth={1.75}
-            />
-            <span>Portal Resmi Pendidikan Terakreditasi A</span>
-          </div>
-        </div>
+        <SchoolOverviewSection />
 
         {/* Kontainer Section Bawah */}
         <div className="mx-auto max-w-[1140px] space-y-8 px-4 pb-16 sm:px-6">
-          {/* Section #profil */}
-          <section
-            id="profil"
-            className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
-          >
-            <div className="flex items-center gap-2.5 border-b border-slate-200 pb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
-                <Building2 className="h-4 w-4" strokeWidth={1.75} />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold tracking-tight text-[#16286B] sm:text-xl">
-                  Profil SD My Dolphin Christian School
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Pendidikan Dasar Kristen Terakreditasi A — Bandar Lampung
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-6 md:grid-cols-12">
-              <div className="space-y-3 text-sm leading-relaxed text-slate-600 md:col-span-8">
-                <p>
-                  SD My Dolphin Christian School berkomitmen menghadirkan
-                  pendidikan dasar yang unggul dalam karakter Kristiani,
-                  kecakapan akademik, serta keterbukaan berpikir sesuai motto
-                  sekolah{" "}
-                  <strong className="font-semibold text-slate-800">
-                    &ldquo;Let&apos;s Open Your Mind With Us&rdquo;
-                  </strong>
-                  .
-                </p>
-                <p>
-                  Melalui Portal Sistem Penerimaan Murid Baru (SPMB) Tahun
-                  Ajaran 2027/2028, seluruh proses pendaftaran, pengumpulan
-                  berkas, dan pemantauan status verifikasi dirancang ringkas agar
-                  dapat diakses langsung oleh orang tua dari rumah.
-                </p>
-              </div>
-
-              <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 md:col-span-4">
-                <div className="flex items-start gap-2.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-blue-700"
-                    strokeWidth={1.75}
-                  />
-                  <div>
-                    <p className="font-semibold text-slate-900">
-                      Lokasi Sekolah
-                    </p>
-                    <p className="mt-0.5 text-slate-600">
-                      Kota Bandar Lampung, Provinsi Lampung
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5">
-                  <Clock
-                    className="mt-0.5 h-4 w-4 shrink-0 text-blue-700"
-                    strokeWidth={1.75}
-                  />
-                  <div>
-                    <p className="font-semibold text-slate-900">
-                      Jam Layanan Tata Usaha
-                    </p>
-                    <p className="mt-0.5 text-slate-600 tabular-nums">
-                      Senin – Jumat, 07.30 – 14.30 WIB
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* Section #alur-syarat */}
           <section
