@@ -14,6 +14,7 @@ import { HeroBanner } from "@/components/home/HeroBanner";
 import { SchoolOverviewSection } from "@/components/home/SchoolOverviewSection";
 import { PrincipalWelcomeSection } from "@/components/home/PrincipalWelcomeSection";
 import { TeachersStaffSection } from "@/components/home/TeachersStaffSection";
+import { VideoGallerySection } from "@/components/home/VideoGallerySection";
 
 const ALUR_STEPS = [
   {
@@ -64,6 +65,8 @@ export default function HomePage() {
         <PrincipalWelcomeSection />
 
         <TeachersStaffSection />
+
+        <VideoGallerySection />
 
         {/* Kontainer Section Bawah */}
         <div className="mx-auto max-w-[1140px] space-y-8 px-4 pb-16 sm:px-6">
