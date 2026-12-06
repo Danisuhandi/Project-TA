@@ -80,7 +80,7 @@ export function SchoolOverviewSection() {
               <div className="flex items-center gap-3.5">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 p-1.5">
                   <Image
-                    src="/images/P1.jpg"
+                    src="/images/P1RB.png"
                     alt="Logo SD My Dolphin Christian School"
                     width={40}
                     height={40}

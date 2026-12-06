@@ -254,12 +254,12 @@ export function Footer() {
         <div className="pointer-events-none select-none absolute top-[44%] right-6 z-0 flex h-40 w-40 -translate-y-1/2 -rotate-12 items-center justify-center rounded-[28px] border border-white/[0.07] bg-white/[0.035] sm:right-10 sm:h-48 sm:w-48 lg:right-12">
           <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.06] p-2.5 sm:h-28 sm:w-28">
             <Image
-              src="/images/P1.jpg"
+              src="/images/P1RB.png"
               alt=""
               width={112}
               height={112}
               unoptimized
-              className="h-full w-full rounded-full object-contain opacity-20 grayscale contrast-125"
+              className="h-full w-full object-contain opacity-25 grayscale contrast-125"
             />
           </div>
         </div>
@@ -272,7 +272,7 @@ export function Footer() {
           <div className="flex flex-col items-center gap-3 sm:flex-row">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
               <Image
-                src="/images/P1.jpg"
+                src="/images/P1RB.png"
                 alt="Logo SD My Dolphin Christian School"
                 width={36}
                 height={36}

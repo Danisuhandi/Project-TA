@@ -122,7 +122,73 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-teacher-marquee {
+  .animate-teacher-marquee,
+  .animate-ai-scanline,
+  .animate-ai-sonar,
+  .animate-ai-sonar-delayed,
+  .animate-ai-hud,
+  .animate-ai-hud-reverse {
     animation: none;
   }
+}
+
+@keyframes ai-scanline {
+  0%,
+  100% {
+    top: 8%;
+    opacity: 0.35;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+}
+
+@keyframes ai-sonar-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ai-hud-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-hud-rotate-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-ai-scanline {
+  animation: ai-scanline 2s ease-in-out infinite;
+}
+
+.animate-ai-sonar {
+  animation: ai-sonar-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ai-sonar-delayed {
+  animation: ai-sonar-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+.animate-ai-hud {
+  animation: ai-hud-rotate 14s linear infinite;
+}
+
+.animate-ai-hud-reverse {
+  animation: ai-hud-rotate-reverse 20s linear infinite;
 }

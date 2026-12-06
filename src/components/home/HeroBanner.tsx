@@ -96,7 +96,7 @@ export function HeroBanner() {
                 <div className="rounded-full bg-gradient-to-br from-[#1B3180] via-blue-600 to-amber-400 p-1 shadow-sm">
                   <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-2 sm:h-28 sm:w-28">
                     <Image
-                      src="/images/P1.jpg"
+                      src="/images/P1RB.png"
                       alt="Logo SD My Dolphin Christian School"
                       width={96}
                       height={96}

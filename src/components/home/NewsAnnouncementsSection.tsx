@@ -146,7 +146,7 @@ export function NewsAnnouncementsSection() {
                     <div className="flex items-center gap-1.5 rounded bg-[#16286B] px-2 py-1 text-white">
                       <div className="flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-white p-0.5">
                         <Image
-                          src="/images/P1.jpg"
+                          src="/images/P1RB.png"
                           alt="Logo SD My Dolphin"
                           width={14}
                           height={14}

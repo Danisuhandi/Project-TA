@@ -48,7 +48,7 @@ export default function LoginPage() {
             <div className="flex items-center gap-3.5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
                 <Image
-                  src="/images/P1.jpg"
+                  src="/images/P1RB.png"
                   alt="Logo SD My Dolphin Christian School"
                   width={40}
                   height={40}

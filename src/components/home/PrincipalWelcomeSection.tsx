@@ -47,7 +47,7 @@ export function PrincipalWelcomeSection() {
                 />
                 <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1 shadow-xs">
                   <Image
-                    src="/images/P1.jpg"
+                    src="/images/P1RB.png"
                     alt="Logo SD My Dolphin Christian School"
                     width={28}
                     height={28}

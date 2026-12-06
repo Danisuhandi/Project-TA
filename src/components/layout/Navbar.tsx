@@ -67,7 +67,7 @@ export function Navbar() {
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
             <Image
-              src="/images/P1.jpg"
+              src="/images/P1RB.png"
               alt="Logo SD My Dolphin Christian School"
               width={36}
               height={36}
