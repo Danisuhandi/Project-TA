@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Building2,
   Compass,
@@ -15,16 +16,27 @@ import {
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Beranda", href: "#beranda", icon: Compass },
-  { label: "Profil", href: "#profil", icon: Building2 },
-  { label: "Alur & Syarat", href: "#alur-syarat", icon: FileCheck2 },
-  { label: "Daftar SPMB", href: "#daftar-spmb", icon: UserPlus },
-  { label: "Cek Status", href: "#cek-status", icon: SearchCheck },
+  { label: "Beranda", href: "/", icon: Compass },
+  { label: "Profil", href: "/profil", icon: Building2 },
+  { label: "Alur & Syarat", href: "/#alur-syarat", icon: FileCheck2 },
+  { label: "Daftar SPMB", href: "/#daftar-spmb", icon: UserPlus },
+  { label: "Cek Status", href: "/#cek-status", icon: SearchCheck },
 ] as const;
 
 export function Navbar() {
-  const [activeHref, setActiveHref] = useState<string>("#beranda");
+  const pathname = usePathname();
+  const [activeHash, setActiveHash] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isNavItemActive = (href: string) => {
+    if (href === "/profil") {
+      return pathname === "/profil";
+    }
+    if (href === "/") {
+      return pathname === "/" && activeHash === "";
+    }
+    return pathname === "/" && activeHash === href;
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full overflow-hidden bg-gradient-to-r from-[#16286B] via-[#1B3180] to-[#13225C] text-white shadow-md">
@@ -61,8 +73,8 @@ export function Navbar() {
       <div className="relative z-10 mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
         {/* Identitas Sekolah (Kiri) */}
         <Link
-          href="#beranda"
-          onClick={() => setActiveHref("#beranda")}
+          href="/"
+          onClick={() => setActiveHash("")}
           className="flex items-center gap-3"
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
@@ -90,21 +102,29 @@ export function Navbar() {
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive = activeHref === item.href;
+            const isActive = isNavItemActive(item.href);
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setActiveHref(item.href)}
+                onClick={() =>
+                  setActiveHash(item.href.startsWith("/#") ? item.href : "")
+                }
                 className={
                   isActive
-                    ? "inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                    ? "relative inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
                     : "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-blue-100/85 transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0.5 left-1/2 h-[2px] w-6 -translate-x-1/2 rounded-full bg-sky-300"
+                  />
+                )}
               </Link>
             );
           })}
@@ -142,14 +162,14 @@ export function Navbar() {
           <nav className="flex flex-col space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
-              const isActive = activeHref === item.href;
+              const isActive = isNavItemActive(item.href);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => {
-                    setActiveHref(item.href);
+                    setActiveHash(item.href.startsWith("/#") ? item.href : "");
                     setMobileMenuOpen(false);
                   }}
                   className={
