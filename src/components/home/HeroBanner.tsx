@@ -4,327 +4,320 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Bot,
-  CalendarDays,
+  ArrowRight,
   Camera,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  FileCheck2,
   MapPin,
-  MessageSquareText,
-  School,
+  Maximize2,
+  Phone,
+  X,
+  ZoomIn,
 } from "lucide-react";
 
-const TOTAL_SLIDES = 3;
+interface HeroSlide {
+  id: number;
+  image: string;
+  imageAlt: string;
+  tabLabel: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  highlights: readonly string[];
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+}
+
+const HERO_SLIDES: readonly HeroSlide[] = [
+  {
+    id: 1,
+    image: "/images/P2.jpeg",
+    imageAlt: "Brosur SPMB SD My Dolphin Christian School TA 2027/2028",
+    tabLabel: "Slide 1: Info SPMB",
+    badge: "SPMB TA 2027/2028 • TELAH DIBUKA",
+    title: "Sistem Penerimaan Murid Baru",
+    subtitle: "PG – TK – Sekolah Dasar (SD) My Dolphin Christian School",
+    highlights: [
+      "Biaya Pendaftaran: Rp 75.000",
+      "Dana Masuk SD: Rp 2.600.000 (Termasuk Seragam, SPP 1 Bulan & Asuransi 24 Jam)",
+      "SPP SD: Rp 270.000/bulan • Ekskul: Pencak Silat, Renang, Gitar & Mandarin",
+    ],
+    primaryCta: { label: "Daftar SPMB Sekarang", href: "/daftar" },
+    secondaryCta: { label: "Alur & Persyaratan", href: "/alur-syarat" },
+  },
+  {
+    id: 2,
+    image: "/images/P3.jpg",
+    imageAlt: "Happy 20th Birthday SD My Dolphin Christian School",
+    tabLabel: "Slide 2: 20th Birthday",
+    badge: "MILESTONE • JULY 17TH 2026",
+    title: "Happy 20th Birthday My Dolphin",
+    subtitle:
+      "20 Tahun Berkarya, Membentuk Karakter Kristiani & Prestasi Siswa",
+    highlights: [
+      "Motto Pendidikan: Let's Open Your Mind With Us",
+      "Lingkungan Belajar Ramah Anak & Berbasis Teknologi",
+      "Terakreditasi A • Panjang, Kota Bandar Lampung",
+    ],
+    primaryCta: { label: "Profil Sekolah", href: "/profil" },
+    secondaryCta: { label: "Cek Status Berkas", href: "/cek-status" },
+  },
+];
 
 export function HeroBanner() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<HeroSlide | null>(null);
+
+  const currentSlide = HERO_SLIDES[activeSlide];
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || lightboxImage !== null) return;
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % TOTAL_SLIDES);
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6000);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, lightboxImage]);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLightboxImage(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxImage]);
 
   const handlePrev = () => {
-    setActiveSlide((prev) => (prev - 1 + TOTAL_SLIDES) % TOTAL_SLIDES);
+    setActiveSlide(
+      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+    );
   };
 
   const handleNext = () => {
-    setActiveSlide((prev) => (prev + 1) % TOTAL_SLIDES);
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
   return (
     <section
       id="beranda"
-      className="mx-auto max-w-[1140px] px-4 pt-7 pb-5 sm:px-6"
+      className="max-w-[1140px] mx-auto px-4 sm:px-6 pt-6 sm:pt-8"
     >
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md"
+        className="relative rounded-2xl overflow-hidden shadow-lg border border-blue-900/20 bg-gradient-to-br from-[#0B1742] via-[#13286E] to-[#1B388F]"
       >
-        {/* Area Konten Slide */}
-        <div className="relative min-h-[370px] overflow-hidden bg-white sm:min-h-[350px]">
-          {/* Aksen Lengkung Biru & Kuning Emas Sisi Kiri */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 220 400"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute top-0 left-0 h-full w-24 sm:w-40"
-          >
-            <path
-              d="M0,0 L120,0 C45,120 45,280 120,400 L0,400 Z"
-              fill="#1B3180"
-              opacity="0.12"
-            />
-            <path
-              d="M0,0 L65,0 C15,130 15,270 65,400 L0,400 Z"
-              fill="#F59E0B"
-              opacity="0.22"
-            />
-          </svg>
+        {/* Pola Grid Latar & Pendar Cahaya Lembut */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:36px_36px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-400/15 blur-3xl"
+        />
 
-          {/* Aksen Lengkung Biru & Kuning Emas Sisi Kanan */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 220 400"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute top-0 right-0 h-full w-24 sm:w-40"
-          >
-            <path
-              d="M220,0 L100,0 C175,120 175,280 100,400 L220,400 Z"
-              fill="#1B3180"
-              opacity="0.12"
-            />
-            <path
-              d="M220,0 L155,0 C205,130 205,270 155,400 L220,400 Z"
-              fill="#F59E0B"
-              opacity="0.2"
-            />
-          </svg>
+        {/* Tombol Panah Geser Kiri & Kanan */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Slide sebelumnya"
+          className="hidden sm:flex items-center justify-center h-9 w-9 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-xs border border-white/20 transition-all cursor-pointer absolute top-1/2 left-3 -translate-y-1/2 z-20"
+        >
+          <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
+        </button>
 
-          {/* Slide 1: Utama — SPMB 2027 */}
-          {activeSlide === 0 ? (
-            <div className="relative z-10 flex min-h-[370px] flex-col items-center justify-center gap-7 px-12 py-10 sm:min-h-[350px] sm:flex-row sm:gap-10 sm:px-16">
-              {/* Sisi Kiri: Emblem & Tahun */}
-              <div className="flex shrink-0 flex-col items-center text-center">
-                <div className="rounded-full bg-gradient-to-br from-[#1B3180] via-blue-600 to-amber-400 p-1 shadow-sm">
-                  <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-2 sm:h-28 sm:w-28">
-                    <Image
-                      src="/images/P1RB.png"
-                      alt="Logo SD My Dolphin Christian School"
-                      width={96}
-                      height={96}
-                      unoptimized
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                </div>
-                <p className="mt-3 text-[11px] font-bold tracking-widest text-[#1B3180] uppercase">
-                  PENERIMAAN MURID BARU
-                </p>
-                <p className="mt-0.5 text-4xl font-extrabold tracking-tight text-[#16286B] tabular-nums sm:text-5xl">
-                  SPMB 2027
-                </p>
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Slide berikutnya"
+          className="hidden sm:flex items-center justify-center h-9 w-9 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-xs border border-white/20 transition-all cursor-pointer absolute top-1/2 right-3 -translate-y-1/2 z-20"
+        >
+          <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
+        </button>
+
+        {/* Grid Konten Utama 2 Kolom */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8 lg:px-12 lg:py-9">
+          {/* Kolom Kiri: Bingkai Poster Vertikal Utuh */}
+          <div className="lg:col-span-5 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setLightboxImage(currentSlide)}
+              aria-label={`Perbesar ${currentSlide.imageAlt}`}
+              className="group relative w-full max-w-[280px] sm:max-w-[310px] aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40 p-1.5 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.45)] cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+            >
+              <div className="relative h-full w-full overflow-hidden rounded-lg">
+                <Image
+                  src={currentSlide.image}
+                  alt={currentSlide.imageAlt}
+                  fill
+                  unoptimized
+                  priority
+                  className="object-contain rounded-lg"
+                />
               </div>
 
-              {/* Sisi Tengah-Kanan: Sambutan & CTA */}
-              <div className="max-w-xl text-center sm:text-left">
-                <p className="text-xl font-semibold text-red-700 italic sm:text-2xl">
-                  Selamat Datang
-                </p>
-                <h1 className="mt-1 text-2xl leading-tight font-extrabold text-[#16286B] sm:text-4xl">
-                  PENERIMAAN PESERTA DIDIK BARU
-                </h1>
-                <p className="mt-1.5 text-xs font-bold tracking-wider text-slate-700 tabular-nums sm:text-sm">
-                  TAHUN AJARAN 2027/2028
-                </p>
-                <p className="mt-2 text-sm font-medium text-slate-600 italic">
-                  &ldquo;Let&apos;s Open Your Mind With Us&rdquo;
-                </p>
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/80 backdrop-blur-xs border border-white/20 px-3 py-1.5 text-[11px] font-semibold text-white shadow-md group-hover:bg-blue-600 transition-colors">
+                <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>Perbesar Brosur</span>
+              </span>
+            </button>
+          </div>
 
-                <div className="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
-                  <Link
-                    href="#daftar-spmb"
-                    className="rounded-full bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 sm:text-sm"
-                  >
-                    Daftar Sekarang
-                  </Link>
-                  <Link
-                    href="#cek-status"
-                    className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:text-sm"
-                  >
-                    Cek Status Berkas
-                  </Link>
-                </div>
-              </div>
+          {/* Kolom Kanan: Informasi Sorotan & Aksi */}
+          <div className="lg:col-span-7 text-white text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs px-3.5 py-1 text-xs font-bold tracking-wider text-sky-200">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span>{currentSlide.badge}</span>
             </div>
-          ) : null}
 
-          {/* Slide 2: Jadwal & Persyaratan SPMB */}
-          {activeSlide === 1 ? (
-            <div className="relative z-10 flex min-h-[370px] flex-col justify-center px-12 py-9 sm:min-h-[350px] sm:px-16">
-              <div className="mx-auto w-full max-w-4xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold tracking-wide text-blue-800 uppercase">
-                  <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Jadwal & Persyaratan Resmi</span>
-                </span>
+            <h1 className="mt-3.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-white leading-tight">
+              {currentSlide.title}
+            </h1>
 
-                <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#16286B] sm:text-3xl">
-                  Pembukaan Gelombang I & II Tahun Ajaran 2027/2028
-                </h2>
+            <p className="mt-1.5 text-sm sm:text-base font-medium text-blue-100/85">
+              {currentSlide.subtitle}
+            </p>
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-xs font-bold text-[#1B3180] uppercase">
-                      Jadwal Gelombang Pendaftaran
-                    </p>
-                    <ul className="mt-2 space-y-1 text-xs text-slate-700 tabular-nums sm:text-sm">
-                      <li>
-                        <strong className="text-slate-900">Gelombang 1:</strong>{" "}
-                        Oktober – Desember 2026
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Gelombang 2:</strong>{" "}
-                        Januari – Maret 2027
-                      </li>
-                    </ul>
-                  </div>
+            {/* Kotak Ringkasan Poin */}
+            <ul className="mt-5 rounded-xl bg-white/[0.07] border border-white/15 backdrop-blur-xs p-4 space-y-2.5 text-left">
+              {currentSlide.highlights.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
+                    strokeWidth={1.75}
+                  />
+                  <span className="text-xs sm:text-[13.5px] text-blue-50/95 leading-relaxed">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B3180] uppercase">
-                      <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Ringkasan Berkas Wajib</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                      Akta Kelahiran, Kartu Keluarga (KK), KTP Orang Tua/Wali,
-                      serta Pas Foto berwarna 3x4 (JPG/PNG/PDF).
-                    </p>
-                  </div>
-                </div>
+            {/* Baris Tombol Aksi */}
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <Link
+                href={currentSlide.primaryCta.href}
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-[#13286E] shadow-md hover:bg-blue-50 transition-all"
+              >
+                <span>{currentSlide.primaryCta.label}</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+              </Link>
 
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
-                    href="#alur-syarat"
-                    className="rounded-full bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 sm:text-sm"
-                  >
-                    Lihat Alur & Syarat
-                  </Link>
-                  <Link
-                    href="#daftar-spmb"
-                    className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:text-sm"
-                  >
-                    Mulai Daftar SPMB
-                  </Link>
-                </div>
-              </div>
+              <Link
+                href={currentSlide.secondaryCta.href}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/25 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition-all"
+              >
+                <span>{currentSlide.secondaryCta.label}</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setLightboxImage(currentSlide)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300/30 bg-sky-400/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-sky-200 hover:bg-sky-400/20 transition-all cursor-pointer"
+              >
+                <ZoomIn className="w-4 h-4" strokeWidth={1.75} />
+                <span>Lihat Poster Penuh</span>
+              </button>
             </div>
-          ) : null}
-
-          {/* Slide 3: Layanan Chatbot AI & Notifikasi WhatsApp */}
-          {activeSlide === 2 ? (
-            <div className="relative z-10 flex min-h-[370px] flex-col justify-center px-12 py-9 sm:min-h-[350px] sm:px-16">
-              <div className="mx-auto w-full max-w-4xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold tracking-wide text-blue-800 uppercase">
-                  <Bot className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Layanan Informasi Terpadu</span>
-                </span>
-
-                <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#16286B] sm:text-3xl">
-                  Asisten Chatbot AI 24 Jam & Notifikasi WhatsApp
-                </h2>
-
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B3180] uppercase">
-                      <Bot className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>Konsultasi SPMB 24 Jam</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                      Orang tua dapat menanyakan syarat pendaftaran, jadwal
-                      observasi, dan ketentuan sekolah kapan saja melalui
-                      layanan informasi AI resmi sekolah.
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B3180] uppercase">
-                      <MessageSquareText
-                        className="h-3.5 w-3.5"
-                        strokeWidth={1.75}
-                      />
-                      <span>Notifikasi Status Otomatis</span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                      Kode pendaftaran, PIN akses, pemberitahuan revisi berkas,
-                      dan pengumuman kelulusan dikirim langsung ke WhatsApp
-                      orang tua.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
-                    href="#cek-status"
-                    className="rounded-full bg-blue-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 sm:text-sm"
-                  >
-                    Cek Status Berkas
-                  </Link>
-                  <Link
-                    href="#daftar-spmb"
-                    className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:text-sm"
-                  >
-                    Daftar Sekarang
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : null}
-
-          {/* Tombol Navigasi Panah Kiri & Kanan */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Slide sebelumnya"
-            className="absolute top-1/2 left-3 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-slate-900/35 text-white backdrop-blur-xs transition-colors hover:bg-slate-900/55"
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
-          </button>
-
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Slide berikutnya"
-            className="absolute top-1/2 right-3 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-slate-900/35 text-white backdrop-blur-xs transition-colors hover:bg-slate-900/55"
-          >
-            <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
-          </button>
+          </div>
         </div>
 
-        {/* Bar Informasi Bawah di Dalam Kartu Banner */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 bg-[#14235C] px-6 py-3 text-xs text-white">
-          <span className="inline-flex items-center gap-1.5 text-blue-100">
-            <Camera className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>@sd.mydolphin</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-blue-100">
-            <School className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>SD My Dolphin Christian School</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-blue-100">
-            <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Bandar Lampung, Lampung</span>
-          </span>
+        {/* Bar Info Bawah & Indikator Slide */}
+        <div className="relative z-10 bg-[#091233] border-t border-white/10 px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-blue-100/85">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <span className="inline-flex items-center gap-1.5">
+              <Camera className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
+              <span>@mydolphinchristianschool_</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Phone className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
+              <span>0812-7249-733 (Ms Dea)</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
+              <span>Bandar Lampung, Lampung</span>
+            </span>
+          </div>
 
-          {/* Indikator Pagination Slide */}
           <div
-            className="flex items-center gap-1.5 pl-1"
+            className="flex flex-wrap items-center gap-2"
             role="tablist"
             aria-label="Pilih slide banner"
           >
-            {[0, 1, 2].map((index) => (
-              <button
-                key={index}
-                type="button"
-                role="tab"
-                aria-selected={activeSlide === index}
-                aria-label={`Slide ${index + 1}`}
-                onClick={() => setActiveSlide(index)}
-                className={
-                  activeSlide === index
-                    ? "h-2 w-6 rounded-full bg-white transition-all"
-                    : "h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/70"
-                }
-              />
-            ))}
+            {HERO_SLIDES.map((slide, index) => {
+              const isActive = activeSlide === index;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveSlide(index)}
+                  className={
+                    isActive
+                      ? "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#091233] transition-all cursor-pointer"
+                      : "inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-blue-100/80 hover:bg-white/20 hover:text-white transition-all cursor-pointer"
+                  }
+                >
+                  <span
+                    className={
+                      isActive
+                        ? "h-1.5 w-1.5 rounded-full bg-[#13286E]"
+                        : "h-1.5 w-1.5 rounded-full bg-white/40"
+                    }
+                  />
+                  <span>{slide.tabLabel}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
+
+      {/* Lightbox Modal Layar Penuh */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.imageAlt}
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-lg h-[82vh] rounded-2xl overflow-hidden bg-slate-900 border border-white/20 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              aria-label="Tutup tampilan poster"
+              className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/80 text-white border border-white/20 hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+
+            <Image
+              src={lightboxImage.image}
+              alt={lightboxImage.imageAlt}
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
