@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Camera,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -20,7 +19,6 @@ interface HeroSlide {
   id: number;
   image: string;
   imageAlt: string;
-  tabLabel: string;
   badge: string;
   title: string;
   subtitle: string;
@@ -40,7 +38,6 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     id: 1,
     image: "/images/P2.jpeg",
     imageAlt: "Brosur SPMB SD My Dolphin Christian School TA 2027/2028",
-    tabLabel: "Slide 1: Info SPMB",
     badge: "SPMB TA 2027/2028 • TELAH DIBUKA",
     title: "Sistem Penerimaan Murid Baru",
     subtitle: "PG – TK – Sekolah Dasar (SD) My Dolphin Christian School",
@@ -56,7 +53,6 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     id: 2,
     image: "/images/P3.jpg",
     imageAlt: "Happy 20th Birthday SD My Dolphin Christian School",
-    tabLabel: "Slide 2: 20th Birthday",
     badge: "MILESTONE • JULY 17TH 2026",
     title: "Happy 20th Birthday My Dolphin",
     subtitle:
@@ -237,10 +233,29 @@ export function HeroBanner() {
         {/* Bar Info Bawah & Indikator Slide */}
         <div className="relative z-10 bg-[#091233] border-t border-white/10 px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-blue-100/85">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-            <span className="inline-flex items-center gap-1.5">
-              <Camera className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
+            <a
+              href="https://www.instagram.com/mydolphinchristianschool_"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 text-sky-300 shrink-0"
+                aria-hidden="true"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
               <span>@mydolphinchristianschool_</span>
-            </span>
+            </a>
             <span className="inline-flex items-center gap-1.5">
               <Phone className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
               <span>0812-7249-733 (Ms Dea)</span>
@@ -278,7 +293,7 @@ export function HeroBanner() {
                         : "h-1.5 w-1.5 rounded-full bg-white/40"
                     }
                   />
-                  <span>{slide.tabLabel}</span>
+                  <span>{`Slide ${index + 1}`}</span>
                 </button>
               );
             })}
