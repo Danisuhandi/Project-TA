@@ -8,6 +8,7 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const KEUNGGULAN_ITEMS = [
   "Kurikulum Merdeka",
@@ -23,7 +24,7 @@ export function SchoolOverviewSection() {
     >
       <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 xl:gap-16">
         {/* Kolom Kiri — Narasi Utama & Keunggulan Sekolah */}
-        <div className="lg:col-span-7">
+        <ScrollReveal variant="fade-right" delay={0} className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-800">
             <ShieldCheck
               className="w-3.5 h-3.5 text-blue-700 shrink-0"
@@ -76,10 +77,14 @@ export function SchoolOverviewSection() {
               </span>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Kolom Kanan — Kartu Identitas Resmi Sekolah */}
-        <div className="lg:col-span-5 w-full lg:max-w-[460px] lg:ml-auto">
+        <ScrollReveal
+          variant="fade-left"
+          delay={140}
+          className="lg:col-span-5 w-full lg:max-w-[460px] lg:ml-auto"
+        >
           <div className="rounded-2xl bg-white border border-slate-200/85 shadow-sm p-6">
             {/* Header Kartu */}
             <div className="flex items-start justify-between gap-3">
@@ -163,7 +168,7 @@ export function SchoolOverviewSection() {
               </p>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

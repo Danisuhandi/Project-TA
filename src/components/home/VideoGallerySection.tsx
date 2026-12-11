@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Clock, ExternalLink, Film, Play } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export type VideoPlatform = "YouTube" | "Instagram" | "Facebook" | "TikTok";
 
@@ -57,22 +58,27 @@ export function VideoGallerySection() {
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-            Galeri Video Sekolah
-          </h2>
-          <p className="text-xs font-medium text-slate-500 sm:text-sm">
-            YouTube, Instagram, TikTok &amp; Facebook
-          </p>
-        </div>
+        <ScrollReveal variant="fade-up" delay={0}>
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Galeri Video Sekolah
+            </h2>
+            <p className="text-xs font-medium text-slate-500 sm:text-sm">
+              YouTube, Instagram, TikTok &amp; Facebook
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Grid Kartu Video 3 Kolom */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SCHOOL_VIDEOS.map((video) => (
-            <article
+          {SCHOOL_VIDEOS.map((video, index) => (
+            <ScrollReveal
               key={video.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-200 hover:shadow-md"
+              variant="fade-up"
+              delay={index * 100}
+              className="h-full"
             >
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-200 hover:shadow-md">
               {/* Area Cover / Thumbnail Atas */}
               <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#0F1B4C] via-[#162768] to-[#0A1236]">
                 {video.thumbnailUrl ? (
@@ -171,7 +177,8 @@ export function VideoGallerySection() {
                   <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </a>
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

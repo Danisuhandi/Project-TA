@@ -7,10 +7,13 @@ import { TeachersStaffSection } from "@/components/home/TeachersStaffSection";
 import { VideoGallerySection } from "@/components/home/VideoGallerySection";
 import { NewsAnnouncementsSection } from "@/components/home/NewsAnnouncementsSection";
 import { ChatbotFloatingButton } from "@/components/chatbot/ChatbotFloatingButton";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F4F6F9] text-slate-900">
+    <div className="min-h-screen overflow-x-clip bg-[#F4F6F9] text-slate-900">
+      <ScrollProgressBar />
+
       <Navbar />
 
       <main className="pb-2 sm:pb-4">

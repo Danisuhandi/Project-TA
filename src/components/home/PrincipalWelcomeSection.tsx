@@ -11,6 +11,7 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 type AchievementIconKey = "award" | "medal" | "music" | "palette" | "trophy";
 type AchievementAccent = "amber" | "blue" | "indigo" | "rose" | "emerald";
@@ -121,7 +122,8 @@ export function PrincipalWelcomeSection() {
     <section className="w-full bg-[#F4F6F9] pb-12 sm:pb-16">
       <div className="mx-auto max-w-[1380px] space-y-6 px-4 sm:px-6 lg:px-8">
         {/* Kartu 1 — Banner Capaian Prestasi (2 Kolom Responsif) */}
-        <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/85 shadow-sm grid grid-cols-1 lg:grid-cols-12">
+        <ScrollReveal variant="fade-up" delay={100}>
+          <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/85 shadow-sm grid grid-cols-1 lg:grid-cols-12">
           {/* Panel Kiri — Sorotan Total Prestasi */}
           <div className="lg:col-span-3 bg-gradient-to-br from-[#0B194B] via-[#13286E] to-[#1C3A94] p-6 sm:p-7 flex flex-col justify-center text-white relative overflow-hidden">
             <div
@@ -248,12 +250,17 @@ export function PrincipalWelcomeSection() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Kartu 2 — Sambutan Kepala Sekolah */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-10">
           <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
             {/* Kolom Kiri — Bingkai Foto & Identitas Pimpinan */}
-            <div className="flex flex-col items-center text-center md:col-span-4 lg:col-span-3">
+            <ScrollReveal
+              variant="fade-right"
+              delay={0}
+              className="flex flex-col items-center text-center md:col-span-4 lg:col-span-3"
+            >
               <div className="relative flex h-56 w-44 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-b from-blue-50 to-slate-100 shadow-2xs sm:h-60 sm:w-48">
                 <Image
                   src="/images/P4.jpg"
@@ -275,10 +282,14 @@ export function PrincipalWelcomeSection() {
                   NUPTK. 4743753655300062
                 </p>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Kolom Kanan — Teks Sambutan */}
-            <div className="md:col-span-8 lg:col-span-9">
+            <ScrollReveal
+              variant="fade-left"
+              delay={140}
+              className="md:col-span-8 lg:col-span-9"
+            >
               <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-800">
                 <CheckCircle2
                   className="h-3.5 w-3.5 text-blue-700"
@@ -319,7 +330,7 @@ export function PrincipalWelcomeSection() {
                 Mari bertumbuh bersama kami — Let&rsquo;s Open Your Mind With
                 Us. Tuhan Yesus memberkati.
               </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

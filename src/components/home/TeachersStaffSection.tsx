@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export interface TeacherStaffItem {
   id: string;
@@ -94,23 +95,26 @@ export function TeachersStaffSection() {
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-            Dewan Guru &amp; Staf Sekolah
-          </h2>
+        <ScrollReveal variant="fade-up" delay={0}>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Dewan Guru &amp; Staf Sekolah
+            </h2>
 
-          <button
-            type="button"
-            onClick={() => setDirectoryOpen(true)}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition-colors hover:text-[#1B3180] sm:text-sm"
-          >
-            <span>Lihat Direktori Guru &amp; Staf</span>
-            <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => setDirectoryOpen(true)}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition-colors hover:text-[#1B3180] sm:text-sm"
+            >
+              <span>Lihat Direktori Guru &amp; Staf</span>
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
+        </ScrollReveal>
 
         {/* Seamless Infinite Horizontal Marquee */}
-        <div className="relative overflow-hidden py-1">
+        <ScrollReveal variant="fade-up" delay={120}>
+          <div className="relative overflow-hidden py-1">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#F4F6F9] to-transparent sm:w-12"
@@ -136,6 +140,7 @@ export function TeachersStaffSection() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
 
       {/* Modal Direktori Lengkap Guru & Staf */}

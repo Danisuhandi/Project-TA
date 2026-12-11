@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Calendar, ChevronRight, Newspaper, X } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export interface AnnouncementItem {
   id: string;
@@ -76,37 +77,44 @@ export function NewsAnnouncementsSection() {
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-            Warta &amp; Pengumuman Sekolah
-          </h2>
+        <ScrollReveal variant="fade-up" delay={0}>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Warta &amp; Pengumuman Sekolah
+            </h2>
 
-          <button
-            type="button"
-            onClick={() => setShowAllModal(true)}
-            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-slate-700 transition-colors hover:text-[#1B3180] sm:text-sm"
-          >
-            <span>Lihat Semua Informasi</span>
-            <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => setShowAllModal(true)}
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-slate-700 transition-colors hover:text-[#1B3180] sm:text-sm"
+            >
+              <span>Lihat Semua Informasi</span>
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
+        </ScrollReveal>
 
         {/* Grid Kartu Pengumuman 3 Kolom */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SCHOOL_ANNOUNCEMENTS.map((item) => (
-            <article
+          {SCHOOL_ANNOUNCEMENTS.map((item, index) => (
+            <ScrollReveal
               key={item.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => setSelectedItem(item)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setSelectedItem(item);
-                }
-              }}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-200 hover:shadow-md focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
+              variant="fade-up"
+              delay={index * 100}
+              className="h-full"
             >
+              <article
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedItem(item)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedItem(item);
+                  }
+                }}
+                className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:border-blue-200 hover:shadow-md focus:ring-2 focus:ring-blue-700/20 focus:outline-none"
+              >
               {/* Area Preview Poster / Pamflet Atas */}
               <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50/70 to-slate-200/70 p-3">
                 {/* Badge Kiri Atas */}
@@ -204,7 +212,8 @@ export function NewsAnnouncementsSection() {
                   </span>
                 </div>
               </div>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>
