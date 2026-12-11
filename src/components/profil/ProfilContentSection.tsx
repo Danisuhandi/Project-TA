@@ -52,8 +52,10 @@ const IDENTITY_LEFT_ITEMS: readonly SchoolIdentityItem[] = [
   },
   { label: "Kepala Sekolah", value: "Ermina Deasya Zwesty, S.Pd., M.Pd." },
   { label: "NUPTK Kepala Sekolah", value: "4743753655300062", isMono: true },
-  { label: "Ketua Komite Sekolah", value: "Diana" },
-  { label: "Pengawas SD", value: "Fx. Deni Iswanto, M.Pd." },
+  {
+    label: "Kurikulum & Pendekatan",
+    value: "Kurikulum Merdeka (Deep Learning)",
+  },
 ];
 
 const IDENTITY_RIGHT_ITEMS: readonly SchoolIdentityItem[] = [
@@ -71,10 +73,6 @@ const IDENTITY_RIGHT_ITEMS: readonly SchoolIdentityItem[] = [
     href: "https://www.instagram.com/mydolphinchristianschool_",
   },
   { label: "Motto Sekolah", value: "Let’s Open Your Mind With Us" },
-  {
-    label: "Kurikulum & Pendekatan",
-    value: "Kurikulum Merdeka (Deep Learning)",
-  },
 ];
 
 interface StaffMember {
