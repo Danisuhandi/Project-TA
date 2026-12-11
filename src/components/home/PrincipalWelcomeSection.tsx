@@ -43,32 +43,22 @@ export function PrincipalWelcomeSection() {
               <div className="relative flex h-56 w-44 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-b from-blue-50 to-slate-100 shadow-2xs sm:h-60 sm:w-48">
                 <Image
                   src="/images/P4.jpg"
-                  alt="Kepala SD My Dolphin Christian School"
+                  alt="Ermina Deasya Zwesty, S.Pd., M.Pd."
                   fill
                   unoptimized
                   className="object-cover object-top"
                 />
-                <div className="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1 shadow-xs">
-                  <Image
-                    src="/images/P1RB.png"
-                    alt="Logo SD My Dolphin Christian School"
-                    width={28}
-                    height={28}
-                    unoptimized
-                    className="h-full w-full object-contain"
-                  />
-                </div>
               </div>
 
-              <div className="mt-3.5">
-                <p className="text-sm font-bold text-slate-900">
-                  Kepala SD My Dolphin
+              <div className="mt-3.5 text-center">
+                <p className="text-center text-sm font-bold leading-snug text-slate-900">
+                  Ermina Deasya Zwesty, S.Pd., M.Pd.
                 </p>
                 <p className="mt-0.5 text-xs text-slate-600">
-                  SD My Dolphin Christian School
+                  Kepala SD My Dolphin Christian School
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-400">
-                  Kota Bandar Lampung
+                  NUPTK. 4743753655300062
                 </p>
               </div>
             </div>

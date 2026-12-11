@@ -14,8 +14,6 @@ import {
 export interface TeacherStaffItem {
   id: string;
   name: string;
-  role: string;
-  shortBadge: string;
   photoUrl?: string;
 }
 
@@ -23,29 +21,21 @@ export const TEACHERS_DATA: TeacherStaffItem[] = [
   {
     id: "guru-1",
     name: "Edgy Christinaningrat, S.IP.,MM",
-    role: "Wali Kelas I",
-    shortBadge: "Kelas I",
     photoUrl: "/images/P5.jpeg",
   },
   {
     id: "guru-2",
     name: "Febriany, S.Pd.",
-    role: "Wali Kelas II",
-    shortBadge: "Kelas II",
     photoUrl: "/images/P6.jpg",
   },
   {
     id: "guru-3",
     name: "Aditya Pratama Sihotang",
-    role: "Wali Kelas III",
-    shortBadge: "Kelas III",
     photoUrl: "/images/P7.jpeg",
   },
   {
     id: "guru-4",
     name: "Jessica",
-    role: "Wali Kelas IV",
-    shortBadge: "Kelas IV",
     photoUrl: "/images/P8.jpg",
   },
 ];
@@ -78,26 +68,16 @@ function TeacherCard({
             className="object-cover object-top"
           />
         ) : (
-          <>
-            <UserRound
-              className="h-14 w-14 text-white/80"
-              strokeWidth={1.75}
-            />
-            <div className="absolute right-2 bottom-2 left-2 flex justify-center">
-              <span className="truncate rounded-md border border-white/20 bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
-                {item.shortBadge}
-              </span>
-            </div>
-          </>
+          <UserRound
+            className="h-14 w-14 text-white/80"
+            strokeWidth={1.75}
+          />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-center px-1 pt-2.5 pb-1 text-center">
+      <div className="flex min-h-[48px] flex-1 items-center justify-center px-1 pt-2.5 pb-1 text-center">
         <p className="line-clamp-2 text-xs font-bold leading-snug text-slate-900">
           {item.name}
-        </p>
-        <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">
-          {item.role}
         </p>
       </div>
     </div>
