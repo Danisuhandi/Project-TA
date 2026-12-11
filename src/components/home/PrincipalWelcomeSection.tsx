@@ -74,27 +74,36 @@ export function PrincipalWelcomeSection() {
               </div>
 
               <h2 className="mt-4 text-2xl leading-snug font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                Mewujudkan Generasi Berkarakter Kristiani, Cerdas, dan Berdaya
-                Saing
+                Mewujudkan Lulusan Berlandaskan Takut akan Tuhan, IPTEK, dan
+                Seni Budaya
               </h2>
 
-              <p className="mt-4 text-xs font-medium text-slate-700 sm:text-sm">
-                Salam Sejahtera bagi kita semua,
+              <p className="mt-4 text-xs font-semibold text-slate-800 sm:text-sm">
+                Puji syukur kepada Tuhan Yesus Kristus, salam sejahtera bagi
+                kita semua,
               </p>
 
               <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Selamat datang di Portal Resmi Smart SPMB SD My Dolphin
-                Christian School. Di era transformasi digital saat ini, kami
-                berkomitmen menghadirkan layanan penerimaan murid baru yang
-                modern, transparan, dan mudah diakses oleh setiap orang tua.
-                Melalui kurikulum yang adaptif, pembinaan karakter Kristiani,
-                serta pendampingan tenaga pendidik berpengalaman, kami siap
-                mendampingi putra-putri Anda bertumbuh menjadi generasi unggul
-                dan berakhlak mulia.
+                Selamat datang di Portal Resmi Smart SPMB SD Swasta My Dolphin
+                Christian School Bandar Lampung. Berlandaskan visi sekolah untuk
+                mewujudkan lulusan yang takut akan Tuhan, menguasai IPTEK, serta
+                mencintai seni dan budaya, kami menyelenggarakan Kurikulum
+                Merdeka dengan pendekatan Pembelajaran Mendalam (Deep Learning)
+                yang berkesadaran, bermakna, dan menggembirakan.
               </p>
 
-              <p className="mt-4 text-xs font-medium text-slate-700 sm:text-sm">
-                Tuhan memberkati langkah pendidikan putra-putri kita semua.
+              <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Melalui pembinaan karakter Kristiani, pembiasaan 5S dan Gerakan
+                7 Kebiasaan Anak Indonesia Hebat, pengenalan Koding dan
+                Kecerdasan Artifisial (AI), serta lingkungan belajar yang aman
+                dan penuh kebinekaan, kami berkomitmen mendampingi setiap
+                keunikan putra-putri Anda agar bertumbuh menjadi pribadi yang
+                cerdas, jujur, kreatif, dan bijaksana.
+              </p>
+
+              <p className="mt-4 text-xs font-semibold text-slate-800 sm:text-sm">
+                Mari bertumbuh bersama kami — Let&rsquo;s Open Your Mind With
+                Us. Tuhan Yesus memberkati.
               </p>
             </div>
           </div>
