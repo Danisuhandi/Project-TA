@@ -302,7 +302,7 @@ export function Footer() {
                 className="h-3.5 w-3.5 text-blue-300"
                 strokeWidth={1.75}
               />
-              <span>Terakreditasi A</span>
+              <span>Terakreditasi B</span>
             </span>
             <span className="inline-flex items-center rounded-md border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-blue-100 tabular-nums">
               SPMB TA 2027/2028

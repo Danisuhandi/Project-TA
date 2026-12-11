@@ -60,7 +60,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     highlights: [
       "Motto Pendidikan: Let's Open Your Mind With Us",
       "Lingkungan Belajar Ramah Anak & Berbasis Teknologi",
-      "Terakreditasi A • Panjang, Kota Bandar Lampung",
+      "Terakreditasi B • Panjang, Kota Bandar Lampung",
     ],
     primaryCta: { label: "Profil Sekolah", href: "/profil" },
     secondaryCta: { label: "Cek Status Berkas", href: "/cek-status" },

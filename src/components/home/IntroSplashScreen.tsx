@@ -308,7 +308,7 @@ export function IntroSplashScreen() {
             isEnter ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100"
           }`}
         >
-          Terakreditasi A • Kota Bandar Lampung, Provinsi Lampung
+          Terakreditasi B • Kota Bandar Lampung, Provinsi Lampung
         </p>
 
         {/* Status Boot AI Bertahap + Persentase */}

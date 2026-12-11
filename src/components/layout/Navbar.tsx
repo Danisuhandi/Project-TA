@@ -91,7 +91,7 @@ export function Navbar() {
             <p className="text-sm font-bold leading-tight tracking-wide text-white uppercase sm:text-base">
               SD MY DOLPHIN CHRISTIAN SCHOOL
             </p>
-            <p className="mt-0.5 text-xs text-blue-200">Terakreditasi A</p>
+            <p className="mt-0.5 text-xs text-blue-200">Terakreditasi B</p>
           </div>
         </Link>
 
