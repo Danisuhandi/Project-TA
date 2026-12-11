@@ -92,7 +92,7 @@ export function TeachersStaffSection() {
       id="guru-staf"
       className="w-full scroll-mt-24 bg-[#F4F6F9] pb-12 sm:pb-16"
     >
-      <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">

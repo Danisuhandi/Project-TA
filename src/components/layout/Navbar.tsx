@@ -70,7 +70,7 @@ export function Navbar() {
         <rect width="100%" height="100%" fill="url(#navbar-geo-pattern)" />
       </svg>
 
-      <div className="relative z-10 mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="relative z-10 mx-auto flex h-20 max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Identitas Sekolah (Kiri) */}
         <Link
           href="/"

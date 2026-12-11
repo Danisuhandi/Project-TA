@@ -55,7 +55,7 @@ export function VideoGallerySection() {
       id="galeri-video"
       className="w-full scroll-mt-24 bg-[#F4F6F9] pb-14 sm:pb-16"
     >
-      <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">

@@ -21,7 +21,7 @@ export function SchoolOverviewSection() {
       id="profil"
       className="w-full scroll-mt-24 bg-[#F4F6F9] py-10 sm:py-14"
     >
-      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 xl:gap-16">
         {/* Kolom Kiri — Narasi Utama & Keunggulan Sekolah */}
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-800">
@@ -79,7 +79,7 @@ export function SchoolOverviewSection() {
         </div>
 
         {/* Kolom Kanan — Kartu Identitas Resmi Sekolah */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 w-full lg:max-w-[460px] lg:ml-auto">
           <div className="rounded-2xl bg-white border border-slate-200/85 shadow-sm p-6">
             {/* Header Kartu */}
             <div className="flex items-start justify-between gap-3">

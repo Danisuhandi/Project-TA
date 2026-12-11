@@ -266,7 +266,7 @@ export function Footer() {
       </div>
 
       {/* Grid Konten Utama */}
-      <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 sm:py-10 lg:grid-cols-[1.35fr_0.95fr_0.9fr_1.35fr] lg:gap-8">
+      <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 items-start gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 sm:py-10 lg:grid-cols-[1.35fr_0.95fr_0.9fr_1.35fr] lg:gap-8 lg:px-8">
         {/* Kolom 1 — Identitas & Akreditasi Sekolah */}
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
           <div className="flex flex-col items-center gap-3 sm:flex-row">
@@ -407,9 +407,11 @@ export function Footer() {
       </div>
 
       {/* Bar Hak Cipta Paling Bawah */}
-      <div className="relative z-10 flex items-center justify-center border-t border-white/10 bg-[#0A1128] px-4 py-3 text-center text-xs text-blue-200/75">
-        © 2026 SD My Dolphin Christian School. Hak Cipta Dilindungi
-        Undang-Undang.
+      <div className="relative z-10 border-t border-white/10 bg-[#0A1128] py-3 text-center text-xs text-blue-200/75">
+        <div className="mx-auto flex max-w-[1380px] items-center justify-center px-4 sm:px-6 lg:px-8">
+          © 2026 SD My Dolphin Christian School. Hak Cipta Dilindungi
+          Undang-Undang.
+        </div>
       </div>
     </footer>
   );

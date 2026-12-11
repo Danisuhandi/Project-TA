@@ -107,7 +107,7 @@ export function HeroBanner() {
   return (
     <section
       id="beranda"
-      className="max-w-[1140px] mx-auto px-4 sm:px-6 pt-6 sm:pt-8"
+      className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8"
     >
       <div
         onMouseEnter={() => setIsPaused(true)}
@@ -144,7 +144,7 @@ export function HeroBanner() {
         </button>
 
         {/* Grid Konten Utama 2 Kolom */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8 lg:px-12 lg:py-9">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8 lg:px-14 xl:px-16 lg:py-9">
           {/* Kolom Kiri: Bingkai Poster Vertikal Utuh */}
           <div className="lg:col-span-5 flex justify-center">
             <button

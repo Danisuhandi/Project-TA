@@ -95,7 +95,7 @@ export function ProfilContentSection() {
 
   return (
     <section className="bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-10 sm:py-12">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Halaman Profil (Rata Kiri) */}
         <header className="text-left">
           <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 border border-blue-100 px-3 py-1.5 text-xs font-semibold text-[#16265C]">

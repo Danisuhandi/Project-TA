@@ -119,7 +119,7 @@ const BADGE_VARIANT_CONFIG: Record<
 export function PrincipalWelcomeSection() {
   return (
     <section className="w-full bg-[#F4F6F9] pb-12 sm:pb-16">
-      <div className="mx-auto max-w-[1140px] space-y-6 px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] space-y-6 px-4 sm:px-6 lg:px-8">
         {/* Kartu 1 — Banner Capaian Prestasi (2 Kolom Responsif) */}
         <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/85 shadow-sm grid grid-cols-1 lg:grid-cols-12">
           {/* Panel Kiri — Sorotan Total Prestasi */}
