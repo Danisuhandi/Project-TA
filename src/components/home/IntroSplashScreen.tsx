@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Cpu } from "lucide-react";
+
+let hasIntroPlayed = false;
 
 type SplashPhase = "enter" | "loading" | "splitting" | "done";
 
@@ -23,11 +26,22 @@ function getBootStatusText(progress: number): string {
 }
 
 export function IntroSplashScreen() {
+  const pathname = usePathname();
+  const isLoginRoute = pathname?.startsWith("/login") ?? false;
+  const [isVisible, setIsVisible] = useState<boolean>(
+    () => !hasIntroPlayed && !isLoginRoute
+  );
   const [phase, setPhase] = useState<SplashPhase>("enter");
   const [progress, setProgress] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    hasIntroPlayed = true;
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
     document.body.style.overflow = "hidden";
 
     let progressRafId = 0;
@@ -57,6 +71,7 @@ export function IntroSplashScreen() {
 
     const doneTimer = window.setTimeout(() => {
       setPhase("done");
+      setIsVisible(false);
       document.body.style.overflow = "";
     }, 3350);
 
@@ -67,10 +82,10 @@ export function IntroSplashScreen() {
       window.cancelAnimationFrame(progressRafId);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [isVisible]);
 
   useEffect(() => {
-    if (phase === "done") return;
+    if (!isVisible || phase === "done") return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -163,9 +178,9 @@ export function IntroSplashScreen() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
     };
-  }, [phase]);
+  }, [isVisible, phase]);
 
-  if (phase === "done") {
+  if (!isVisible || phase === "done") {
     return null;
   }
 

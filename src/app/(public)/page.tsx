@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { IntroSplashScreen } from "@/components/home/IntroSplashScreen";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { SchoolOverviewSection } from "@/components/home/SchoolOverviewSection";
 import { PrincipalWelcomeSection } from "@/components/home/PrincipalWelcomeSection";
@@ -12,8 +11,6 @@ import { ChatbotFloatingButton } from "@/components/chatbot/ChatbotFloatingButto
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F4F6F9] text-slate-900">
-      <IntroSplashScreen />
-
       <Navbar />
 
       <main className="pb-2 sm:pb-4">
