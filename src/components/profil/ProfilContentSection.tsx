@@ -4,22 +4,30 @@ import { useState } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
+  Armchair,
+  BookOpen,
+  Briefcase,
   Building2,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Compass,
   Cpu,
-  FolderClock,
+  Droplets,
+  Heart,
   HeartHandshake,
-  Landmark,
   Layers,
+  Monitor,
   Palette,
   Search,
   ShieldCheck,
+  Sparkles,
+  Sprout,
   Target,
+  Trophy,
   Users,
   X,
+  Zap,
 } from "lucide-react";
 
 type ProfilTabKey =
@@ -29,10 +37,118 @@ type ProfilTabKey =
   | "identitas"
   | "fasilitas";
 
-type EmptyStateTabKey = Exclude<
-  ProfilTabKey,
-  "visi-misi" | "struktur" | "guru-staff" | "identitas"
->;
+type FacilityIconKey =
+  | "building"
+  | "monitor"
+  | "book"
+  | "trophy"
+  | "heart"
+  | "sparkles"
+  | "briefcase"
+  | "users"
+  | "sofa"
+  | "sprout"
+  | "droplets"
+  | "zap";
+
+interface FacilityItem {
+  id: string;
+  title: string;
+  badge: string;
+  icon: FacilityIconKey;
+}
+
+const FACILITIES_PER_PAGE = 6;
+
+const FACILITIES_LIST: readonly FacilityItem[] = [
+  {
+    id: "ruang-belajar",
+    title: "Ruang Belajar Kondusif & Nyaman",
+    badge: "Prasarana Utama",
+    icon: "building",
+  },
+  {
+    id: "lab-komputer",
+    title: "Laboratorium Komputer (TIK & Koding)",
+    badge: "Pembelajaran TIK",
+    icon: "monitor",
+  },
+  {
+    id: "taman-baca",
+    title: "Taman Baca & Sudut Literasi",
+    badge: "Sarana Literasi",
+    icon: "book",
+  },
+  {
+    id: "lapangan-bermain",
+    title: "Lapangan Bermain & Area Olahraga",
+    badge: "Aktivitas Jasmani",
+    icon: "trophy",
+  },
+  {
+    id: "uks-p3k",
+    title: "Ruang Unit Kesehatan Sekolah (UKS) & P3K",
+    badge: "Layanan Kesehatan",
+    icon: "heart",
+  },
+  {
+    id: "ruang-serbaguna",
+    title: "Ruang Serba Guna & Bina Karakter",
+    badge: "Kegiatan Bersama",
+    icon: "sparkles",
+  },
+  {
+    id: "ruang-kepsek",
+    title: "Ruang Kepala Sekolah",
+    badge: "Ruang Pimpinan",
+    icon: "briefcase",
+  },
+  {
+    id: "ruang-guru",
+    title: "Ruang Dewan Guru",
+    badge: "Ruang Pendidik",
+    icon: "users",
+  },
+  {
+    id: "ruang-tunggu",
+    title: "Ruang Tunggu Orang Tua & Tamu",
+    badge: "Layanan Tamu",
+    icon: "sofa",
+  },
+  {
+    id: "taman-edukasi",
+    title: "Taman Tanaman Hias, Buah & Apotek Hidup",
+    badge: "Sumber Belajar",
+    icon: "sprout",
+  },
+  {
+    id: "toilet-wastafel",
+    title: "Toilet Bersih & Fasilitas Cuci Tangan Air Mengalir",
+    badge: "Sanitasi & Higienis",
+    icon: "droplets",
+  },
+  {
+    id: "listrik-air",
+    title: "Instalasi Listrik & Sumber Air Bersih",
+    badge: "Utilitas Sekolah",
+    icon: "zap",
+  },
+];
+
+const FACILITY_ICON_MAP: Record<FacilityIconKey, LucideIcon> = {
+  building: Building2,
+  monitor: Monitor,
+  book: BookOpen,
+  trophy: Trophy,
+  heart: Heart,
+  sparkles: Sparkles,
+  briefcase: Briefcase,
+  users: Users,
+  sofa: Armchair,
+  sprout: Sprout,
+  droplets: Droplets,
+  zap: Zap,
+};
 
 interface SchoolIdentityItem {
   label: string;
@@ -311,21 +427,6 @@ const ORG_STUDENTS: OrgStudentsData = {
   subtitle: "19 Siswa Aktif • Kelas I – VI (Fase A, B & C)",
 };
 
-const EMPTY_STATE_TABS: Record<
-  EmptyStateTabKey,
-  {
-    icon: LucideIcon;
-    sectionTitle: string;
-    emptyTitle: string;
-  }
-> = {
-  fasilitas: {
-    icon: Landmark,
-    sectionTitle: "Sarana & Prasarana Pembelajaran",
-    emptyTitle: "Data Fasilitas Sekolah Belum Tersedia",
-  },
-};
-
 function IdentityDetailRow({ item }: { item: SchoolIdentityItem }) {
   return (
     <div className="py-4 flex items-start justify-between gap-4">
@@ -451,9 +552,21 @@ export function ProfilContentSection() {
   const [activeTab, setActiveTab] = useState<ProfilTabKey>("visi-misi");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [facilityPage, setFacilityPage] = useState<number>(1);
 
-  const activeEmptyTab =
-    activeTab === "fasilitas" ? EMPTY_STATE_TABS[activeTab] : null;
+  const totalFacilityPages = Math.ceil(
+    FACILITIES_LIST.length / FACILITIES_PER_PAGE
+  );
+  const facilityOffset = (facilityPage - 1) * FACILITIES_PER_PAGE;
+  const paginatedFacilities = FACILITIES_LIST.slice(
+    facilityOffset,
+    facilityOffset + FACILITIES_PER_PAGE
+  );
+  const facilityStart = facilityOffset + 1;
+  const facilityEnd = Math.min(
+    facilityOffset + FACILITIES_PER_PAGE,
+    FACILITIES_LIST.length
+  );
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredStaff = STAFF_DIRECTORY.filter((item) => {
@@ -1045,25 +1158,114 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 5: Wadah Kosong Bersih (Menunggu Konfirmasi Data Resmi Sekolah) */}
-        {activeEmptyTab && (
+        {/* Konten Tab 5: Fasilitas & Sarana Sekolah */}
+        {activeTab === "fasilitas" && (
           <div role="tabpanel">
-            <SectionHeading
-              icon={activeEmptyTab.icon}
-              title={activeEmptyTab.sectionTitle}
-            />
+            {/* Header Seksi Tab */}
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Building2 className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                Fasilitas &amp; Sarana Sekolah
+              </h2>
+            </div>
 
-            <div className="mt-5 rounded-2xl bg-white border border-dashed border-slate-300/90 px-6 py-14 sm:py-16 flex flex-col items-center justify-center text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-                <FolderClock className="h-6 w-6" strokeWidth={1.75} />
-              </div>
-              <h3 className="mt-4 text-sm sm:text-base font-bold text-slate-800">
-                {activeEmptyTab.emptyTitle}
-              </h3>
-              <p className="mt-1.5 max-w-md text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Informasi resmi pada bagian ini sedang dalam tahap pendataan dan
-                konfirmasi bersama pihak SD My Dolphin Christian School.
+            {/* Grid Kartu 3 Kolom (6 Kartu per Halaman) */}
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {paginatedFacilities.map((facility) => {
+                const FacilityIcon = FACILITY_ICON_MAP[facility.icon];
+                return (
+                  <div
+                    key={facility.id}
+                    className="rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs hover:border-blue-200 hover:shadow-sm transition-all flex flex-col justify-between min-h-[132px]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="h-10 w-10 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-[#1A235C] shrink-0">
+                        <FacilityIcon className="h-5 w-5" strokeWidth={1.75} />
+                      </span>
+                      <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1A235C] whitespace-nowrap">
+                        {facility.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-5">
+                      <h3 className="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
+                        {facility.title}
+                      </h3>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bar Paginasi Bawah */}
+            <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
+                Menampilkan{" "}
+                <span className="font-bold text-slate-800 tabular-nums">
+                  {facilityStart}–{facilityEnd}
+                </span>{" "}
+                dari{" "}
+                <span className="font-bold text-slate-800 tabular-nums">
+                  {FACILITIES_LIST.length}
+                </span>{" "}
+                fasilitas sarana • Halaman{" "}
+                <span className="font-bold text-slate-800 tabular-nums">
+                  {facilityPage}
+                </span>{" "}
+                dari{" "}
+                <span className="font-bold text-slate-800 tabular-nums">
+                  {totalFacilityPages}
+                </span>
               </p>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={facilityPage <= 1}
+                  onClick={() =>
+                    setFacilityPage((prev) => Math.max(1, prev - 1))
+                  }
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Sebelumnya</span>
+                </button>
+
+                {Array.from(
+                  { length: totalFacilityPages },
+                  (_, idx) => idx + 1
+                ).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setFacilityPage(pageNum)}
+                    aria-current={facilityPage === pageNum ? "page" : undefined}
+                    className={
+                      facilityPage === pageNum
+                        ? "h-8 min-w-8 px-2 rounded-lg text-xs font-bold bg-[#1A235C] text-white transition cursor-pointer tabular-nums"
+                        : "h-8 min-w-8 px-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer tabular-nums"
+                    }
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  disabled={facilityPage >= totalFacilityPages}
+                  onClick={() =>
+                    setFacilityPage((prev) =>
+                      Math.min(totalFacilityPages, prev + 1)
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                >
+                  <span>Berikutnya</span>
+                  <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </button>
+              </div>
             </div>
           </div>
         )}
