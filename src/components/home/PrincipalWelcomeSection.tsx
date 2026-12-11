@@ -125,36 +125,36 @@ export function PrincipalWelcomeSection() {
         <ScrollReveal variant="fade-up" delay={100}>
           <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/85 shadow-sm grid grid-cols-1 lg:grid-cols-12">
           {/* Panel Kiri — Sorotan Total Prestasi */}
-          <div className="lg:col-span-3 bg-gradient-to-br from-[#0B194B] via-[#13286E] to-[#1C3A94] p-6 sm:p-7 flex flex-col justify-center text-white relative overflow-hidden">
+          <div className="lg:col-span-3 bg-gradient-to-br from-[#0B194B] via-[#13286E] to-[#1C3A94] p-6 sm:p-7 flex flex-col items-center justify-center text-center text-white relative overflow-hidden">
             <div
               aria-hidden="true"
               className="absolute -top-10 -left-10 h-36 w-36 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"
             />
 
-            <div className="relative z-10 flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-amber-300/30 shadow-[0_0_24px_rgba(251,191,36,0.22)]">
-                <Award
-                  className="h-7 w-7 text-amber-300"
-                  strokeWidth={1.75}
-                />
+            <div className="relative z-10 w-full flex flex-col items-center justify-center text-center">
+              <div className="flex items-center justify-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-amber-300/30 shadow-[0_0_24px_rgba(251,191,36,0.22)]">
+                  <Award
+                    className="h-7 w-7 text-amber-300"
+                    strokeWidth={1.75}
+                  />
+                </div>
+
+                <div className="text-left">
+                  <span className="block text-[11px] font-bold tracking-wider uppercase text-blue-200/90">
+                    CAPAIAN PRESTASI
+                  </span>
+                  <span className="block text-4xl sm:text-[42px] font-extrabold leading-none mt-1 tabular-nums bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400 bg-clip-text text-transparent">
+                    {ACHIEVEMENT_SUMMARY.total}
+                  </span>
+                </div>
               </div>
 
-              <div>
-                <span className="block text-[11px] font-bold tracking-wider uppercase text-blue-200/90">
-                  CAPAIAN PRESTASI
-                </span>
-                <span className="block text-4xl sm:text-[42px] font-extrabold leading-none mt-1 tabular-nums bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400 bg-clip-text text-transparent">
-                  {ACHIEVEMENT_SUMMARY.total}
-                </span>
-              </div>
-            </div>
-
-            <div className="relative z-10">
-              <p className="mt-3 text-xs font-bold tracking-wider uppercase text-amber-300">
+              <p className="mt-3 text-center text-xs font-bold tracking-wider uppercase text-amber-300">
                 {ACHIEVEMENT_SUMMARY.label}
               </p>
-              <div className="my-3 border-t border-white/15" />
-              <p className="text-[11px] font-medium tracking-wide text-blue-100/80">
+              <div className="w-full max-w-[230px] mx-auto my-3.5 border-t border-white/15" />
+              <p className="text-center text-[11px] font-medium tracking-wide text-blue-100/80">
                 {ACHIEVEMENT_SUMMARY.school}
               </p>
             </div>
