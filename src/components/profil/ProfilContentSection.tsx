@@ -34,15 +34,13 @@ type EmptyStateTabKey = Exclude<
   "visi-misi" | "struktur" | "guru-staff"
 >;
 
-type StaffCategoryFilter = "Semua" | "Guru" | "Tendik";
-
 interface StaffMember {
   id: string;
   name: string;
   role: string;
   education: string;
   nuptk?: string;
-  category: "Guru" | "Tendik";
+  category: "Guru";
   photo: string;
 }
 
@@ -99,7 +97,7 @@ const STAFF_DIRECTORY: readonly StaffMember[] = [
 const PROFIL_TABS: readonly { key: ProfilTabKey; label: string }[] = [
   { key: "visi-misi", label: "Visi Misi" },
   { key: "struktur", label: "Struktur Organisasi" },
-  { key: "guru-staff", label: "Guru & Staff" },
+  { key: "guru-staff", label: "Dewan Guru" },
   { key: "identitas", label: "Identitas Sekolah" },
   { key: "fasilitas", label: "Fasilitas" },
 ];
@@ -382,8 +380,6 @@ function SectionHeading({
 export function ProfilContentSection() {
   const [activeTab, setActiveTab] = useState<ProfilTabKey>("visi-misi");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] =
-    useState<StaffCategoryFilter>("Semua");
   const [currentPage, setCurrentPage] = useState(1);
 
   const activeEmptyTab =
@@ -393,19 +389,8 @@ export function ProfilContentSection() {
       ? null
       : EMPTY_STATE_TABS[activeTab];
 
-  const totalAll = STAFF_DIRECTORY.length;
-  const totalGuru = STAFF_DIRECTORY.filter(
-    (item) => item.category === "Guru"
-  ).length;
-  const totalTendik = STAFF_DIRECTORY.filter(
-    (item) => item.category === "Tendik"
-  ).length;
-
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredStaff = STAFF_DIRECTORY.filter((item) => {
-    const matchesCategory =
-      selectedCategory === "Semua" || item.category === selectedCategory;
-    if (!matchesCategory) return false;
     if (!normalizedQuery) return true;
 
     return (
@@ -437,14 +422,8 @@ export function ProfilContentSection() {
     setCurrentPage(1);
   };
 
-  const handleCategoryChange = (category: StaffCategoryFilter) => {
-    setSelectedCategory(category);
-    setCurrentPage(1);
-  };
-
-  const handleResetFilters = () => {
+  const handleResetSearch = () => {
     setSearchQuery("");
-    setSelectedCategory("Semua");
     setCurrentPage(1);
   };
 
@@ -751,7 +730,7 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 3: Guru & Staff (Direktori Interaktif) */}
+        {/* Konten Tab 3: Dewan Guru (Direktori Interaktif) */}
         {activeTab === "guru-staff" && (
           <div role="tabpanel">
             {/* Header Seksi Tab */}
@@ -761,15 +740,16 @@ export function ProfilContentSection() {
               </span>
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                  Dewan Guru &amp; Tenaga Kependidikan
+                  Dewan Guru
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  {totalGuru} Pendidik • {totalTendik} Tenaga Kependidikan
+                  {STAFF_DIRECTORY.length} Pendidik Aktif • SD Swasta My Dolphin
+                  Christian School
                 </p>
               </div>
             </div>
 
-            {/* Bar Pencarian & Filter Kategori */}
+            {/* Bar Pencarian & Indikator Jumlah Guru */}
             <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 p-3 sm:p-3.5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3">
               <div className="relative flex-1">
                 <Search
@@ -780,8 +760,8 @@ export function ProfilContentSection() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder="Cari nama, NUPTK, mata pelajaran, atau tugas..."
-                  aria-label="Cari pendidik atau tenaga kependidikan"
+                  placeholder="Cari nama guru, NUPTK, atau jabatan..."
+                  aria-label="Cari dewan guru"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-[#1A235C] focus:outline-none focus:ring-2 focus:ring-[#1A235C]/10 transition"
                 />
                 {searchQuery && (
@@ -796,31 +776,9 @@ export function ProfilContentSection() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {(
-                  [
-                    { key: "Semua", label: `Semua (${totalAll})` },
-                    { key: "Guru", label: `Guru (${totalGuru})` },
-                    { key: "Tendik", label: `Tendik (${totalTendik})` },
-                  ] as const
-                ).map((filter) => {
-                  const isActive = selectedCategory === filter.key;
-                  return (
-                    <button
-                      key={filter.key}
-                      type="button"
-                      onClick={() => handleCategoryChange(filter.key)}
-                      className={
-                        isActive
-                          ? "rounded-xl bg-[#1A235C] px-4 py-2 text-xs sm:text-[13px] font-bold text-white shadow-xs transition cursor-pointer"
-                          : "rounded-xl bg-slate-100 px-4 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:bg-slate-200/80 transition cursor-pointer"
-                      }
-                    >
-                      {filter.label}
-                    </button>
-                  );
-                })}
-              </div>
+              <span className="shrink-0 rounded-xl bg-[#1A235C] px-4 py-2 text-center text-xs sm:text-[13px] font-bold text-white tabular-nums">
+                Total {filteredStaff.length} Guru
+              </span>
             </div>
 
             {/* Grid Kartu 3 Kolom atau State Kosong */}
@@ -846,13 +804,7 @@ export function ProfilContentSection() {
                         <h3 className="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug">
                           {member.name}
                         </h3>
-                        <span
-                          className={
-                            member.category === "Guru"
-                              ? "shrink-0 rounded-md px-2.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-[#1A235C]"
-                              : "shrink-0 rounded-md px-2.5 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700"
-                          }
-                        >
+                        <span className="shrink-0 rounded-md px-2.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-[#1A235C]">
                           {member.category}
                         </span>
                       </div>
@@ -878,14 +830,14 @@ export function ProfilContentSection() {
                   <Users className="h-6 w-6" strokeWidth={1.75} />
                 </div>
                 <p className="mt-3.5 text-sm font-bold text-slate-800">
-                  Data pendidik atau tenaga kependidikan tidak ditemukan
+                  Data dewan guru tidak ditemukan
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  Coba gunakan kata kunci lain atau ubah kategori filter.
+                  Coba gunakan kata kunci pencarian yang lain.
                 </p>
                 <button
                   type="button"
-                  onClick={handleResetFilters}
+                  onClick={handleResetSearch}
                   className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#1A235C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13204F] transition cursor-pointer"
                 >
                   Reset Pencarian
@@ -897,7 +849,7 @@ export function ProfilContentSection() {
             <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
               <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
                 {filteredStaff.length === 0 ? (
-                  "Menampilkan 0 pendidik & tendik"
+                  "Menampilkan 0 dewan guru"
                 ) : (
                   <>
                     Menampilkan{" "}
@@ -908,7 +860,7 @@ export function ProfilContentSection() {
                     <span className="font-bold text-slate-800 tabular-nums">
                       {filteredStaff.length}
                     </span>{" "}
-                    pendidik &amp; tendik • Halaman{" "}
+                    dewan guru • Halaman{" "}
                     <span className="font-bold text-slate-800 tabular-nums">
                       {safeCurrentPage}
                     </span>{" "}
