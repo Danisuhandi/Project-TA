@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   Building2,
@@ -11,7 +12,7 @@ import {
   FolderClock,
   HeartHandshake,
   Landmark,
-  Network,
+  Layers,
   Palette,
   Target,
   Users,
@@ -24,7 +25,7 @@ type ProfilTabKey =
   | "identitas"
   | "fasilitas";
 
-type EmptyStateTabKey = Exclude<ProfilTabKey, "visi-misi">;
+type EmptyStateTabKey = Exclude<ProfilTabKey, "visi-misi" | "struktur">;
 
 const PROFIL_TABS: readonly { key: ProfilTabKey; label: string }[] = [
   { key: "visi-misi", label: "Visi Misi" },
@@ -100,6 +101,108 @@ const EDUCATION_GOALS: readonly { number: string; text: string }[] = [
   },
 ];
 
+interface OrgLeaderData {
+  badge: string;
+  name: string;
+  identity: string;
+  photo: string;
+}
+
+interface OrgCommitteeData {
+  badge: string;
+  name: string;
+  subtitle: string;
+  photo?: string;
+}
+
+interface OrgStaffItem {
+  id: string;
+  name: string;
+  photo: string;
+  badge: string;
+  identity: string;
+}
+
+interface OrgUnitItem {
+  badge: string;
+  title: string;
+  highlighted: boolean;
+}
+
+interface OrgStudentsData {
+  badge: string;
+  title: string;
+  subtitle: string;
+}
+
+const ORG_LEADER: OrgLeaderData = {
+  badge: "KEPALA SEKOLAH",
+  name: "Ermina Deasya Zwesty, S.Pd., M.Pd.",
+  identity: "NUPTK. 4743753655300062",
+  photo: "/images/P4.jpg",
+};
+
+const ORG_COMMITTEE: OrgCommitteeData = {
+  badge: "KETUA KOMITE SEKOLAH",
+  name: "Diana",
+  subtitle: "Mitra Strategis & Pengawas Internal Sekolah",
+};
+
+const ORG_STAFF: readonly OrgStaffItem[] = [
+  {
+    id: "org-guru-1",
+    name: "Edgy Christinaningrat, S.IP.,MM",
+    photo: "/images/P5.jpeg",
+    badge: "Guru & Tim Pengembang KSP",
+    identity: "NUPTK. 8252756656210003",
+  },
+  {
+    id: "org-guru-2",
+    name: "Febriany, S.Pd.",
+    photo: "/images/P6.jpg",
+    badge: "Tenaga Pendidik SD",
+    identity: "SD Swasta My Dolphin",
+  },
+  {
+    id: "org-guru-3",
+    name: "Aditya Pratama Sihotang",
+    photo: "/images/P7.jpeg",
+    badge: "Tenaga Pendidik SD",
+    identity: "SD Swasta My Dolphin",
+  },
+  {
+    id: "org-guru-4",
+    name: "Jessica",
+    photo: "/images/P8.jpg",
+    badge: "Tenaga Pendidik SD",
+    identity: "SD Swasta My Dolphin",
+  },
+];
+
+const ORG_UNITS: readonly OrgUnitItem[] = [
+  {
+    badge: "Unit Penunjang Akademik",
+    title: "Laboratorium Komputer & Taman Baca",
+    highlighted: false,
+  },
+  {
+    badge: "Unsur Pelaksana Pendidik",
+    title: "Dewan Guru Kelas, Mapel & Koding AI",
+    highlighted: true,
+  },
+  {
+    badge: "Unit Pembinaan Karakter",
+    title: "Pembina Ekstrakurikuler & Budaya 5S",
+    highlighted: false,
+  },
+];
+
+const ORG_STUDENTS: OrgStudentsData = {
+  badge: "SUBJEK PENDIDIKAN",
+  title: "Peserta Didik SD Swasta My Dolphin Christian School",
+  subtitle: "19 Siswa Aktif • Kelas I – VI (Fase A, B & C)",
+};
+
 const EMPTY_STATE_TABS: Record<
   EmptyStateTabKey,
   {
@@ -108,11 +211,6 @@ const EMPTY_STATE_TABS: Record<
     emptyTitle: string;
   }
 > = {
-  struktur: {
-    icon: Network,
-    sectionTitle: "Struktur Organisasi SD My Dolphin Christian School",
-    emptyTitle: "Data Struktur Organisasi Belum Tersedia",
-  },
   "guru-staff": {
     icon: Users,
     sectionTitle: "Direktori Pendidik & Tenaga Kependidikan",
@@ -129,6 +227,76 @@ const EMPTY_STATE_TABS: Record<
     emptyTitle: "Data Fasilitas Sekolah Belum Tersedia",
   },
 };
+
+function OrgVerticalConnector({
+  withNode = true,
+  compact = false,
+}: {
+  withNode?: boolean;
+  compact?: boolean;
+}) {
+  if (!withNode) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`flex justify-center ${compact ? "h-6" : "h-8"}`}
+      >
+        <div className="h-full w-px bg-slate-300" />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex flex-col items-center justify-center"
+    >
+      <div className={compact ? "h-3 w-px bg-slate-300" : "h-4 w-px bg-slate-300"} />
+      <div className="flex h-5 w-3.5 items-center justify-center rounded-full border border-slate-200/90 bg-white">
+        <span className="h-2 w-0.5 rounded-full bg-[#1A235C]" />
+      </div>
+      <div className={compact ? "h-3 w-px bg-slate-300" : "h-4 w-px bg-slate-300"} />
+    </div>
+  );
+}
+
+function OrgTreeBranch({
+  columns,
+  direction,
+}: {
+  columns: 3 | 4;
+  direction: "split" | "merge";
+}) {
+  const indices = Array.from({ length: columns }, (_, i) => i);
+  const gridColsClass = columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const barVerticalPos = direction === "split" ? "top-0" : "bottom-0";
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`hidden lg:grid ${gridColsClass} gap-5`}
+    >
+      {indices.map((idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === columns - 1;
+        const barHorizontalClass = isFirst
+          ? "left-1/2 -right-5"
+          : isLast
+            ? "-left-5 right-1/2"
+            : "-left-5 -right-5";
+
+        return (
+          <div key={idx} className="relative h-7">
+            <div
+              className={`absolute ${barVerticalPos} ${barHorizontalClass} h-px bg-slate-300`}
+            />
+            <div className="mx-auto h-full w-px bg-slate-300" />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function SectionHeading({
   icon: Icon,
@@ -150,7 +318,9 @@ function SectionHeading({
 export function ProfilContentSection() {
   const [activeTab, setActiveTab] = useState<ProfilTabKey>("visi-misi");
   const activeEmptyTab =
-    activeTab === "visi-misi" ? null : EMPTY_STATE_TABS[activeTab];
+    activeTab === "visi-misi" || activeTab === "struktur"
+      ? null
+      : EMPTY_STATE_TABS[activeTab];
 
   return (
     <section className="bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-10 sm:py-12">
@@ -302,7 +472,160 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 2–5: Wadah Kosong Bersih (Menunggu Konfirmasi Data Resmi Sekolah) */}
+        {/* Konten Tab 2: Struktur Organisasi (Bagan 5 Tingkat) */}
+        {activeTab === "struktur" && (
+          <div role="tabpanel">
+            <div className="mt-8 flex items-center gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1A235C] text-white">
+                <Layers className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                Struktur Organisasi Sekolah
+              </h2>
+            </div>
+
+            <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 shadow-xs px-4 py-8 sm:px-8 sm:py-12">
+              {/* Tingkat 1: Kepala Sekolah */}
+              <div className="w-full max-w-[420px] mx-auto rounded-2xl bg-[#1A235C] px-6 py-7 text-center shadow-lg shadow-[#1A235C]/15">
+                <div className="relative h-24 w-24 mx-auto overflow-hidden rounded-full ring-4 ring-white shadow-md">
+                  <Image
+                    src={ORG_LEADER.photo}
+                    alt={ORG_LEADER.name}
+                    fill
+                    unoptimized
+                    className="object-cover object-top"
+                  />
+                </div>
+                <span className="mt-4 inline-flex rounded-full bg-white/15 px-3.5 py-1 text-[11px] font-bold tracking-wider uppercase text-blue-100">
+                  {ORG_LEADER.badge}
+                </span>
+                <h3 className="mt-2.5 text-lg font-extrabold text-white">
+                  {ORG_LEADER.name}
+                </h3>
+                <p className="mt-1 text-xs font-mono tracking-wide text-blue-200/85">
+                  {ORG_LEADER.identity}
+                </p>
+              </div>
+
+              {/* Penghubung Tingkat 1 -> Tingkat 2 */}
+              <OrgVerticalConnector />
+
+              {/* Tingkat 2: Ketua Komite Sekolah */}
+              <div className="w-full max-w-[360px] mx-auto rounded-2xl bg-[#F4F8FF] border border-blue-200/90 px-6 py-6 text-center">
+                {ORG_COMMITTEE.photo ? (
+                  <div className="relative h-20 w-20 mx-auto overflow-hidden rounded-full border-2 border-[#1A235C]/20 shadow-xs">
+                    <Image
+                      src={ORG_COMMITTEE.photo}
+                      alt={ORG_COMMITTEE.name}
+                      fill
+                      unoptimized
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="h-20 w-20 rounded-full bg-white border-2 border-[#1A235C]/20 mx-auto flex items-center justify-center shadow-xs">
+                    <Users
+                      className="h-8 w-8 text-[#1A235C]"
+                      strokeWidth={1.75}
+                    />
+                  </div>
+                )}
+                <span className="mt-3.5 inline-flex rounded-full bg-blue-100/90 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-[#1A235C]">
+                  {ORG_COMMITTEE.badge}
+                </span>
+                <h3 className="mt-2 text-base font-extrabold text-slate-900">
+                  {ORG_COMMITTEE.name}
+                </h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  {ORG_COMMITTEE.subtitle}
+                </p>
+              </div>
+
+              {/* Penghubung Tingkat 2 -> Tingkat 3 (Cabang 4 Kolom di Desktop) */}
+              <OrgVerticalConnector compact />
+              <OrgTreeBranch columns={4} direction="split" />
+
+              {/* Tingkat 3: Jajaran Dewan Guru & Staf (4 Kartu) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {ORG_STAFF.map((staff) => (
+                  <div
+                    key={staff.id}
+                    className="rounded-2xl bg-white border border-slate-200/90 px-4 py-6 text-center shadow-xs hover:border-blue-200 hover:shadow-sm transition-all flex flex-col items-center"
+                  >
+                    <div className="relative h-20 w-20 mx-auto overflow-hidden rounded-full ring-2 ring-[#1A235C]/25">
+                      <Image
+                        src={staff.photo}
+                        alt={staff.name}
+                        fill
+                        unoptimized
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <span className="mt-3.5 inline-flex rounded-md bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#1A235C]">
+                      {staff.badge}
+                    </span>
+                    <h3 className="mt-2 text-sm font-extrabold text-slate-900 leading-snug">
+                      {staff.name}
+                    </h3>
+                    <p className="mt-1 text-[11px] font-mono text-slate-500">
+                      {staff.identity}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Penghubung Tingkat 3 -> Tingkat 4 (Gabung 4 Kolom -> Node -> Cabang 3 Kolom di Desktop) */}
+              <OrgTreeBranch columns={4} direction="merge" />
+              <OrgVerticalConnector compact />
+              <OrgTreeBranch columns={3} direction="split" />
+
+              {/* Tingkat 4: 3 Unit Pelaksana Sekolah */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {ORG_UNITS.map((unit) => (
+                  <div
+                    key={unit.title}
+                    className={
+                      unit.highlighted
+                        ? "rounded-2xl bg-[#F4F8FF] border border-blue-200/90 px-5 py-6 text-center"
+                        : "rounded-2xl bg-white border border-slate-200/90 px-5 py-6 text-center"
+                    }
+                  >
+                    <span
+                      className={
+                        unit.highlighted
+                          ? "inline-flex rounded-md bg-[#1A235C] px-3 py-1 text-[11px] font-semibold text-white"
+                          : "inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600"
+                      }
+                    >
+                      {unit.badge}
+                    </span>
+                    <h3 className="mt-2.5 text-sm sm:text-[15px] font-extrabold text-slate-900">
+                      {unit.title}
+                    </h3>
+                  </div>
+                ))}
+              </div>
+
+              {/* Penghubung Tingkat 4 -> Tingkat 5 */}
+              <OrgVerticalConnector withNode={false} />
+
+              {/* Tingkat 5: Subjek Pendidikan */}
+              <div className="w-full max-w-[540px] mx-auto rounded-2xl bg-[#F0FDF7] border border-emerald-200/90 px-6 py-6 text-center">
+                <span className="inline-flex rounded-full bg-emerald-100/90 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-emerald-700">
+                  {ORG_STUDENTS.badge}
+                </span>
+                <h3 className="mt-2.5 text-base sm:text-lg font-extrabold text-slate-900">
+                  {ORG_STUDENTS.title}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
+                  {ORG_STUDENTS.subtitle}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Konten Tab 3–5: Wadah Kosong Bersih (Menunggu Konfirmasi Data Resmi Sekolah) */}
         {activeEmptyTab && (
           <div role="tabpanel">
             <SectionHeading
