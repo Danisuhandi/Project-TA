@@ -6,11 +6,14 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  Cpu,
   FileText,
   FolderClock,
-  GraduationCap,
+  HeartHandshake,
   Landmark,
   Network,
+  Palette,
+  Target,
   Users,
 } from "lucide-react";
 
@@ -31,14 +34,70 @@ const PROFIL_TABS: readonly { key: ProfilTabKey; label: string }[] = [
   { key: "fasilitas", label: "Fasilitas" },
 ];
 
+const VISION_PILLARS: readonly {
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+}[] = [
+  {
+    title: "Takut akan Tuhan",
+    subtitle: "Karakter Kristiani & Budi Pekerti",
+    icon: HeartHandshake,
+  },
+  {
+    title: "Penguasaan IPTEK",
+    subtitle: "Literasi, Numerasi & Koding AI",
+    icon: Cpu,
+  },
+  {
+    title: "Seni & Budaya",
+    subtitle: "Kreativitas & Kearifan Lokal",
+    icon: Palette,
+  },
+];
+
 const MISSION_ITEMS: readonly string[] = [
-  "Meningkatkan profesionalisme dan kompetensi pendidik serta tenaga kependidikan secara berkelanjutan.",
-  "Menumbuhkan semangat berinovasi, berpikir kritis, dan berprestasi di bidang akademik maupun non-akademik.",
-  "Melaksanakan pembelajaran aktif, kreatif, dan bimbingan belajar yang efektif serta ramah anak.",
-  "Membentuk karakter siswa yang beriman, berbudi pekerti luhur, disiplin, dan berlandaskan kasih Kristiani.",
-  "Menjaga keharmonisan serta menumbuhkembangkan budaya dan nilai kebangsaan di lingkungan sekolah.",
-  "Memelihara lingkungan sekolah yang bersih, aman, nyaman, dan mendukung tumbuh kembang peserta didik.",
-  "Meningkatkan literasi digital dan pemanfaatan teknologi informasi bagi guru maupun siswa sejak usia dini.",
+  "Mewujudkan peserta didik yang memiliki kompetensi sesuai standar kompetensi yang tercantum dalam standar isi pendidikan dasar.",
+  "Mewujudkan lulusan yang takut akan Tuhan, cerdas, jujur, bijaksana, sehat jasmani, kreatif, dan inovatif.",
+  "Mewujudkan pendidik dan tenaga kependidikan yang memiliki kompetensi dan berkualifikasi standar.",
+  "Mewujudkan prasarana dan sarana pendidikan standar yang mendukung proses pembelajaran.",
+  "Mewujudkan manajemen sekolah yang efektif dan efisien.",
+  "Mewujudkan standar penilaian sesuai standar kompetensi lulusan.",
+];
+
+const EDUCATION_GOALS: readonly { number: string; text: string }[] = [
+  {
+    number: "01",
+    text: "Mewujudkan kemampuan berpikir kritis, kreatif, dan praktis.",
+  },
+  {
+    number: "02",
+    text: "Membangun kesadaran diri, manajemen diri, dan kesadaran sosial.",
+  },
+  {
+    number: "03",
+    text: "Mengembangkan kemampuan memaknai pengalaman, menemukan nilai, dan bertindak kreatif.",
+  },
+  {
+    number: "04",
+    text: "Mewujudkan jiwa optimisme, daya juang, dan kebiasaan hidup sehat.",
+  },
+  {
+    number: "05",
+    text: "Mengembangkan pribadi yang menghargai keberagaman SARA, peduli KLMTD, dan lingkungan.",
+  },
+  {
+    number: "06",
+    text: "Mengembangkan pribadi yang bersyukur dan beriman teguh kepada Tuhan.",
+  },
+  {
+    number: "07",
+    text: "Mewujudkan kemandirian, kejujuran, disiplin, dan tanggung jawab.",
+  },
+  {
+    number: "08",
+    text: "Membangun komunikasi dan kolaborasi dalam suasana persaudaraan sejati.",
+  },
 ];
 
 const EMPTY_STATE_TABS: Record<
@@ -150,26 +209,49 @@ export function ProfilContentSection() {
                     Visi Sekolah
                   </span>
                   <p className="mt-4 text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
-                    “Terwujudnya Generasi Unggul, Berkarakter Kristiani, Cerdas,
-                    dan Adaptif Terhadap Perkembangan Teknologi”
+                    “Terwujudnya lulusan yang berlandaskan takut akan Tuhan,
+                    IPTEK, dan seni budaya.”
                   </p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-slate-100 flex items-center gap-2.5 text-xs text-slate-500">
-                  <GraduationCap
-                    className="h-4 w-4 text-[#16265C] shrink-0"
-                    strokeWidth={1.75}
-                  />
-                  <span>
-                    Landasan penyelenggaraan pendidikan dasar berkarakter
-                    Kristiani dan berdaya saing digital.
-                  </span>
+                <div className="mt-6 pt-5 border-t border-slate-100">
+                  <p className="text-[11px] font-bold tracking-wider uppercase text-slate-400">
+                    MOTTO SEKOLAH
+                  </p>
+                  <p className="mt-1 text-sm font-semibold italic text-[#13286E]">
+                    “Let&rsquo;s Open Your Mind With Us”
+                  </p>
+
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {VISION_PILLARS.map((pillar) => {
+                      const PillarIcon = pillar.icon;
+                      return (
+                        <div
+                          key={pillar.title}
+                          className="rounded-xl bg-slate-50 border border-slate-200/70 p-3"
+                        >
+                          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 border border-blue-100 text-[#13286E]">
+                            <PillarIcon
+                              className="h-3.5 w-3.5"
+                              strokeWidth={1.75}
+                            />
+                          </div>
+                          <p className="mt-2 text-xs font-bold text-slate-900 leading-snug">
+                            {pillar.title}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-500 leading-snug">
+                            {pillar.subtitle}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs">
                 <span className="inline-flex items-center rounded-md bg-emerald-50 border border-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
-                  Misi Strategis
+                  Misi Sekolah
                 </span>
 
                 <ul className="mt-5 space-y-3.5">
@@ -185,6 +267,36 @@ export function ProfilContentSection() {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+
+            {/* Seksi Bawah: Tujuan Satuan Pendidikan (8 Fokus Utama) */}
+            <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 shadow-xs p-6 sm:p-7">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-semibold text-[#13286E]">
+                  <Target className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Tujuan Satuan Pendidikan</span>
+                </span>
+                <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Disusun berdasarkan prinsip SMART dan selaras dengan 8 Dimensi
+                  Profil Lulusan Kurikulum Merdeka.
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                {EDUCATION_GOALS.map((goal) => (
+                  <div
+                    key={goal.number}
+                    className="rounded-xl border border-slate-200/75 bg-slate-50/60 px-4 py-3 flex items-start gap-3"
+                  >
+                    <span className="inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md bg-[#16265C] text-[11px] font-bold text-white tabular-nums mt-0.5">
+                      {goal.number}
+                    </span>
+                    <p className="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed">
+                      {goal.text}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
