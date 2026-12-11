@@ -10,13 +10,13 @@ import {
   ChevronRight,
   Compass,
   Cpu,
-  FileText,
   FolderClock,
   HeartHandshake,
   Landmark,
   Layers,
   Palette,
   Search,
+  ShieldCheck,
   Target,
   Users,
   X,
@@ -31,8 +31,51 @@ type ProfilTabKey =
 
 type EmptyStateTabKey = Exclude<
   ProfilTabKey,
-  "visi-misi" | "struktur" | "guru-staff"
+  "visi-misi" | "struktur" | "guru-staff" | "identitas"
 >;
+
+interface SchoolIdentityItem {
+  label: string;
+  value: string;
+  isBadge?: boolean;
+  isMono?: boolean;
+  href?: string;
+}
+
+const IDENTITY_LEFT_ITEMS: readonly SchoolIdentityItem[] = [
+  { label: "Nama Sekolah", value: "SD Swasta My Dolphin Christian School" },
+  { label: "NPSN / Status", value: "10814985 / Swasta", isMono: true },
+  {
+    label: "Peringkat Akreditasi",
+    value: "Terakreditasi B (Baik)",
+    isBadge: true,
+  },
+  { label: "Kepala Sekolah", value: "Ermina Deasya Zwesty, S.Pd., M.Pd." },
+  { label: "NUPTK Kepala Sekolah", value: "4743753655300062", isMono: true },
+  { label: "Ketua Komite Sekolah", value: "Diana" },
+  { label: "Pengawas SD", value: "Fx. Deni Iswanto, M.Pd." },
+];
+
+const IDENTITY_RIGHT_ITEMS: readonly SchoolIdentityItem[] = [
+  {
+    label: "Alamat Sekolah",
+    value:
+      "Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota Bandar Lampung",
+  },
+  { label: "Kecamatan / Kota", value: "Kecamatan Panjang, Kota Bandar Lampung" },
+  { label: "Provinsi", value: "Provinsi Lampung" },
+  { label: "Kontak / WhatsApp", value: "0812-7249-733 (Ms. Dea)" },
+  {
+    label: "Media Sosial Resmi",
+    value: "@mydolphinchristianschool_",
+    href: "https://www.instagram.com/mydolphinchristianschool_",
+  },
+  { label: "Motto Sekolah", value: "Let’s Open Your Mind With Us" },
+  {
+    label: "Kurikulum & Pendekatan",
+    value: "Kurikulum Merdeka (Deep Learning)",
+  },
+];
 
 interface StaffMember {
   id: string;
@@ -278,17 +321,46 @@ const EMPTY_STATE_TABS: Record<
     emptyTitle: string;
   }
 > = {
-  identitas: {
-    icon: FileText,
-    sectionTitle: "Identitas & Legalitas Satuan Pendidikan",
-    emptyTitle: "Data Identitas Sekolah Belum Tersedia",
-  },
   fasilitas: {
     icon: Landmark,
     sectionTitle: "Sarana & Prasarana Pembelajaran",
     emptyTitle: "Data Fasilitas Sekolah Belum Tersedia",
   },
 };
+
+function IdentityDetailRow({ item }: { item: SchoolIdentityItem }) {
+  return (
+    <div className="py-4 flex items-start justify-between gap-4">
+      <dt className="text-xs sm:text-[13px] font-medium text-slate-500 shrink-0">
+        {item.label}
+      </dt>
+      <dd className="max-w-[62%] text-right">
+        {item.isBadge ? (
+          <span className="inline-flex rounded-md bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+            {item.value}
+          </span>
+        ) : item.href ? (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs sm:text-[13px] font-bold text-[#1A235C] hover:underline"
+          >
+            {item.value}
+          </a>
+        ) : item.isMono ? (
+          <span className="text-xs sm:text-[13px] font-bold font-mono text-[#1A235C]">
+            {item.value}
+          </span>
+        ) : (
+          <span className="block text-xs sm:text-[13px] font-bold text-slate-900 leading-relaxed">
+            {item.value}
+          </span>
+        )}
+      </dd>
+    </div>
+  );
+}
 
 function OrgVerticalConnector({
   withNode = true,
@@ -383,11 +455,7 @@ export function ProfilContentSection() {
   const [currentPage, setCurrentPage] = useState(1);
 
   const activeEmptyTab =
-    activeTab === "visi-misi" ||
-    activeTab === "struktur" ||
-    activeTab === "guru-staff"
-      ? null
-      : EMPTY_STATE_TABS[activeTab];
+    activeTab === "fasilitas" ? EMPTY_STATE_TABS[activeTab] : null;
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredStaff = STAFF_DIRECTORY.filter((item) => {
@@ -921,7 +989,65 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 4–5: Wadah Kosong Bersih (Menunggu Konfirmasi Data Resmi Sekolah) */}
+        {/* Konten Tab 4: Identitas Sekolah */}
+        {activeTab === "identitas" && (
+          <div role="tabpanel">
+            {/* Header Seksi Tab */}
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                Identitas Resmi Sekolah
+              </h2>
+            </div>
+
+            {/* Kartu Ringkasan Atas */}
+            <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+              <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl bg-white border border-slate-200/85 p-2 flex items-center justify-center shrink-0 shadow-2xs">
+                <Image
+                  src="/images/P1RB.png"
+                  alt="Logo SD My Dolphin Christian School"
+                  width={56}
+                  height={56}
+                  unoptimized
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              <div>
+                <span className="inline-flex rounded-md bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase text-[#1A235C]">
+                  TERAKREDITASI B
+                </span>
+                <h3 className="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                  SD Swasta My Dolphin Christian School
+                </h3>
+                <p className="mt-0.5 text-xs sm:text-[13px] font-mono text-slate-500">
+                  NPSN: 10814985 • Jenjang Sekolah Dasar (SD) Swasta
+                </p>
+              </div>
+            </div>
+
+            {/* Kartu Tabel Detail 2 Kolom */}
+            <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 px-5 py-3 sm:px-8 sm:py-5 shadow-xs">
+              <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+                <dl className="divide-y divide-slate-100">
+                  {IDENTITY_LEFT_ITEMS.map((item) => (
+                    <IdentityDetailRow key={item.label} item={item} />
+                  ))}
+                </dl>
+
+                <dl className="divide-y divide-slate-100 border-t border-slate-100 lg:border-t-0">
+                  {IDENTITY_RIGHT_ITEMS.map((item) => (
+                    <IdentityDetailRow key={item.label} item={item} />
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Konten Tab 5: Wadah Kosong Bersih (Menunggu Konfirmasi Data Resmi Sekolah) */}
         {activeEmptyTab && (
           <div role="tabpanel">
             <SectionHeading
