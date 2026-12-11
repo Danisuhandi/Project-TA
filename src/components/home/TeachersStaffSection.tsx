@@ -22,64 +22,37 @@ export interface TeacherStaffItem {
 export const TEACHERS_DATA: TeacherStaffItem[] = [
   {
     id: "guru-1",
-    name: "Maria Magdalena, S.Pd.",
+    name: "Edgy Christinaningrat, S.IP.,MM",
     role: "Wali Kelas I",
     shortBadge: "Kelas I",
+    photoUrl: "/images/P5.jpeg",
   },
   {
     id: "guru-2",
-    name: "Esther Natalia, S.Pd.",
+    name: "Febriany, S.Pd.",
     role: "Wali Kelas II",
     shortBadge: "Kelas II",
+    photoUrl: "/images/P6.jpg",
   },
   {
     id: "guru-3",
-    name: "Daniel Pratama, S.Pd.",
+    name: "Aditya Pratama Sihotang",
     role: "Wali Kelas III",
     shortBadge: "Kelas III",
+    photoUrl: "/images/P7.jpeg",
   },
   {
     id: "guru-4",
-    name: "Grace Yosephine, S.Pd.",
+    name: "Jessica",
     role: "Wali Kelas IV",
     shortBadge: "Kelas IV",
+    photoUrl: "/images/P8.jpg",
   },
-  {
-    id: "guru-5",
-    name: "Samuel Wijaya, S.Pd.",
-    role: "Wali Kelas V",
-    shortBadge: "Kelas V",
-  },
-  {
-    id: "guru-6",
-    name: "Ruth Damayanti, S.Pd.",
-    role: "Wali Kelas VI",
-    shortBadge: "Kelas VI",
-  },
-  {
-    id: "guru-7",
-    name: "Pdt. Yohanes Lukas, S.Th.",
-    role: "Guru Agama Kristen",
-    shortBadge: "Agama Kristen",
-  },
-  {
-    id: "guru-8",
-    name: "Clarissa Putri, S.S.",
-    role: "Guru Bahasa Inggris",
-    shortBadge: "B. Inggris",
-  },
-  {
-    id: "guru-9",
-    name: "Andreas Kurniawan, S.Or.",
-    role: "Guru PJOK",
-    shortBadge: "PJOK",
-  },
-  {
-    id: "staf-1",
-    name: "Veronika Santi, A.Md.",
-    role: "Tata Usaha & Admin SPMB",
-    shortBadge: "Tata Usaha",
-  },
+];
+
+const MARQUEE_TRACK_ITEMS: TeacherStaffItem[] = [
+  ...TEACHERS_DATA,
+  ...TEACHERS_DATA,
 ];
 
 function TeacherCard({
@@ -102,7 +75,7 @@ function TeacherCard({
             alt={item.name}
             fill
             unoptimized
-            className="object-cover"
+            className="object-cover object-top"
           />
         ) : (
           <>
@@ -169,16 +142,16 @@ export function TeachersStaffSection() {
 
           <div className="animate-teacher-marquee">
             <div className="flex shrink-0 items-stretch gap-4 pr-4">
-              {TEACHERS_DATA.map((item) => (
-                <TeacherCard key={`a-${item.id}`} item={item} />
+              {MARQUEE_TRACK_ITEMS.map((item, idx) => (
+                <TeacherCard key={`a-${idx}-${item.id}`} item={item} />
               ))}
             </div>
             <div
               aria-hidden="true"
               className="flex shrink-0 items-stretch gap-4 pr-4"
             >
-              {TEACHERS_DATA.map((item) => (
-                <TeacherCard key={`b-${item.id}`} item={item} />
+              {MARQUEE_TRACK_ITEMS.map((item, idx) => (
+                <TeacherCard key={`b-${idx}-${item.id}`} item={item} />
               ))}
             </div>
           </div>

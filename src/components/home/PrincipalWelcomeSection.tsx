@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Award, CheckCircle2, UserRound } from "lucide-react";
+import { Award, CheckCircle2 } from "lucide-react";
 
 export function PrincipalWelcomeSection() {
   return (
@@ -41,11 +41,14 @@ export function PrincipalWelcomeSection() {
             {/* Kolom Kiri — Bingkai Foto & Identitas Pimpinan */}
             <div className="flex flex-col items-center text-center md:col-span-4 lg:col-span-3">
               <div className="relative flex h-56 w-44 flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-b from-blue-50 to-slate-100 shadow-2xs sm:h-60 sm:w-48">
-                <UserRound
-                  className="h-16 w-16 text-blue-800/40"
-                  strokeWidth={1.75}
+                <Image
+                  src="/images/P4.jpg"
+                  alt="Kepala SD My Dolphin Christian School"
+                  fill
+                  unoptimized
+                  className="object-cover object-top"
                 />
-                <div className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1 shadow-xs">
+                <div className="absolute right-3 bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1 shadow-xs">
                   <Image
                     src="/images/P1RB.png"
                     alt="Logo SD My Dolphin Christian School"
