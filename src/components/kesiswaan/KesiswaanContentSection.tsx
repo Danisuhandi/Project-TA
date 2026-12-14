@@ -1,24 +1,150 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   Award,
   BookOpen,
+  Building2,
+  CalendarDays,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
+  ExternalLink,
   HeartHandshake,
+  MapPin,
   Palette,
   ShieldCheck,
   Sparkles,
   Trophy,
+  UserRound,
   Users,
   Waves,
+  X,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 type KesiswaanTab = "tata-tertib" | "prestasi" | "karakter" | "ekskul";
+
+interface AchievementItem {
+  id: string;
+  rank: string; // contoh: "Juara 1", "Juara 2", "Juara 3", "Medali Emas"
+  year: string; // contoh: "2026", "2025"
+  category: string; // contoh: "Olahraga", "Seni Budaya", "Akademik", "Keagamaan"
+  title: string; // judul kejuaraan / lomba
+  studentName: string; // nama siswa peraih (perbarui sesuai postingan IG @mydolphinchristianschool_)
+  organizer: string; // pembimbing / penyelenggara lomba
+  level: string; // contoh: "Tingkat Kecamatan", "Tingkat Kota", "Tingkat Provinsi"
+  imageUrl?: string; // path foto dari IG di folder public/images/prestasi/... (opsional; jika kosong tampilkan visual poster fallback)
+}
+
+const ACHIEVEMENTS_PER_PAGE = 8;
+
+const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
+  {
+    id: "prestasi-1",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title: "Kejuaraan Pencak Silat Pelajar (O2SN) Kategori Seni Tunggal SD",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "Dinas Pendidikan & IPSI Kota Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-2",
+    rank: "Juara 1",
+    year: "2026",
+    category: "Akademik",
+    title: "Olimpiade Matematika & Sains Sekolah Dasar",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "Kompetisi Sains Pelajar Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-3",
+    rank: "Juara 1",
+    year: "2026",
+    category: "Seni Budaya",
+    title: "Festival & Lomba Seni Siswa Nasional (FLS2N) Menyanyi Solo",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "KKG Seni & Dinas Pendidikan Kota Bandar Lampung",
+    level: "Tingkat Kecamatan",
+  },
+  {
+    id: "prestasi-4",
+    rank: "Juara 2",
+    year: "2026",
+    category: "Seni Budaya",
+    title: "FLS2N Cabang Gambar Bercerita & Seni Rupa Anak",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "Dinas Pendidikan & Kebudayaan Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-5",
+    rank: "Juara 1",
+    year: "2025",
+    category: "Akademik",
+    title: "English Storytelling & Speech Competition Jenjang SD",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "Forum Literasi Bahasa Inggris Lampung",
+    level: "Tingkat Provinsi",
+  },
+  {
+    id: "prestasi-6",
+    rank: "Juara 2",
+    year: "2025",
+    category: "Olahraga",
+    title: "Kejuaraan Renang Pelajar Kelompok Umur Sekolah Dasar",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "PRSI Kota Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-7",
+    rank: "Juara 1",
+    year: "2025",
+    category: "Keagamaan",
+    title: "Lomba Cerdas Cermat Alkitab (CCA) & Pujian Anak Kristen",
+    studentName: "Tim CCA SD My Dolphin",
+    organizer: "Panitia Paskah & Sekolah Minggu Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-8",
+    rank: "Juara 3",
+    year: "2025",
+    category: "Seni Budaya",
+    title: "Lomba Musik Ansambel Gitar & Pianika Pelajar SD",
+    studentName: "Tim Musik SD My Dolphin",
+    organizer: "Festival Seni Pelajar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-9",
+    rank: "Juara 2",
+    year: "2025",
+    category: "Akademik",
+    title: "Lomba Bertutur & Cerdas Cermat Literasi Sekolah Dasar",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "Dinas Perpustakaan Kota Bandar Lampung",
+    level: "Tingkat Kota",
+  },
+  {
+    id: "prestasi-10",
+    rank: "Medali Perak",
+    year: "2025",
+    category: "Olahraga",
+    title: "Kejuaraan Pencak Silat Pelajar Kategori Tanding Putra/Putri",
+    studentName: "Peserta Didik SD My Dolphin",
+    organizer: "IPSI Provinsi Lampung",
+    level: "Tingkat Provinsi",
+  },
+];
 
 interface DisciplineRuleGroup {
   id: string;
@@ -76,31 +202,6 @@ const DISCIPLINE_RULES: readonly DisciplineRuleGroup[] = [
       "Dilarang keras melakukan perundungan (bullying) fisik maupun verbal, serta wajib saling menghargai keberagaman.",
       "Penggunaan gawai/ponsel dibatasi selama jam KBM kecuali untuk pembelajaran terarah atas izin guru, serta menjaga kebersihan sekolah.",
     ],
-  },
-];
-
-const RAPOR_PENDIDIKAN_HIGHLIGHTS: readonly {
-  title: string;
-  status: string;
-  detail: string;
-}[] = [
-  {
-    title: "Karakter Murid",
-    status: "Predikat Baik",
-    detail:
-      "Pembiasaan nilai kasih Kristiani, kemandirian, kejujuran, gotong royong, dan kreativitas dalam kegiatan belajar sehari-hari.",
-  },
-  {
-    title: "Kondisi Keamanan Sekolah",
-    status: "Predikat Baik",
-    detail:
-      "Lingkungan belajar yang aman, ramah anak, bebas perundungan, serta mengutamakan kesejahteraan psikologis peserta didik.",
-  },
-  {
-    title: "Kondisi Kebinekaan Sekolah",
-    status: "Predikat Baik",
-    detail:
-      "Sikap toleransi, kesetaraan, dan saling menghargai keberagaman suku, budaya, dan latar belakang di lingkungan sekolah.",
   },
 ];
 
@@ -196,8 +297,54 @@ const EKSKUL_ITEMS: readonly EkskulItem[] = [
   },
 ];
 
+function getRankBadgeClass(rank: string): string {
+  const normalized = rank.toLowerCase();
+  if (normalized.includes("1") || normalized.includes("emas")) {
+    return "bg-amber-400 text-slate-950";
+  }
+  if (normalized.includes("2") || normalized.includes("perak")) {
+    return "bg-slate-100 text-slate-900";
+  }
+  return "bg-sky-100 text-[#1A235C]";
+}
+
 export function KesiswaanContentSection() {
   const [activeTab, setActiveTab] = useState<KesiswaanTab>("tata-tertib");
+  const [achievementPage, setAchievementPage] = useState<number>(1);
+  const [selectedAchievement, setSelectedAchievement] =
+    useState<AchievementItem | null>(null);
+
+  const totalAchievementPages = Math.max(
+    1,
+    Math.ceil(ACHIEVEMENTS_LIST.length / ACHIEVEMENTS_PER_PAGE)
+  );
+  const achievementOffset = (achievementPage - 1) * ACHIEVEMENTS_PER_PAGE;
+  const paginatedAchievements = ACHIEVEMENTS_LIST.slice(
+    achievementOffset,
+    achievementOffset + ACHIEVEMENTS_PER_PAGE
+  );
+  const achievementStart =
+    ACHIEVEMENTS_LIST.length === 0 ? 0 : achievementOffset + 1;
+  const achievementEnd = Math.min(
+    achievementOffset + ACHIEVEMENTS_PER_PAGE,
+    ACHIEVEMENTS_LIST.length
+  );
+
+  useEffect(() => {
+    if (!selectedAchievement) return;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedAchievement(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedAchievement]);
 
   return (
     <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
@@ -318,88 +465,232 @@ export function KesiswaanContentSection() {
             </div>
           )}
 
-          {/* TAB 2: Prestasi */}
+          {/* TAB 2: Prestasi — Galeri 4 Kolom Rekam Jejak Prestasi Siswa */}
           {activeTab === "prestasi" && (
             <div role="tabpanel">
               <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Trophy className="h-4 w-4" strokeWidth={1.75} />
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Trophy className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <div>
+                      <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                        Rekam Jejak Prestasi Siswa
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Dokumentasi prestasi akademik, olahraga, seni budaya,
+                        dan keagamaan peserta didik.
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
+                    {ACHIEVEMENTS_LIST.length} Prestasi Tercatat
                   </span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    Prestasi &amp; Capaian Siswa
-                  </h2>
                 </div>
               </ScrollReveal>
 
-              <ScrollReveal variant="fade-up" delay={80} duration={550}>
-                <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 p-6 sm:p-8 shadow-xs">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 border border-amber-200/80 px-3 py-1 text-xs font-bold text-amber-700">
-                        <Award className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span>Capaian Akademik &amp; Non-Akademik</span>
-                      </span>
-                      <h3 className="mt-3 text-xl sm:text-2xl font-extrabold text-slate-900">
-                        35+ Juara &amp; Penghargaan Siswa
-                      </h3>
-                      <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Capaian peserta didik SD Swasta My Dolphin Christian
-                        School pada berbagai ajang kejuaraan tingkat kecamatan
-                        hingga Kota Bandar Lampung di bidang sains, seni budaya,
-                        bahasa, dan olahraga.
-                      </p>
-                    </div>
-
-                    <div className="shrink-0 rounded-2xl bg-[#1A235C] px-5 py-4 text-center text-white">
-                      <p className="text-2xl sm:text-3xl font-extrabold tabular-nums text-amber-300">
-                        35+
-                      </p>
-                      <p className="mt-0.5 text-[11px] font-semibold tracking-wider uppercase text-blue-100">
-                        Juara &amp; Penghargaan
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Capaian Rapor Pendidikan 2025 */}
-                  <div className="mt-6">
-                    <p className="text-xs font-bold tracking-wider uppercase text-slate-500">
-                      Capaian Rapor Pendidikan 2025
-                    </p>
-                    <div className="mt-3.5 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                      {RAPOR_PENDIDIKAN_HIGHLIGHTS.map((item, index) => (
-                        <ScrollReveal
-                          key={item.title}
-                          variant="fade-up"
-                          delay={index * 70}
-                          duration={480}
-                          className="h-full"
-                        >
-                          <div className="h-full rounded-xl bg-slate-50/75 border border-slate-200/80 p-4 flex flex-col justify-between">
-                            <div>
-                              <div className="flex items-center justify-between gap-2">
-                                <h4 className="text-sm font-extrabold text-slate-900">
-                                  {item.title}
-                                </h4>
-                                <span className="shrink-0 rounded-md bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                                  {item.status}
-                                </span>
+              {/* Galeri Grid 4 Kolom (8 Kartu per Halaman) */}
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                {paginatedAchievements.map((item, index) => (
+                  <ScrollReveal
+                    key={`${item.id}-p${achievementPage}`}
+                    variant="fade-up"
+                    delay={index * 60}
+                    duration={480}
+                    className="h-full"
+                  >
+                    <article
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedAchievement(item)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setSelectedAchievement(item);
+                        }
+                      }}
+                      className="h-full group cursor-pointer rounded-2xl overflow-hidden bg-white border border-slate-200/85 shadow-xs hover:border-blue-200 hover:shadow-md transition-all flex flex-col focus:outline-none focus:ring-2 focus:ring-[#1A235C]/25"
+                    >
+                      {/* Area Foto / Poster Fallback + Badges */}
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#0D1A4B] via-[#1A2D78] to-[#11215B]">
+                        {item.imageUrl ? (
+                          <>
+                            <Image
+                              src={item.imageUrl}
+                              alt={item.title}
+                              fill
+                              unoptimized
+                              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20" />
+                          </>
+                        ) : (
+                          <>
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px]"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl"
+                            />
+                            <div className="relative z-10 h-full w-full flex flex-col items-center justify-center px-4 text-center">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/20 p-2 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                                <Image
+                                  src="/images/P1RB.png"
+                                  alt="Logo SD My Dolphin Christian School"
+                                  width={36}
+                                  height={36}
+                                  unoptimized
+                                  className="h-full w-full object-contain"
+                                />
                               </div>
-                              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                                {item.detail}
+                              <p className="mt-2.5 text-[10px] font-bold tracking-widest uppercase text-amber-300">
+                                {item.rank}
+                              </p>
+                              <p className="mt-0.5 text-[10px] font-medium text-blue-100/80">
+                                SD Swasta My Dolphin
                               </p>
                             </div>
-                          </div>
-                        </ScrollReveal>
-                      ))}
-                    </div>
-                  </div>
+                          </>
+                        )}
 
-                  {/* Catatan Pembaruan Arsip */}
-                  <div className="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-3.5 text-xs text-slate-500 leading-relaxed">
-                    Daftar rincian nama pemenang, cabang lomba, dan tahun
-                    kejuaraan siap diperbarui secara berkala mengikuti arsip
-                    resmi SD Swasta My Dolphin Christian School.
+                        {/* Badge Peringkat & Tahun (Kiri Atas) */}
+                        <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-[11px] font-extrabold shadow-xs ${getRankBadgeClass(
+                              item.rank
+                            )}`}
+                          >
+                            {item.rank}
+                          </span>
+                          <span className="rounded-md bg-slate-950/75 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur-xs tabular-nums">
+                            {item.year}
+                          </span>
+                        </div>
+
+                        {/* Badge Kategori (Kiri Bawah) */}
+                        <span className="absolute bottom-3 left-3 z-20 rounded-md bg-[#1A235C]/90 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100 backdrop-blur-xs">
+                          {item.category}
+                        </span>
+                      </div>
+
+                      {/* Isi Kartu: Judul & 3 Baris Metadata Berikon */}
+                      <div className="p-4 flex-1 flex flex-col justify-between">
+                        <h3 className="text-sm font-extrabold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#1A235C] transition-colors">
+                          {item.title}
+                        </h3>
+
+                        <ul className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-[11.5px] text-slate-600">
+                          <li className="flex items-center gap-2 min-w-0">
+                            <UserRound
+                              className="h-3.5 w-3.5 text-[#1A235C] shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            <span className="truncate font-semibold text-slate-700">
+                              {item.studentName}
+                            </span>
+                          </li>
+                          <li className="flex items-center gap-2 min-w-0">
+                            <Building2
+                              className="h-3.5 w-3.5 text-slate-400 shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            <span className="truncate">{item.organizer}</span>
+                          </li>
+                          <li className="flex items-center gap-2 min-w-0">
+                            <MapPin
+                              className="h-3.5 w-3.5 text-emerald-600 shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            <span className="truncate font-medium text-emerald-700">
+                              {item.level}
+                            </span>
+                          </li>
+                        </ul>
+                      </div>
+                    </article>
+                  </ScrollReveal>
+                ))}
+              </div>
+
+              {/* Bar Paginasi Bawah (8 Kartu per Halaman) */}
+              <ScrollReveal variant="fade-up" delay={120} duration={500}>
+                <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
+                    Menampilkan{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {achievementStart}–{achievementEnd}
+                    </span>{" "}
+                    dari{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {ACHIEVEMENTS_LIST.length}
+                    </span>{" "}
+                    prestasi siswa • Halaman{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {achievementPage}
+                    </span>{" "}
+                    dari{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {totalAchievementPages}
+                    </span>
+                  </p>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={achievementPage <= 1}
+                      onClick={() =>
+                        setAchievementPage((prev) => Math.max(1, prev - 1))
+                      }
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    >
+                      <ChevronLeft
+                        className="h-3.5 w-3.5"
+                        strokeWidth={1.75}
+                      />
+                      <span>Sebelumnya</span>
+                    </button>
+
+                    {Array.from(
+                      { length: totalAchievementPages },
+                      (_, idx) => idx + 1
+                    ).map((pageNum) => (
+                      <button
+                        key={pageNum}
+                        type="button"
+                        onClick={() => setAchievementPage(pageNum)}
+                        aria-current={
+                          achievementPage === pageNum ? "page" : undefined
+                        }
+                        className={
+                          achievementPage === pageNum
+                            ? "h-8 min-w-8 px-2 rounded-lg text-xs font-bold bg-[#1A235C] text-white transition cursor-pointer tabular-nums"
+                            : "h-8 min-w-8 px-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer tabular-nums"
+                        }
+                      >
+                        {pageNum}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      disabled={achievementPage >= totalAchievementPages}
+                      onClick={() =>
+                        setAchievementPage((prev) =>
+                          Math.min(totalAchievementPages, prev + 1)
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    >
+                      <span>Berikutnya</span>
+                      <ChevronRight
+                        className="h-3.5 w-3.5"
+                        strokeWidth={1.75}
+                      />
+                    </button>
                   </div>
                 </div>
               </ScrollReveal>
@@ -532,6 +823,166 @@ export function KesiswaanContentSection() {
           )}
         </div>
       </div>
+
+      {/* Modal Detail Prestasi */}
+      {selectedAchievement && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAchievement.title}
+          onClick={() => setSelectedAchievement(null)}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-xl rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-2xl"
+          >
+            {/* Visual Foto / Poster Atas */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0D1A4B] via-[#1A2D78] to-[#11215B]">
+              {selectedAchievement.imageUrl ? (
+                <Image
+                  src={selectedAchievement.imageUrl}
+                  alt={selectedAchievement.title}
+                  fill
+                  unoptimized
+                  className="object-cover object-center"
+                />
+              ) : (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px]"
+                  />
+                  <div className="relative z-10 h-full w-full flex flex-col items-center justify-center px-6 text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 border border-white/20 p-2.5 shadow-md">
+                      <Image
+                        src="/images/P1RB.png"
+                        alt="Logo SD My Dolphin Christian School"
+                        width={48}
+                        height={48}
+                        unoptimized
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <p className="mt-3 text-xs font-extrabold tracking-widest uppercase text-amber-300">
+                      {selectedAchievement.rank} • {selectedAchievement.year}
+                    </p>
+                    <p className="mt-1 text-xs text-blue-100/80">
+                      SD Swasta My Dolphin Christian School
+                    </p>
+                  </div>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setSelectedAchievement(null)}
+                aria-label="Tutup detail prestasi"
+                className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-slate-900 transition cursor-pointer"
+              >
+                <X className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+
+              <div className="absolute bottom-3 left-4 z-20 flex flex-wrap items-center gap-1.5">
+                <span
+                  className={`rounded-md px-2.5 py-1 text-xs font-extrabold shadow-xs ${getRankBadgeClass(
+                    selectedAchievement.rank
+                  )}`}
+                >
+                  {selectedAchievement.rank}
+                </span>
+                <span className="rounded-md bg-slate-950/75 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-xs tabular-nums">
+                  {selectedAchievement.year}
+                </span>
+                <span className="rounded-md bg-[#1A235C]/90 border border-white/15 px-2.5 py-1 text-xs font-semibold text-blue-100 backdrop-blur-xs">
+                  {selectedAchievement.category}
+                </span>
+              </div>
+            </div>
+
+            {/* Konten Detail Modal */}
+            <div className="p-5 sm:p-6">
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                {selectedAchievement.title}
+              </h3>
+
+              <dl className="mt-4 divide-y divide-slate-100 text-xs sm:text-[13px]">
+                <div className="py-2.5 flex items-start justify-between gap-4">
+                  <dt className="inline-flex items-center gap-2 text-slate-500 shrink-0">
+                    <UserRound
+                      className="h-4 w-4 text-[#1A235C]"
+                      strokeWidth={1.75}
+                    />
+                    <span>Peraih Prestasi</span>
+                  </dt>
+                  <dd className="font-bold text-slate-900 text-right">
+                    {selectedAchievement.studentName}
+                  </dd>
+                </div>
+
+                <div className="py-2.5 flex items-start justify-between gap-4">
+                  <dt className="inline-flex items-center gap-2 text-slate-500 shrink-0">
+                    <Building2
+                      className="h-4 w-4 text-slate-400"
+                      strokeWidth={1.75}
+                    />
+                    <span>Penyelenggara</span>
+                  </dt>
+                  <dd className="font-semibold text-slate-800 text-right">
+                    {selectedAchievement.organizer}
+                  </dd>
+                </div>
+
+                <div className="py-2.5 flex items-start justify-between gap-4">
+                  <dt className="inline-flex items-center gap-2 text-slate-500 shrink-0">
+                    <MapPin
+                      className="h-4 w-4 text-emerald-600"
+                      strokeWidth={1.75}
+                    />
+                    <span>Tingkat</span>
+                  </dt>
+                  <dd className="font-bold text-emerald-700 text-right">
+                    {selectedAchievement.level}
+                  </dd>
+                </div>
+
+                <div className="py-2.5 flex items-start justify-between gap-4">
+                  <dt className="inline-flex items-center gap-2 text-slate-500 shrink-0">
+                    <CalendarDays
+                      className="h-4 w-4 text-[#1A235C]"
+                      strokeWidth={1.75}
+                    />
+                    <span>Tahun &amp; Kategori</span>
+                  </dt>
+                  <dd className="font-semibold text-slate-800 text-right tabular-nums">
+                    {selectedAchievement.year} • {selectedAchievement.category}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href="https://www.instagram.com/mydolphinchristianschool_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A235C] hover:underline"
+                >
+                  <span>Lihat Dokumentasi di Instagram</span>
+                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedAchievement(null)}
+                  className="rounded-xl bg-[#1A235C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13204F] transition cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
