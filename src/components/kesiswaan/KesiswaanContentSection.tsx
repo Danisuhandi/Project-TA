@@ -892,20 +892,18 @@ export function KesiswaanContentSection() {
                             className="h-3 w-3 text-amber-300"
                             strokeWidth={1.75}
                           />
-                          <span>Dokumentasi Prestasi Lainnya</span>
+                          <span>Galeri Resmi Sekolah</span>
                         </span>
                         <h3 className="mt-1.5 text-base sm:text-lg font-extrabold text-white leading-snug">
-                          Ingin Melihat Lebih Banyak Prestasi Siswa Kami?
+                          Lihat Prestasi &amp; Kegiatan Lainnya
                         </h3>
                         <p className="mt-1 text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-2xl">
-                          Prestasi yang ditampilkan di halaman ini hanyalah
-                          sebagian dari pencapaian siswa kami. Kunjungi
-                          Instagram resmi{" "}
+                          Temukan dokumentasi kejuaraan, momen membanggakan, dan
+                          kegiatan terbaru siswa kami di Instagram resmi{" "}
                           <span className="font-bold text-white">
                             @mydolphinchristianschool_
-                          </span>{" "}
-                          untuk melihat dokumentasi lomba, piala, dan kegiatan
-                          terbaru lainnya.
+                          </span>
+                          .
                         </p>
                       </div>
                     </div>
@@ -919,7 +917,7 @@ export function KesiswaanContentSection() {
                         className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-3 text-xs sm:text-sm font-extrabold text-[#1A235C] shadow-sm hover:bg-blue-50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
                       >
                         <InstagramIcon className="h-4 w-4 text-[#DD2A7B] shrink-0" />
-                        <span>Lihat Lebih Banyak di Instagram</span>
+                        <span>Kunjungi Instagram</span>
                         <ArrowUpRight
                           className="h-4 w-4 shrink-0"
                           strokeWidth={1.75}
