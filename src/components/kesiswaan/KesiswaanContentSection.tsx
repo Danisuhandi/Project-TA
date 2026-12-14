@@ -6,16 +6,19 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   Award,
-  BookOpen,
   Building2,
   CalendarDays,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
+  Compass,
   Cpu,
   ExternalLink,
   HeartHandshake,
+  HeartPulse,
   MapPin,
+  Music,
   Palette,
   ShieldCheck,
   Sparkles,
@@ -158,14 +161,159 @@ interface KarakterPillar {
   desc: string;
 }
 
-interface EkskulItem {
+type EkskulTheme = "amber" | "blue" | "sky" | "emerald" | "violet" | "rose";
+type EkskulIconKey =
+  | "compass"
+  | "cpu"
+  | "waves"
+  | "music"
+  | "palette"
+  | "heart-pulse";
+
+interface ExtracurricularItem {
   id: string;
-  title: string;
+  name: string;
   category: string;
+  advisor: string;
   schedule: string;
-  description: string;
-  icon: LucideIcon;
+  location: string;
+  achievement: string;
+  icon: EkskulIconKey;
+  theme: EkskulTheme;
+  logoUrl?: string; // opsional: jika nanti ada gambar logo ekskul di public/images/, langsung tampil menggantikan ikon
 }
+
+const EXTRACURRICULARS_PER_PAGE = 6;
+
+const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
+  {
+    id: "pramuka",
+    name: "Pramuka Siaga & Penggalang",
+    category: "Kepanduan Wajib",
+    advisor: "Pembina Pramuka SD My Dolphin",
+    schedule: "Kamis • 13.30 – 15.00 WIB",
+    location: "Lapangan Bermain & Area Olahraga",
+    achievement: "Aktif Jambore & Perkemahan Pelajar Kecamatan",
+    icon: "compass",
+    theme: "amber",
+  },
+  {
+    id: "koding-ai-tik",
+    name: "Koding & AI / Komputer",
+    category: "Teknologi & Digital",
+    advisor: "Guru Pembina TIK & Koding",
+    schedule: "Rabu • 13.30 – 15.00 WIB",
+    location: "Laboratorium Komputer Sekolah",
+    achievement: "Program Unggulan Literasi Digital & Koding SD",
+    icon: "cpu",
+    theme: "blue",
+  },
+  {
+    id: "renang",
+    name: "Klub Renang My Dolphin",
+    category: "Olahraga Air",
+    advisor: "Pelatih Renang & Guru PJOK",
+    schedule: "Sabtu • 08.00 – 10.00 WIB",
+    location: "Kolam Renang Sekolah",
+    achievement: "Juara 2 Kejuaraan Renang Pelajar Kota Bandar Lampung",
+    icon: "waves",
+    theme: "sky",
+  },
+  {
+    id: "pencak-silat",
+    name: "Pencak Silat Pelajar (O2SN)",
+    category: "Seni Beladiri",
+    advisor: "Pelatih IPSI & Guru Pembina",
+    schedule: "Selasa & Jumat • 14.00 – 15.30 WIB",
+    location: "Lapangan Utama Sekolah",
+    achievement: "Medali Emas & Perak O2SN Pencak Silat Pelajar",
+    icon: "heart-pulse",
+    theme: "emerald",
+  },
+  {
+    id: "seni-musik-vokal",
+    name: "Seni Musik, Gitar & Vokal",
+    category: "Seni & Kreativitas",
+    advisor: "Guru Pembina Seni Musik",
+    schedule: "Jumat • 13.30 – 15.00 WIB",
+    location: "Ruang Serba Guna & Bina Karakter",
+    achievement: "Juara 1 FLS2N Menyanyi Solo & Ansambel Musik",
+    icon: "music",
+    theme: "violet",
+  },
+  {
+    id: "seni-lukis-rupa",
+    name: "Melukis & Gambar Bercerita",
+    category: "Seni Rupa",
+    advisor: "Guru Pembina Seni Rupa",
+    schedule: "Rabu • 13.30 – 15.00 WIB",
+    location: "Ruang Kelas Seni & Taman Edukasi",
+    achievement: "Juara 2 FLS2N Gambar Bercerita Tingkat Kota",
+    icon: "palette",
+    theme: "rose",
+  },
+  {
+    id: "bahasa-mandarin",
+    name: "Klub Bahasa Mandarin & English",
+    category: "Bahasa & Literasi",
+    advisor: "Guru Pembina Bahasa Asing",
+    schedule: "Senin • 13.30 – 15.00 WIB",
+    location: "Taman Baca & Ruang Bahasa",
+    achievement: "Juara 1 English Storytelling Tingkat Provinsi",
+    icon: "compass",
+    theme: "blue",
+  },
+  {
+    id: "uks-dokter-kecil",
+    name: "UKS & Dokter Kecil",
+    category: "Kesehatan Sekolah",
+    advisor: "Guru Pembina UKS & Kesehatan",
+    schedule: "Jumat • 10.00 – 11.30 WIB",
+    location: "Ruang Unit Kesehatan Sekolah (UKS)",
+    achievement: "Pelopor Sekolah Sehat, Bersih & Ramah Anak",
+    icon: "heart-pulse",
+    theme: "emerald",
+  },
+];
+
+const EKSKUL_ICON_MAP: Record<EkskulIconKey, LucideIcon> = {
+  compass: Compass,
+  cpu: Cpu,
+  waves: Waves,
+  music: Music,
+  palette: Palette,
+  "heart-pulse": HeartPulse,
+};
+
+const EKSKUL_THEME_STYLES: Record<
+  EkskulTheme,
+  { iconBox: string; badge: string }
+> = {
+  amber: {
+    iconBox: "bg-amber-50 border-amber-200/80 text-amber-600",
+    badge: "bg-amber-50 border-amber-200/80 text-amber-800",
+  },
+  blue: {
+    iconBox: "bg-blue-50 border-blue-200/80 text-blue-700",
+    badge: "bg-blue-50 border-blue-200/80 text-[#1A235C]",
+  },
+  sky: {
+    iconBox: "bg-sky-50 border-sky-200/80 text-sky-600",
+    badge: "bg-sky-50 border-sky-200/80 text-sky-800",
+  },
+  emerald: {
+    iconBox: "bg-emerald-50 border-emerald-200/80 text-emerald-600",
+    badge: "bg-emerald-50 border-emerald-200/80 text-emerald-800",
+  },
+  violet: {
+    iconBox: "bg-violet-50 border-violet-200/80 text-violet-600",
+    badge: "bg-violet-50 border-violet-200/80 text-violet-800",
+  },
+  rose: {
+    iconBox: "bg-rose-50 border-rose-200/80 text-rose-600",
+    badge: "bg-rose-50 border-rose-200/80 text-rose-800",
+  },
+};
 
 const KESISWAAN_TABS: readonly { key: KesiswaanTab; label: string }[] = [
   { key: "tata-tertib", label: "Tata Tertib" },
@@ -240,63 +388,6 @@ const DAILY_HABITUATION_ITEMS: readonly string[] = [
   "Pembiasaan sikap toleransi, saling menolong, serta anti-perundungan di seluruh jenjang kelas I–VI.",
 ];
 
-const EKSKUL_ITEMS: readonly EkskulItem[] = [
-  {
-    id: "koding-ai-tik",
-    title: "Koding & AI / TIK",
-    category: "Teknologi & Digital",
-    schedule: "Program Unggulan",
-    description:
-      "Pengenalan logika pemrograman dasar, literasi komputer, dan kecerdasan artifisial secara menyenangkan di Laboratorium Komputer.",
-    icon: Cpu,
-  },
-  {
-    id: "renang",
-    title: "Renang",
-    category: "Olahraga Air",
-    schedule: "Mingguan Terjadwal",
-    description:
-      "Pelatihan teknik dasar renang, kebugaran jasmani, dan keselamatan air secara terarah bersama pembina di Kolam Renang Sekolah.",
-    icon: Waves,
-  },
-  {
-    id: "pramuka",
-    title: "Pramuka",
-    category: "Kepanduan Wajib",
-    schedule: "Hari Kamis",
-    description:
-      "Pembentukan kemandirian, disiplin, kepemimpinan, kerja sama regu, dan kecintaan terhadap alam serta tanah air.",
-    icon: Award,
-  },
-  {
-    id: "seni-budaya-musik",
-    title: "Seni Budaya & Musik",
-    category: "Seni & Kreativitas",
-    schedule: "Minat & Bakat",
-    description:
-      "Pengembangan bakat seni vokal, gitar, pianika, melukis, dan apresiasi seni budaya untuk persiapan pentas serta FLS2N.",
-    icon: Palette,
-  },
-  {
-    id: "olahraga-permainan",
-    title: "Olahraga & Permainan",
-    category: "Jasmani & Prestasi",
-    schedule: "Minat & Bakat",
-    description:
-      "Pembinaan pencak silat (O2SN), olahraga beregu, dan permainan edukatif untuk melatih sportivitas serta kesehatan tubuh.",
-    icon: Trophy,
-  },
-  {
-    id: "klub-literasi",
-    title: "Klub Literasi & Taman Baca",
-    category: "Akademik & Bahasa",
-    schedule: "Penguatan Literasi",
-    description:
-      "Kegiatan membaca bersama, bercerita (storytelling), menulis kreatif, dan pendampingan lomba bertutur di Taman Baca sekolah.",
-    icon: BookOpen,
-  },
-];
-
 function getRankBadgeClass(rank: string): string {
   const normalized = rank.toLowerCase();
   if (normalized.includes("1") || normalized.includes("emas")) {
@@ -311,8 +402,25 @@ function getRankBadgeClass(rank: string): string {
 export function KesiswaanContentSection() {
   const [activeTab, setActiveTab] = useState<KesiswaanTab>("tata-tertib");
   const [achievementPage, setAchievementPage] = useState<number>(1);
+  const [ekskulPage, setEkskulPage] = useState<number>(1);
   const [selectedAchievement, setSelectedAchievement] =
     useState<AchievementItem | null>(null);
+
+  const totalEkskulPages = Math.max(
+    1,
+    Math.ceil(EXTRACURRICULARS_LIST.length / EXTRACURRICULARS_PER_PAGE)
+  );
+  const ekskulOffset = (ekskulPage - 1) * EXTRACURRICULARS_PER_PAGE;
+  const paginatedEkskul = EXTRACURRICULARS_LIST.slice(
+    ekskulOffset,
+    ekskulOffset + EXTRACURRICULARS_PER_PAGE
+  );
+  const ekskulStart =
+    EXTRACURRICULARS_LIST.length === 0 ? 0 : ekskulOffset + 1;
+  const ekskulEnd = Math.min(
+    ekskulOffset + EXTRACURRICULARS_PER_PAGE,
+    EXTRACURRICULARS_LIST.length
+  );
 
   const totalAchievementPages = Math.max(
     1,
@@ -765,60 +873,203 @@ export function KesiswaanContentSection() {
             </div>
           )}
 
-          {/* TAB 4: Ekstrakurikuler */}
+          {/* TAB 4: Ekstrakurikuler — Cabang Kegiatan Ekstrakurikuler */}
           {activeTab === "ekskul" && (
             <div role="tabpanel">
               <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <div>
+                      <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                        Cabang Kegiatan Ekstrakurikuler
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Wadah pengembangan minat, bakat, teknologi, seni, dan
+                        olahraga siswa SD Swasta My Dolphin.
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
+                    {EXTRACURRICULARS_LIST.length} Cabang Ekskul
                   </span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    Kegiatan Ekstrakurikuler &amp; Pengembangan Bakat
-                  </h2>
                 </div>
               </ScrollReveal>
 
+              {/* Grid 3 Kolom (6 Kartu per Halaman) */}
               <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-                {EKSKUL_ITEMS.map((item, index) => {
-                  const ItemIcon = item.icon;
+                {paginatedEkskul.map((item, index) => {
+                  const ItemIcon = EKSKUL_ICON_MAP[item.icon];
+                  const themeStyle = EKSKUL_THEME_STYLES[item.theme];
                   return (
                     <ScrollReveal
-                      key={item.id}
+                      key={`${item.id}-p${ekskulPage}`}
                       variant="fade-up"
-                      delay={index * 75}
-                      duration={500}
+                      delay={index * 70}
+                      duration={480}
                       className="h-full"
                     >
-                      <article className="h-full rounded-2xl bg-white border border-slate-200/85 p-6 shadow-xs hover:border-blue-200 hover:shadow-sm transition-all flex flex-col justify-between">
+                      <article className="h-full rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs hover:border-[#1A235C]/45 hover:shadow-md transition-all flex flex-col justify-between">
                         <div>
+                          {/* Baris Atas: Kotak Ikon/Logo Bertema + Badge Kategori */}
                           <div className="flex items-center justify-between gap-3">
-                            <span className="h-10 w-10 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-[#1A235C] shrink-0">
-                              <ItemIcon
-                                className="h-5 w-5"
-                                strokeWidth={1.75}
-                              />
+                            <span
+                              className={`h-11 w-11 rounded-xl border flex items-center justify-center shrink-0 overflow-hidden ${themeStyle.iconBox}`}
+                            >
+                              {item.logoUrl ? (
+                                <Image
+                                  src={item.logoUrl}
+                                  alt={`Logo ${item.name}`}
+                                  width={36}
+                                  height={36}
+                                  unoptimized
+                                  className="h-full w-full object-contain p-1"
+                                />
+                              ) : (
+                                <ItemIcon
+                                  className="h-5 w-5"
+                                  strokeWidth={1.75}
+                                />
+                              )}
                             </span>
-                            <span className="rounded-lg bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#1A235C] whitespace-nowrap">
-                              {item.schedule}
+
+                            <span
+                              className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${themeStyle.badge}`}
+                            >
+                              {item.category}
                             </span>
                           </div>
 
-                          <p className="mt-4 text-[11px] font-bold tracking-wider uppercase text-emerald-700">
-                            {item.category}
-                          </p>
-                          <h3 className="mt-1 text-base font-extrabold text-slate-900 leading-snug">
-                            {item.title}
+                          {/* Nama Cabang Ekskul */}
+                          <h3 className="mt-4 text-base font-extrabold text-slate-900 leading-snug">
+                            {item.name}
                           </h3>
-                          <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                            {item.description}
-                          </p>
                         </div>
+
+                        {/* 4 Baris Detail Berikon */}
+                        <ul className="mt-4 pt-4 border-t border-slate-100 space-y-2.5 text-xs">
+                          <li className="flex items-start gap-2.5 text-slate-600">
+                            <UserRound
+                              className="h-4 w-4 text-slate-400 shrink-0 mt-0.5"
+                              strokeWidth={1.75}
+                            />
+                            <span className="leading-snug">{item.advisor}</span>
+                          </li>
+                          <li className="flex items-start gap-2.5 text-slate-600">
+                            <Clock
+                              className="h-4 w-4 text-slate-400 shrink-0 mt-0.5"
+                              strokeWidth={1.75}
+                            />
+                            <span className="leading-snug tabular-nums">
+                              {item.schedule}
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-2.5 text-slate-600">
+                            <MapPin
+                              className="h-4 w-4 text-slate-400 shrink-0 mt-0.5"
+                              strokeWidth={1.75}
+                            />
+                            <span className="leading-snug">
+                              {item.location}
+                            </span>
+                          </li>
+                          <li className="flex items-start gap-2.5 text-emerald-700 font-semibold">
+                            <Award
+                              className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"
+                              strokeWidth={1.75}
+                            />
+                            <span className="leading-snug">
+                              {item.achievement}
+                            </span>
+                          </li>
+                        </ul>
                       </article>
                     </ScrollReveal>
                   );
                 })}
               </div>
+
+              {/* Bar Paginasi Bawah (6 Kartu per Halaman) */}
+              <ScrollReveal variant="fade-up" delay={120} duration={500}>
+                <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
+                    Menampilkan{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {ekskulStart}–{ekskulEnd}
+                    </span>{" "}
+                    dari{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {EXTRACURRICULARS_LIST.length}
+                    </span>{" "}
+                    cabang ekstrakurikuler • Halaman{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {ekskulPage}
+                    </span>{" "}
+                    dari{" "}
+                    <span className="font-bold text-slate-800 tabular-nums">
+                      {totalEkskulPages}
+                    </span>
+                  </p>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={ekskulPage <= 1}
+                      onClick={() =>
+                        setEkskulPage((prev) => Math.max(1, prev - 1))
+                      }
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    >
+                      <ChevronLeft
+                        className="h-3.5 w-3.5"
+                        strokeWidth={1.75}
+                      />
+                      <span>Sebelumnya</span>
+                    </button>
+
+                    {Array.from(
+                      { length: totalEkskulPages },
+                      (_, idx) => idx + 1
+                    ).map((pageNum) => (
+                      <button
+                        key={pageNum}
+                        type="button"
+                        onClick={() => setEkskulPage(pageNum)}
+                        aria-current={
+                          ekskulPage === pageNum ? "page" : undefined
+                        }
+                        className={
+                          ekskulPage === pageNum
+                            ? "h-8 min-w-8 px-2 rounded-lg text-xs font-bold bg-[#1A235C] text-white transition cursor-pointer tabular-nums"
+                            : "h-8 min-w-8 px-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer tabular-nums"
+                        }
+                      >
+                        {pageNum}
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      disabled={ekskulPage >= totalEkskulPages}
+                      onClick={() =>
+                        setEkskulPage((prev) =>
+                          Math.min(totalEkskulPages, prev + 1)
+                        )
+                      }
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    >
+                      <span>Berikutnya</span>
+                      <ChevronRight
+                        className="h-3.5 w-3.5"
+                        strokeWidth={1.75}
+                      />
+                    </button>
+                  </div>
+                </div>
+              </ScrollReveal>
             </div>
           )}
         </div>
