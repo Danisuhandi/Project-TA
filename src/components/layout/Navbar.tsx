@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { label: "Kesiswaan", href: "/kesiswaan", icon: Users },
   { label: "Alur & Syarat", href: "/alur-syarat", icon: FileCheck2 },
   { label: "Daftar SPMB", href: "/daftar", icon: UserPlus },
-  { label: "Cek Status", href: "/#cek-status", icon: SearchCheck },
+  { label: "Cek Status", href: "/cek-status", icon: SearchCheck },
 ] as const;
 
 export function Navbar() {
