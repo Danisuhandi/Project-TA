@@ -44,108 +44,145 @@ interface AchievementItem {
   imageUrl?: string; // path foto dari IG di folder public/images/prestasi/... (opsional; jika kosong tampilkan visual poster fallback)
 }
 
-const ACHIEVEMENTS_PER_PAGE = 8;
+const PRESTASI_PER_PAGE = 8;
 
 const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
   {
-    id: "prestasi-1",
+    id: "prestasi-p9",
     rank: "Medali Emas",
     year: "2026",
     category: "Olahraga",
-    title: "Kejuaraan Pencak Silat Pelajar (O2SN) Kategori Seni Tunggal SD",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "Dinas Pendidikan & IPSI Kota Bandar Lampung",
-    level: "Tingkat Kota",
+    title: "Pencak Silat Walikota Cup 2026 — Kategori Seni Tunggal Putra",
+    studentName: "Arjuna Sultan Riansyah",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P9.png",
   },
   {
-    id: "prestasi-2",
-    rank: "Juara 1",
+    id: "prestasi-p10",
+    rank: "Medali Emas",
     year: "2026",
-    category: "Akademik",
-    title: "Olimpiade Matematika & Sains Sekolah Dasar",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "Kompetisi Sains Pelajar Bandar Lampung",
-    level: "Tingkat Kota",
-  },
-  {
-    id: "prestasi-3",
-    rank: "Juara 1",
-    year: "2026",
-    category: "Seni Budaya",
-    title: "Festival & Lomba Seni Siswa Nasional (FLS2N) Menyanyi Solo",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "KKG Seni & Dinas Pendidikan Kota Bandar Lampung",
-    level: "Tingkat Kecamatan",
-  },
-  {
-    id: "prestasi-4",
-    rank: "Juara 2",
-    year: "2026",
-    category: "Seni Budaya",
-    title: "FLS2N Cabang Gambar Bercerita & Seni Rupa Anak",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "Dinas Pendidikan & Kebudayaan Bandar Lampung",
-    level: "Tingkat Kota",
-  },
-  {
-    id: "prestasi-5",
-    rank: "Juara 1",
-    year: "2025",
-    category: "Akademik",
-    title: "English Storytelling & Speech Competition Jenjang SD",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "Forum Literasi Bahasa Inggris Lampung",
-    level: "Tingkat Provinsi",
-  },
-  {
-    id: "prestasi-6",
-    rank: "Juara 2",
-    year: "2025",
     category: "Olahraga",
-    title: "Kejuaraan Renang Pelajar Kelompok Umur Sekolah Dasar",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "PRSI Kota Bandar Lampung",
-    level: "Tingkat Kota",
+    title: "Pencak Silat Walikota Cup 2026 — Kategori Seni Tunggal Putri",
+    studentName: "Mihika Naura Arveansyah",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P10.png",
   },
   {
-    id: "prestasi-7",
-    rank: "Juara 1",
-    year: "2025",
-    category: "Keagamaan",
-    title: "Lomba Cerdas Cermat Alkitab (CCA) & Pujian Anak Kristen",
-    studentName: "Tim CCA SD My Dolphin",
-    organizer: "Panitia Paskah & Sekolah Minggu Bandar Lampung",
-    level: "Tingkat Kota",
+    id: "prestasi-p11",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title: "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas C Putra",
+    studentName: "Mohamed Nehan",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P11.png",
   },
   {
-    id: "prestasi-8",
-    rank: "Juara 3",
-    year: "2025",
-    category: "Seni Budaya",
-    title: "Lomba Musik Ansambel Gitar & Pianika Pelajar SD",
-    studentName: "Tim Musik SD My Dolphin",
-    organizer: "Festival Seni Pelajar Lampung",
-    level: "Tingkat Kota",
+    id: "prestasi-p12",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title:
+      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putri",
+    studentName: "Ratu Lampads Aprilion",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P12.png",
   },
   {
-    id: "prestasi-9",
-    rank: "Juara 2",
-    year: "2025",
-    category: "Akademik",
-    title: "Lomba Bertutur & Cerdas Cermat Literasi Sekolah Dasar",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "Dinas Perpustakaan Kota Bandar Lampung",
-    level: "Tingkat Kota",
+    id: "prestasi-p13",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title:
+      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putri",
+    studentName: "Arsyla Cania Ramadani",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P13.png",
   },
   {
-    id: "prestasi-10",
+    id: "prestasi-p14",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title:
+      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+    studentName: "Alviano Gabriel Sihotang",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P14.png",
+  },
+  {
+    id: "prestasi-p15",
     rank: "Medali Perak",
-    year: "2025",
+    year: "2026",
     category: "Olahraga",
-    title: "Kejuaraan Pencak Silat Pelajar Kategori Tanding Putra/Putri",
-    studentName: "Peserta Didik SD My Dolphin",
-    organizer: "IPSI Provinsi Lampung",
-    level: "Tingkat Provinsi",
+    title:
+      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+    studentName: "Adam Wijaya Syahputra",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P15.png",
+  },
+  {
+    id: "prestasi-p16",
+    rank: "Medali Emas",
+    year: "2026",
+    category: "Olahraga",
+    title:
+      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+    studentName: "Ghani Rafandra",
+    organizer: "IPSI & Pemerintah Kota Bandar Lampung",
+    level: "Tingkat Kota Bandar Lampung",
+    imageUrl: "/images/P16.png",
+  },
+  {
+    id: "prestasi-p17",
+    rank: "Peraih Nilai Terbaik",
+    year: "2025/2026",
+    category: "Akademik",
+    title: "Peraih Nilai TKA Terbaik (Literasi 86,67 & Numerasi 73,33)",
+    studentName: "Fathima Nawra",
+    organizer: "SD Swasta My Dolphin Christian School",
+    level: "Tingkat Sekolah Dasar",
+    imageUrl: "/images/P17.png",
+  },
+  {
+    id: "prestasi-p18",
+    rank: "Juara 2",
+    year: "2026",
+    category: "Olahraga",
+    title: "O2SN SD Pencak Silat — Kategori Tunggal Putri",
+    studentName: "Mihika Naura Arveansyah",
+    organizer: "Panitia O2SN SD Kecamatan Panjang",
+    level: "Tingkat Kecamatan Panjang",
+    imageUrl: "/images/P18.png",
+  },
+  {
+    id: "prestasi-p19",
+    rank: "Juara 1 & 2",
+    year: "2025/2026",
+    category: "Olahraga",
+    title: "O2SN Tingkat SD Se-Kecamatan Panjang (Cabang Pencak Silat)",
+    studentName: "Mihika Naura Arveansyah & Arjuna Sultan Riansyah",
+    organizer: "Panitia O2SN SD Kecamatan Panjang",
+    level: "Tingkat Kecamatan Panjang",
+    imageUrl: "/images/P19.png",
+  },
+  {
+    id: "prestasi-p20",
+    rank: "Juara 1",
+    year: "2026",
+    category: "Olahraga",
+    title: "O2SN SD Pencak Silat — Kategori Tunggal Putra",
+    studentName: "Arjuna Sultan Riansyah",
+    organizer: "Panitia O2SN SD Kecamatan Panjang",
+    level: "Tingkat Kecamatan Panjang",
+    imageUrl: "/images/P20.png",
   },
 ];
 
@@ -390,7 +427,11 @@ const DAILY_HABITUATION_ITEMS: readonly string[] = [
 
 function getRankBadgeClass(rank: string): string {
   const normalized = rank.toLowerCase();
-  if (normalized.includes("1") || normalized.includes("emas")) {
+  if (
+    normalized.includes("1") ||
+    normalized.includes("emas") ||
+    normalized.includes("terbaik")
+  ) {
     return "bg-amber-400 text-slate-950";
   }
   if (normalized.includes("2") || normalized.includes("perak")) {
@@ -422,19 +463,19 @@ export function KesiswaanContentSection() {
     EXTRACURRICULARS_LIST.length
   );
 
-  const totalAchievementPages = Math.max(
+  const totalPrestasiPages = Math.max(
     1,
-    Math.ceil(ACHIEVEMENTS_LIST.length / ACHIEVEMENTS_PER_PAGE)
+    Math.ceil(ACHIEVEMENTS_LIST.length / PRESTASI_PER_PAGE)
   );
-  const achievementOffset = (achievementPage - 1) * ACHIEVEMENTS_PER_PAGE;
+  const achievementOffset = (achievementPage - 1) * PRESTASI_PER_PAGE;
   const paginatedAchievements = ACHIEVEMENTS_LIST.slice(
     achievementOffset,
-    achievementOffset + ACHIEVEMENTS_PER_PAGE
+    achievementOffset + PRESTASI_PER_PAGE
   );
   const achievementStart =
     ACHIEVEMENTS_LIST.length === 0 ? 0 : achievementOffset + 1;
   const achievementEnd = Math.min(
-    achievementOffset + ACHIEVEMENTS_PER_PAGE,
+    achievementOffset + PRESTASI_PER_PAGE,
     ACHIEVEMENTS_LIST.length
   );
 
@@ -630,7 +671,7 @@ export function KesiswaanContentSection() {
                               alt={item.title}
                               fill
                               unoptimized
-                              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20" />
                           </>
@@ -742,7 +783,7 @@ export function KesiswaanContentSection() {
                     </span>{" "}
                     dari{" "}
                     <span className="font-bold text-slate-800 tabular-nums">
-                      {totalAchievementPages}
+                      {totalPrestasiPages}
                     </span>
                   </p>
 
@@ -763,7 +804,7 @@ export function KesiswaanContentSection() {
                     </button>
 
                     {Array.from(
-                      { length: totalAchievementPages },
+                      { length: totalPrestasiPages },
                       (_, idx) => idx + 1
                     ).map((pageNum) => (
                       <button
@@ -785,10 +826,10 @@ export function KesiswaanContentSection() {
 
                     <button
                       type="button"
-                      disabled={achievementPage >= totalAchievementPages}
+                      disabled={achievementPage >= totalPrestasiPages}
                       onClick={() =>
                         setAchievementPage((prev) =>
-                          Math.min(totalAchievementPages, prev + 1)
+                          Math.min(totalPrestasiPages, prev + 1)
                         )
                       }
                       className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
@@ -1086,20 +1127,21 @@ export function KesiswaanContentSection() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-2xl"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-2xl"
           >
-            {/* Visual Foto / Poster Atas */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0D1A4B] via-[#1A2D78] to-[#11215B]">
+            {/* Visual Foto / Poster Utuh (object-contain) */}
+            <div className="relative p-3 sm:p-4 bg-slate-100 border-b border-slate-200/80">
               {selectedAchievement.imageUrl ? (
                 <Image
                   src={selectedAchievement.imageUrl}
                   alt={selectedAchievement.title}
-                  fill
+                  width={1000}
+                  height={1250}
                   unoptimized
-                  className="object-cover object-center"
+                  className="object-contain max-h-[60vh] w-full bg-slate-100 rounded-xl"
                 />
               ) : (
-                <>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#0D1A4B] via-[#1A2D78] to-[#11215B]">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px]"
@@ -1122,37 +1164,37 @@ export function KesiswaanContentSection() {
                       SD Swasta My Dolphin Christian School
                     </p>
                   </div>
-                </>
+                </div>
               )}
 
               <button
                 type="button"
                 onClick={() => setSelectedAchievement(null)}
                 aria-label="Tutup detail prestasi"
-                className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-slate-900 transition cursor-pointer"
+                className="absolute top-5 right-5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-slate-900 transition cursor-pointer"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
+            </div>
 
-              <div className="absolute bottom-3 left-4 z-20 flex flex-wrap items-center gap-1.5">
+            {/* Konten Detail Modal */}
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-center gap-1.5 mb-3">
                 <span
-                  className={`rounded-md px-2.5 py-1 text-xs font-extrabold shadow-xs ${getRankBadgeClass(
+                  className={`rounded-md px-2.5 py-1 text-xs font-extrabold ${getRankBadgeClass(
                     selectedAchievement.rank
                   )}`}
                 >
                   {selectedAchievement.rank}
                 </span>
-                <span className="rounded-md bg-slate-950/75 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-xs tabular-nums">
+                <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 tabular-nums">
                   {selectedAchievement.year}
                 </span>
-                <span className="rounded-md bg-[#1A235C]/90 border border-white/15 px-2.5 py-1 text-xs font-semibold text-blue-100 backdrop-blur-xs">
+                <span className="rounded-md bg-blue-50 border border-blue-100 px-2.5 py-1 text-xs font-semibold text-[#1A235C]">
                   {selectedAchievement.category}
                 </span>
               </div>
-            </div>
 
-            {/* Konten Detail Modal */}
-            <div className="p-5 sm:p-6">
               <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {selectedAchievement.title}
               </h3>
