@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,20 +32,28 @@ export function Navbar() {
   const [activeHash, setActiveHash] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash;
+      setActiveHash(hash ? `/${hash}` : "");
+    };
+
+    const rafId = window.requestAnimationFrame(syncHash);
+    window.addEventListener("hashchange", syncHash);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("hashchange", syncHash);
+    };
+  }, [pathname]);
+
   const isNavItemActive = (href: string) => {
-    if (href === "/profil") {
-      return pathname?.startsWith("/profil") ?? false;
-    }
-    if (href === "/akademik") {
-      return pathname?.startsWith("/akademik") ?? false;
-    }
-    if (href === "/kesiswaan") {
-      return pathname?.startsWith("/kesiswaan") ?? false;
-    }
     if (href === "/") {
       return pathname === "/" && activeHash === "";
     }
-    return pathname === "/" && activeHash === href;
+    if (href.startsWith("/#")) {
+      return pathname === "/" && activeHash === href;
+    }
+    return pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
   };
 
   return (
@@ -124,17 +132,17 @@ export function Navbar() {
                 className={
                   isActive
                     ? "relative inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
-                    : "inline-flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
+                    : "relative inline-flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{item.label}</span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0.5 left-1/2 h-[2px] w-6 -translate-x-1/2 rounded-full bg-sky-300"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-0.5 left-1/2 h-[2px] w-6 -translate-x-1/2 rounded-full bg-sky-300 transition-opacity ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
               </Link>
             );
           })}
