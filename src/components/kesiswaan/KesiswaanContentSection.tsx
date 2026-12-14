@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
+  ArrowUpRight,
   Award,
   Building2,
   CalendarDays,
@@ -425,6 +426,26 @@ const DAILY_HABITUATION_ITEMS: readonly string[] = [
   "Pembiasaan sikap toleransi, saling menolong, serta anti-perundungan di seluruh jenjang kelas I–VI.",
 ];
 
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
 function getRankBadgeClass(rank: string): string {
   const normalized = rank.toLowerCase();
   if (
@@ -627,9 +648,9 @@ export function KesiswaanContentSection() {
                       <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
                         Rekam Jejak Prestasi Siswa
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        Dokumentasi prestasi akademik, olahraga, seni budaya,
-                        dan keagamaan peserta didik.
+                      <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
+                        Menampilkan sebagian prestasi unggulan siswa — arsip
+                        dokumentasi lengkap tersedia di Instagram resmi sekolah.
                       </p>
                     </div>
                   </div>
@@ -840,6 +861,71 @@ export function KesiswaanContentSection() {
                         strokeWidth={1.75}
                       />
                     </button>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* Banner CTA Instagram Dokumentasi Prestasi Lainnya */}
+              <ScrollReveal variant="fade-up" delay={140} duration={550}>
+                <div className="mt-6 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#132052] via-[#1A235C] to-[#26357E] p-6 sm:p-7 text-white shadow-md shadow-[#1A235C]/15 border border-white/10">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-14 -right-14 h-52 w-52 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] opacity-25 blur-2xl"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-16 -left-16 h-52 w-52 rounded-full bg-sky-400 opacity-25 blur-2xl"
+                  />
+
+                  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    {/* Sisi Kiri */}
+                    <div className="flex items-start sm:items-center gap-4">
+                      <div className="h-13 w-13 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2px] shrink-0 shadow-md">
+                        <div className="h-full w-full rounded-[14px] bg-white/10 backdrop-blur-xs flex items-center justify-center">
+                          <InstagramIcon className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
+                          <Sparkles
+                            className="h-3 w-3 text-amber-300"
+                            strokeWidth={1.75}
+                          />
+                          <span>Dokumentasi Prestasi Lainnya</span>
+                        </span>
+                        <h3 className="mt-1.5 text-base sm:text-lg font-extrabold text-white leading-snug">
+                          Ingin Melihat Lebih Banyak Prestasi Siswa Kami?
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-2xl">
+                          Prestasi yang ditampilkan di halaman ini hanyalah
+                          sebagian dari pencapaian siswa kami. Kunjungi
+                          Instagram resmi{" "}
+                          <span className="font-bold text-white">
+                            @mydolphinchristianschool_
+                          </span>{" "}
+                          untuk melihat dokumentasi lomba, piala, dan kegiatan
+                          terbaru lainnya.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Sisi Kanan — Tombol CTA */}
+                    <div className="shrink-0">
+                      <a
+                        href="https://www.instagram.com/mydolphinchristianschool_"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-3 text-xs sm:text-sm font-extrabold text-[#1A235C] shadow-sm hover:bg-blue-50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+                      >
+                        <InstagramIcon className="h-4 w-4 text-[#DD2A7B] shrink-0" />
+                        <span>Lihat Lebih Banyak di Instagram</span>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.75}
+                        />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </ScrollReveal>
