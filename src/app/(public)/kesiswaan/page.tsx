@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { ChatbotFloatingButton } from "@/components/chatbot/ChatbotFloatingButton";
+import { KesiswaanContentSection } from "@/components/kesiswaan/KesiswaanContentSection";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+
+export const metadata: Metadata = {
+  title: "Kesiswaan & Tata Tertib | SD My Dolphin Christian School",
+  description:
+    "Tata tertib, pembinaan karakter 5S, prestasi siswa, dan kegiatan ekstrakurikuler SD Swasta My Dolphin Christian School.",
+};
+
+export default function KesiswaanPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+      <Navbar />
+      <main className="flex-1">
+        <KesiswaanContentSection />
+      </main>
+      <Footer />
+      <ChatbotFloatingButton />
+    </div>
+  );
+}

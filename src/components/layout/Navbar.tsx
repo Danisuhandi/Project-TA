@@ -13,6 +13,7 @@ import {
   Menu,
   SearchCheck,
   UserPlus,
+  Users,
   X,
 } from "lucide-react";
 
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { label: "Beranda", href: "/", icon: Compass },
   { label: "Profil", href: "/profil", icon: Building2 },
   { label: "Akademik", href: "/akademik", icon: BookOpen },
+  { label: "Kesiswaan", href: "/kesiswaan", icon: Users },
   { label: "Alur & Syarat", href: "/#alur-syarat", icon: FileCheck2 },
   { label: "Daftar SPMB", href: "/#daftar-spmb", icon: UserPlus },
   { label: "Cek Status", href: "/#cek-status", icon: SearchCheck },
@@ -36,6 +38,9 @@ export function Navbar() {
     }
     if (href === "/akademik") {
       return pathname?.startsWith("/akademik") ?? false;
+    }
+    if (href === "/kesiswaan") {
+      return pathname?.startsWith("/kesiswaan") ?? false;
     }
     if (href === "/") {
       return pathname === "/" && activeHash === "";
@@ -118,8 +123,8 @@ export function Navbar() {
                 }
                 className={
                   isActive
-                    ? "relative inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
-                    : "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
+                    ? "relative inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
+                    : "inline-flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
