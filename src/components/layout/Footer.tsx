@@ -14,20 +14,28 @@ import {
 } from "lucide-react";
 
 const PORTAL_LINKS = [
-  { label: "Alur & Syarat SPMB", href: "/alur-syarat" },
-  { label: "Pendaftaran Wali Murid", href: "/daftar" },
-  { label: "Cek Status Berkas", href: "#cek-status" },
-  { label: "Login Staf Tata Usaha", href: "/login" },
-  { label: "Login Kepala Sekolah", href: "/login" },
+  { id: "portal-alur-syarat", label: "Alur & Syarat SPMB", href: "/alur-syarat" },
+  { id: "portal-daftar", label: "Pendaftaran Wali Murid", href: "/daftar" },
+  { id: "portal-cek-status", label: "Cek Status Berkas", href: "/cek-status" },
+  { id: "portal-login-tu", label: "Login Staf Tata Usaha", href: "/login" },
+  { id: "portal-login-kepsek", label: "Login Kepala Sekolah", href: "/login" },
 ] as const;
 
 const SERVICE_LINKS = [
-  { label: "Profil Sekolah", href: "/profil" },
-  { label: "Akademik & Kurikulum", href: "/akademik" },
-  { label: "Kesiswaan & Ekstrakurikuler", href: "/kesiswaan" },
-  { label: "Dewan Guru & Staf", href: "#guru-staf" },
-  { label: "Galeri Video", href: "#galeri-video" },
-  { label: "Warta & Pengumuman", href: "#warta-pengumuman" },
+  { id: "service-profil", label: "Profil Sekolah", href: "/profil" },
+  { id: "service-akademik", label: "Akademik & Kurikulum", href: "/akademik" },
+  {
+    id: "service-kesiswaan",
+    label: "Kesiswaan & Ekstrakurikuler",
+    href: "/kesiswaan",
+  },
+  { id: "service-guru-staf", label: "Dewan Guru & Staf", href: "/#guru-staf" },
+  { id: "service-galeri-video", label: "Galeri Video", href: "/#galeri-video" },
+  {
+    id: "service-warta",
+    label: "Warta & Pengumuman",
+    href: "/#warta-pengumuman",
+  },
 ] as const;
 
 interface FooterParticle {
@@ -320,7 +328,7 @@ export function Footer() {
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
             {PORTAL_LINKS.map((item) => (
-              <li key={item.label}>
+              <li key={item.id}>
                 <Link
                   href={item.href}
                   className="inline-flex items-center justify-center gap-1.5 text-xs text-blue-100/80 transition-colors hover:text-white sm:justify-start sm:text-[13px]"
@@ -343,7 +351,7 @@ export function Footer() {
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
             {SERVICE_LINKS.map((item) => (
-              <li key={item.label}>
+              <li key={item.id}>
                 <Link
                   href={item.href}
                   className="inline-flex items-center justify-center gap-1.5 text-xs text-blue-100/80 transition-colors hover:text-white sm:justify-start sm:text-[13px]"
