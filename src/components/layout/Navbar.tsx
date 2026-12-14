@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { label: "Profil", href: "/profil", icon: Building2 },
   { label: "Akademik", href: "/akademik", icon: BookOpen },
   { label: "Kesiswaan", href: "/kesiswaan", icon: Users },
-  { label: "Alur & Syarat", href: "/#alur-syarat", icon: FileCheck2 },
+  { label: "Alur & Syarat", href: "/alur-syarat", icon: FileCheck2 },
   { label: "Daftar SPMB", href: "/daftar", icon: UserPlus },
   { label: "Cek Status", href: "/#cek-status", icon: SearchCheck },
 ] as const;

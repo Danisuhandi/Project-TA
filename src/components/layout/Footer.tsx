@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 const PORTAL_LINKS = [
+  { label: "Alur & Syarat SPMB", href: "/alur-syarat" },
   { label: "Pendaftaran Wali Murid", href: "/daftar" },
   { label: "Cek Status Berkas", href: "#cek-status" },
   { label: "Login Staf Tata Usaha", href: "/login" },
