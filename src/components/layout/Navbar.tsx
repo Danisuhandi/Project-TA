@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   Building2,
   Compass,
   FileCheck2,
@@ -18,6 +19,7 @@ import {
 const NAV_ITEMS = [
   { label: "Beranda", href: "/", icon: Compass },
   { label: "Profil", href: "/profil", icon: Building2 },
+  { label: "Akademik", href: "/akademik", icon: BookOpen },
   { label: "Alur & Syarat", href: "/#alur-syarat", icon: FileCheck2 },
   { label: "Daftar SPMB", href: "/#daftar-spmb", icon: UserPlus },
   { label: "Cek Status", href: "/#cek-status", icon: SearchCheck },
@@ -30,7 +32,10 @@ export function Navbar() {
 
   const isNavItemActive = (href: string) => {
     if (href === "/profil") {
-      return pathname === "/profil";
+      return pathname?.startsWith("/profil") ?? false;
+    }
+    if (href === "/akademik") {
+      return pathname?.startsWith("/akademik") ?? false;
     }
     if (href === "/") {
       return pathname === "/" && activeHash === "";
@@ -113,8 +118,8 @@ export function Navbar() {
                 }
                 className={
                   isActive
-                    ? "relative inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
-                    : "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-blue-100/85 transition-colors hover:bg-white/10 hover:text-white"
+                    ? "relative inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
+                    : "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />

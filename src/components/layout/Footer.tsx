@@ -22,6 +22,7 @@ const PORTAL_LINKS = [
 
 const SERVICE_LINKS = [
   { label: "Profil Sekolah", href: "/profil" },
+  { label: "Akademik & Kurikulum", href: "/akademik" },
   { label: "Dewan Guru & Staf", href: "#guru-staf" },
   { label: "Galeri Video", href: "#galeri-video" },
   { label: "Warta & Pengumuman", href: "#warta-pengumuman" },

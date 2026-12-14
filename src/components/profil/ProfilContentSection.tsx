@@ -26,6 +26,7 @@ import {
   Target,
   Trophy,
   Users,
+  Waves,
   X,
   Zap,
 } from "lucide-react";
@@ -43,6 +44,7 @@ type FacilityIconKey =
   | "monitor"
   | "book"
   | "trophy"
+  | "waves"
   | "heart"
   | "sparkles"
   | "briefcase"
@@ -85,6 +87,12 @@ const FACILITIES_LIST: readonly FacilityItem[] = [
     title: "Lapangan Bermain & Area Olahraga",
     badge: "Aktivitas Jasmani",
     icon: "trophy",
+  },
+  {
+    id: "kolam-renang",
+    title: "Kolam Renang Sekolah",
+    badge: "Olahraga Renang",
+    icon: "waves",
   },
   {
     id: "uks-p3k",
@@ -141,6 +149,7 @@ const FACILITY_ICON_MAP: Record<FacilityIconKey, LucideIcon> = {
   monitor: Monitor,
   book: BookOpen,
   trophy: Trophy,
+  waves: Waves,
   heart: Heart,
   sparkles: Sparkles,
   briefcase: Briefcase,
