@@ -1,438 +1,432 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import {
-  BookOpen,
   CalendarDays,
-  ClipboardCheck,
-  Clock,
   Download,
   ExternalLink,
   Eye,
   FileText,
   FolderClock,
-  Info,
+  RotateCcw,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
-type AcademicTab = "kalender" | "pelajaran" | "ujian";
+type PreviewMode = "placeholder" | "image" | "pdf";
 
-interface AcademicDocument {
+interface CalendarDocument {
   id: string;
-  category: AcademicTab;
   title: string;
   academicYear: string;
-  period: string;
-  description: string;
-  fileUrl: string;
-  isAvailable: boolean; // ubah ke true setelah file PDF asli diletakkan di public/documents/
+  semester: string;
+  pageCountLabel: string;
+  previewMode: PreviewMode; // ubah ke "image" atau "pdf" nanti saat file asli dari sekolah sudah ada
+  fileUrl: string; // path ke /documents/... atau /images/...
 }
 
-const ACADEMIC_TABS: readonly {
-  key: AcademicTab;
-  label: string;
-  heading: string;
-  subtitle: string;
-  icon: LucideIcon;
-}[] = [
+const CALENDAR_DOCUMENTS: readonly CalendarDocument[] = [
   {
-    key: "kalender",
-    label: "Kalender Akademik",
-    heading: "Kalender Akademik Sekolah",
-    subtitle:
-      "Agenda hari efektif belajar, libur semester, kegiatan rohani, dan program kokurikuler tahun ajaran berjalan.",
-    icon: CalendarDays,
-  },
-  {
-    key: "pelajaran",
-    label: "Jadwal Pelajaran",
-    heading: "Jadwal Pelajaran & Ekstrakurikuler",
-    subtitle:
-      "Distribusi jam belajar Kurikulum Merdeka untuk Fase A, Fase B, Fase C, serta program Koding & AI.",
-    icon: Clock,
-  },
-  {
-    key: "ujian",
-    label: "Jadwal Ujian",
-    heading: "Jadwal Asesmen & Ujian Sekolah",
-    subtitle:
-      "Jadwal resmi Sumatif Tengah Semester (STS), Sumatif Akhir Semester (SAS), dan Asesmen Akhir Jenjang.",
-    icon: ClipboardCheck,
-  },
-];
-
-const ACADEMIC_DOCUMENTS: readonly AcademicDocument[] = [
-  {
-    id: "kalender-akademik-2026-2027",
-    category: "kalender",
+    id: "kalender-akademik-ganjil-genap-2026-2027",
     title: "Kalender Akademik Semester Ganjil & Genap",
     academicYear: "TA 2026/2027",
-    period: "Juli 2026 – Juni 2027",
-    description:
-      "Jadwal lengkap hari efektif belajar, masa pengenalan lingkungan sekolah (MPLS), pembagian rapor, dan libur resmi sekolah.",
+    semester: "Semester I & II",
+    pageCountLabel: "1 Halaman",
+    previewMode: "placeholder",
     fileUrl: "/documents/kalender-akademik-2026-2027.pdf",
-    isAvailable: false,
   },
   {
-    id: "kalender-kegiatan-pembiasaan-2026-2027",
-    category: "kalender",
+    id: "kalender-kegiatan-sekolah-2026-2027",
     title: "Kalender Kegiatan Rohani, Budaya 5S & Kokurikuler",
     academicYear: "TA 2026/2027",
-    period: "Semester I & II",
-    description:
-      "Agenda ibadah perayaan hari besar Kristiani, Gerakan 7 Kebiasaan Anak Indonesia Hebat, dan proyek kokurikuler siswa.",
+    semester: "Semester I & II",
+    pageCountLabel: "1 Halaman",
+    previewMode: "placeholder",
     fileUrl: "/documents/kalender-kegiatan-2026-2027.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-fase-a",
-    category: "pelajaran",
-    title: "Jadwal Pelajaran Fase A (Kelas I & II)",
-    academicYear: "TA 2026/2027",
-    period: "Semester Ganjil",
-    description:
-      "Susunan mata pelajaran inti, literasi & numerasi dasar, pembiasaan pagi, serta jam istirahat siswa kelas awal.",
-    fileUrl: "/documents/jadwal-pelajaran-fase-a.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-fase-b",
-    category: "pelajaran",
-    title: "Jadwal Pelajaran Fase B (Kelas III & IV)",
-    academicYear: "TA 2026/2027",
-    period: "Semester Ganjil",
-    description:
-      "Jadwal intrakurikuler IPAS, Matematika, Bahasa Inggris, Seni Budaya, PJOK, serta praktik laboratorium komputer.",
-    fileUrl: "/documents/jadwal-pelajaran-fase-b.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-fase-c",
-    category: "pelajaran",
-    title: "Jadwal Pelajaran Fase C (Kelas V & VI)",
-    academicYear: "TA 2026/2027",
-    period: "Semester Ganjil",
-    description:
-      "Jadwal pembelajaran mendalam (Deep Learning), Koding & Kecerdasan Artifisial (AI), serta pemantapan kompetensi akhir SD.",
-    fileUrl: "/documents/jadwal-pelajaran-fase-c.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-ekskul-koding",
-    category: "pelajaran",
-    title: "Jadwal Ekstrakurikuler & Pengembangan Bakat",
-    academicYear: "TA 2026/2027",
-    period: "Semester Ganjil",
-    description:
-      "Jadwal latihan Pencak Silat, Renang, Gitar, Bahasa Mandarin, serta klub sains dan seni siswa.",
-    fileUrl: "/documents/jadwal-ekskul-2026-2027.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-sts-ganjil",
-    category: "ujian",
-    title: "Jadwal Sumatif Tengah Semester (STS) Ganjil",
-    academicYear: "TA 2026/2027",
-    period: "Oktober 2026",
-    description:
-      "Jadwal pelaksanaan asesmen tengah semester beserta tata tertib dan ketentuan kehadiran peserta didik kelas I – VI.",
-    fileUrl: "/documents/jadwal-sts-ganjil-2026.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-sas-ganjil",
-    category: "ujian",
-    title: "Jadwal Sumatif Akhir Semester (SAS) Ganjil",
-    academicYear: "TA 2026/2027",
-    period: "Desember 2026",
-    description:
-      "Jadwal asesmen akhir semester ganjil, jadwal ujian praktik, remedial, serta jadwal penerimaan laporan hasil belajar.",
-    fileUrl: "/documents/jadwal-sas-ganjil-2026.pdf",
-    isAvailable: false,
-  },
-  {
-    id: "jadwal-asesmen-akhir-sd",
-    category: "ujian",
-    title: "Jadwal Asesmen Sumatif Akhir Jenjang (Kelas VI)",
-    academicYear: "TA 2026/2027",
-    period: "Mei 2027",
-    description:
-      "Rangkaian jadwal uji coba (try out), ujian praktik, dan asesmen akhir kelulusan peserta didik kelas VI.",
-    fileUrl: "/documents/jadwal-asesmen-akhir-2027.pdf",
-    isAvailable: false,
   },
 ];
 
-export function AkademikContentSection() {
-  const [activeTab, setActiveTab] = useState<AcademicTab>("kalender");
-  const [previewDoc, setPreviewDoc] = useState<AcademicDocument | null>(null);
+const MIN_ZOOM = 50;
+const MAX_ZOOM = 175;
+const ZOOM_STEP = 25;
 
-  const currentTabMeta =
-    ACADEMIC_TABS.find((tab) => tab.key === activeTab) ?? ACADEMIC_TABS[0];
-  const CurrentTabIcon = currentTabMeta.icon;
-  const tabDocuments = ACADEMIC_DOCUMENTS.filter(
-    (doc) => doc.category === activeTab
-  );
+export function AkademikContentSection() {
+  const [selectedDoc, setSelectedDoc] = useState<CalendarDocument | null>(null);
+  const [zoom, setZoom] = useState<number>(100);
 
   useEffect(() => {
-    if (!previewDoc) return;
+    if (!selectedDoc) return;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setPreviewDoc(null);
+        setSelectedDoc(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [previewDoc]);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedDoc]);
+
+  const openDocument = (doc: CalendarDocument) => {
+    setZoom(100);
+    setSelectedDoc(doc);
+  };
+
+  const handleZoomOut = () => {
+    setZoom((prev) => Math.max(MIN_ZOOM, prev - ZOOM_STEP));
+  };
+
+  const handleZoomIn = () => {
+    setZoom((prev) => Math.min(MAX_ZOOM, prev + ZOOM_STEP));
+  };
+
+  const handleZoomReset = () => {
+    setZoom(100);
+  };
 
   return (
     <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Halaman Akademik */}
+        {/* Header Halaman */}
         <ScrollReveal variant="fade-up" delay={0} duration={500}>
           <header className="text-left">
             <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 border border-blue-100 px-3 py-1.5 text-xs font-semibold text-[#16265C]">
-              <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Portal Akademik &amp; Kurikulum</span>
+              <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Akademik &amp; Kurikulum</span>
             </div>
 
             <h1 className="mt-3 text-2xl sm:text-3xl md:text-[34px] font-extrabold tracking-tight text-slate-900">
-              Dokumen Akademik SD My Dolphin Christian School
+              Kalender Akademik SD My Dolphin Christian School
             </h1>
 
             <p className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Akses resmi Kalender Akademik, Jadwal Pelajaran, dan Jadwal Ujian
-              SD Swasta My Dolphin Christian School Tahun Ajaran 2026/2027.
+              Dokumen resmi Kalender Akademik SD Swasta My Dolphin Christian
+              School Tahun Ajaran 2026/2027.
             </p>
           </header>
         </ScrollReveal>
 
-        {/* Bar Navigasi 3 Tab Dokumen Akademik */}
+        {/* Sub-Header Daftar Dokumen */}
         <ScrollReveal variant="fade-up" delay={80} duration={500}>
-          <div
-            role="tablist"
-            aria-label="Kategori Dokumen Akademik"
-            className="mt-6 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-1.5 border border-slate-200/90 shadow-xs"
-          >
-            {ACADEMIC_TABS.map((tab) => {
-              const TabIcon = tab.icon;
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.key)}
-                  className={
-                    isActive
-                      ? "inline-flex items-center gap-2 rounded-xl bg-[#16265C] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-200 cursor-pointer"
-                      : "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200 cursor-pointer"
-                  }
-                >
-                  <TabIcon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A235C] text-white shadow-xs">
+                <CalendarDays className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                Daftar Kalender Akademik
+              </h2>
+            </div>
+
+            <span className="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
+              {CALENDAR_DOCUMENTS.length} Dokumen
+            </span>
           </div>
         </ScrollReveal>
 
-        {/* Konten Tab Aktif */}
-        <div key={activeTab} role="tabpanel">
-          {/* Header Seksi Tab */}
-          <ScrollReveal variant="fade-up" delay={0} duration={500}>
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <span className="h-10 w-10 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <CurrentTabIcon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
+        {/* Daftar Kartu Kalender Akademik */}
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+          {CALENDAR_DOCUMENTS.map((doc, index) => (
+            <ScrollReveal
+              key={doc.id}
+              variant="fade-up"
+              delay={index * 80}
+              duration={480}
+              className="h-full"
+            >
+              <article className="h-full rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs hover:border-blue-200 hover:shadow-sm transition-all flex flex-col justify-between">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                    {currentTabMeta.heading}
-                  </h2>
-                  <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
-                    {currentTabMeta.subtitle}
-                  </p>
-                </div>
-              </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 border border-blue-100 text-[#1A235C]">
+                      <FileText className="h-5 w-5" strokeWidth={1.75} />
+                    </span>
 
-              <span className="self-start sm:self-center shrink-0 rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
-                {tabDocuments.length} Dokumen
-              </span>
-            </div>
-          </ScrollReveal>
-
-          {/* Grid Kartu Dokumen PDF */}
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {tabDocuments.map((doc, index) => (
-              <ScrollReveal
-                key={doc.id}
-                variant="fade-up"
-                delay={index * 70}
-                duration={480}
-                className="h-full"
-              >
-                <article className="h-full rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs hover:border-blue-200 hover:shadow-sm transition-all flex flex-col justify-between">
-                  <div>
-                    {/* Baris Ikon & Status Ketersediaan */}
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1A235C] shrink-0">
-                        <FileText className="h-5 w-5" strokeWidth={1.75} />
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 tabular-nums">
+                        {doc.pageCountLabel}
                       </span>
-
-                      {doc.isAvailable ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                          <span>Tersedia • PDF</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
+                      {doc.previewMode === "placeholder" ? (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 border border-amber-200/70 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                           <FolderClock
                             className="h-3 w-3"
                             strokeWidth={1.75}
                           />
-                          <span>Segera Tersedia</span>
+                          <span>Pratinjau Sementara</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                          <span>Dokumen Resmi</span>
                         </span>
                       )}
                     </div>
-
-                    {/* Metadata Tahun Ajaran & Periode */}
-                    <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                      <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-slate-700 tabular-nums">
-                        {doc.academicYear}
-                      </span>
-                      <span className="rounded-md bg-blue-50/80 px-2.5 py-0.5 text-[#1A235C]">
-                        {doc.period}
-                      </span>
-                    </div>
-
-                    {/* Judul & Deskripsi Dokumen */}
-                    <h3 className="mt-3 text-base font-extrabold text-slate-900 leading-snug">
-                      {doc.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                      {doc.description}
-                    </p>
                   </div>
 
-                  {/* Aksi Pratinjau & Unduh */}
-                  <div className="mt-6 pt-4 border-t border-slate-100">
-                    {doc.isAvailable ? (
-                      <div className="flex items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc(doc)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition cursor-pointer"
-                        >
-                          <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
-                          <span>Pratinjau</span>
-                        </button>
-                        <a
-                          href={doc.fileUrl}
-                          download
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1A235C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#13204F] transition"
-                        >
-                          <Download
-                            className="h-3.5 w-3.5"
-                            strokeWidth={1.75}
-                          />
-                          <span>Unduh PDF</span>
-                        </a>
-                      </div>
-                    ) : (
-                      <div className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-3.5 py-2 text-xs font-medium text-slate-500">
-                        <FolderClock
-                          className="h-3.5 w-3.5 shrink-0"
-                          strokeWidth={1.75}
-                        />
-                        <span>Dokumen PDF Sedang Disiapkan</span>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          {/* Catatan Layanan Dokumen Akademik */}
-          <ScrollReveal variant="fade-up" delay={140} duration={500}>
-            <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 border border-blue-100 text-[#1A235C]">
-                  <Info className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-xs sm:text-sm font-bold text-slate-900">
-                    Pembaruan Berkala Dokumen Akademik
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
-                    Seluruh berkas PDF Kalender Akademik, Jadwal Pelajaran, dan
-                    Jadwal Ujian diterbitkan resmi oleh Bidang Kurikulum SD
-                    Swasta My Dolphin Christian School. Untuk informasi
-                    tambahan, hubungi Sekretariat di{" "}
-                    <span className="font-semibold text-[#1A235C] tabular-nums">
-                      0812-7249-733 (Ms. Dea)
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                    <span className="rounded-md bg-blue-50 px-2.5 py-0.5 text-[#1A235C] tabular-nums">
+                      {doc.academicYear}
                     </span>
-                    .
-                  </p>
+                    <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-slate-600">
+                      {doc.semester}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    {doc.title}
+                  </h3>
                 </div>
-              </div>
-            </div>
-          </ScrollReveal>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => openDocument(doc)}
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#13204F] shadow-xs transition cursor-pointer"
+                  >
+                    <Eye className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Lihat Dokumen</span>
+                  </button>
+
+                  {doc.previewMode !== "placeholder" ? (
+                    <a
+                      href={doc.fileUrl}
+                      download
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition"
+                    >
+                      <Download className="h-4 w-4" strokeWidth={1.75} />
+                      <span>Unduh</span>
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-400">
+                      <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span>Unduh Segera</span>
+                    </span>
+                  )}
+                </div>
+              </article>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
 
-      {/* Modal Pratinjau PDF (Aktif saat dokumen berstatus isAvailable: true) */}
-      {previewDoc && (
+      {/* Modal Document Viewer (Header Biru Tua + Toolbar Zoom + Kanvas Kertas Putih) */}
+      {selectedDoc && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Pratinjau ${previewDoc.title}`}
-          onClick={() => setPreviewDoc(null)}
-          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          aria-label={selectedDoc.title}
+          onClick={() => setSelectedDoc(null)}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-4xl h-[85vh] rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col"
+            className="w-full max-w-5xl h-[88vh] rounded-2xl overflow-hidden bg-white shadow-2xl border border-slate-200/80 flex flex-col"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
-              <div className="min-w-0">
-                <h3 className="truncate text-sm sm:text-base font-bold text-slate-900">
-                  {previewDoc.title}
-                </h3>
-                <p className="text-xs text-slate-500">
-                  {previewDoc.academicYear} • {previewDoc.period}
-                </p>
+            {/* Header Biru Tua */}
+            <div className="bg-[#1A235C] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-blue-100">
+                  <FileText className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm sm:text-base font-extrabold text-white">
+                    {selectedDoc.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-blue-200/85 tabular-nums">
+                    {selectedDoc.academicYear} • {selectedDoc.semester} •{" "}
+                    {selectedDoc.pageCountLabel}
+                  </p>
+                </div>
               </div>
+
               <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={previewDoc.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Tab Baru</span>
-                </a>
+                {selectedDoc.previewMode !== "placeholder" && (
+                  <a
+                    href={selectedDoc.fileUrl}
+                    download
+                    className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-white/15 border border-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition"
+                  >
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Unduh</span>
+                  </a>
+                )}
+
                 <button
                   type="button"
-                  onClick={() => setPreviewDoc(null)}
-                  aria-label="Tutup pratinjau dokumen"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                  onClick={() => setSelectedDoc(null)}
+                  aria-label="Tutup jendela dokumen"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
               </div>
             </div>
 
-            <iframe
-              src={previewDoc.fileUrl}
-              title={previewDoc.title}
-              className="flex-1 w-full bg-slate-100"
-            />
+            {/* Toolbar Zoom */}
+            <div className="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <span className="text-xs font-semibold text-slate-600">
+                {selectedDoc.previewMode === "placeholder"
+                  ? "Pratinjau Kanvas Dokumen Resmi"
+                  : selectedDoc.previewMode === "pdf"
+                    ? "Pratinjau Dokumen PDF"
+                    : "Pratinjau Gambar Dokumen"}
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleZoomOut}
+                  disabled={zoom <= MIN_ZOOM}
+                  aria-label="Perkecil tampilan"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                >
+                  <ZoomOut className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+
+                <span className="min-w-[54px] text-center text-xs font-bold text-slate-800 tabular-nums">
+                  {zoom}%
+                </span>
+
+                <button
+                  type="button"
+                  onClick={handleZoomIn}
+                  disabled={zoom >= MAX_ZOOM}
+                  aria-label="Perbesar tampilan"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                >
+                  <ZoomIn className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleZoomReset}
+                  aria-label="Reset zoom ke 100%"
+                  title="Reset 100%"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span className="hidden sm:inline">Reset</span>
+                </button>
+
+                {selectedDoc.previewMode !== "placeholder" && (
+                  <a
+                    href={selectedDoc.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-1 inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#1A235C] hover:bg-blue-50 transition"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span className="hidden sm:inline">Tab Baru</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {/* Kanvas Kertas Putih */}
+            <div className="flex-1 overflow-auto bg-slate-200/75 p-4 sm:p-8 flex justify-center items-start">
+              {selectedDoc.previewMode === "pdf" && (
+                <div
+                  style={{ width: `${Math.round((760 * zoom) / 100)}px` }}
+                  className="max-w-none shrink-0 bg-white shadow-lg border border-slate-200 rounded-sm overflow-hidden"
+                >
+                  <iframe
+                    src={selectedDoc.fileUrl}
+                    title={selectedDoc.title}
+                    className="w-full h-[72vh] min-h-[600px] bg-white"
+                  />
+                </div>
+              )}
+
+              {selectedDoc.previewMode === "image" && (
+                <div
+                  style={{ width: `${Math.round((760 * zoom) / 100)}px` }}
+                  className="max-w-none shrink-0 bg-white shadow-lg border border-slate-200 rounded-sm p-3 sm:p-4"
+                >
+                  <Image
+                    src={selectedDoc.fileUrl}
+                    alt={selectedDoc.title}
+                    width={1200}
+                    height={1600}
+                    unoptimized
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              )}
+
+              {selectedDoc.previewMode === "placeholder" && (
+                <div
+                  style={{ width: `${Math.round((720 * zoom) / 100)}px` }}
+                  className="max-w-none shrink-0 min-h-[620px] bg-white shadow-lg border border-slate-200 rounded-sm p-8 sm:p-12 flex flex-col justify-between transition-[width] duration-200"
+                >
+                  {/* Kop Surat Resmi Sekolah */}
+                  <div>
+                    <div className="flex items-center gap-4 border-b-2 border-[#1A235C] pb-4">
+                      <div className="h-14 w-14 shrink-0 flex items-center justify-center">
+                        <Image
+                          src="/images/P1RB.png"
+                          alt="Logo SD My Dolphin Christian School"
+                          width={56}
+                          height={56}
+                          unoptimized
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold tracking-widest uppercase text-slate-500">
+                          YAYASAN PENDIDIKAN MY DOLPHIN
+                        </p>
+                        <p className="text-base sm:text-lg font-extrabold tracking-tight text-[#1A235C]">
+                          SD SWASTA MY DOLPHIN CHRISTIAN SCHOOL
+                        </p>
+                        <p className="text-[11px] text-slate-500 leading-snug">
+                          NPSN: 10814985 • Jl. Selat Malaka III Gg. Selat Sunda
+                          IV No. 9, Kec. Panjang, Kota Bandar Lampung
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Judul Dokumen di Atas Kertas */}
+                    <div className="mt-8 text-center">
+                      <span className="inline-flex rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-[#1A235C]">
+                        {selectedDoc.academicYear} • {selectedDoc.semester}
+                      </span>
+                      <h4 className="mt-3 text-lg sm:text-xl font-extrabold text-slate-900">
+                        {selectedDoc.title}
+                      </h4>
+                    </div>
+
+                    {/* Area Konten Pratinjau Sementara */}
+                    <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50/75 px-6 py-14 text-center flex flex-col items-center justify-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white border border-slate-200 text-[#1A235C] shadow-2xs">
+                        <FolderClock className="h-6 w-6" strokeWidth={1.75} />
+                      </div>
+                      <p className="mt-4 text-sm font-bold text-slate-800">
+                        Lampiran Dokumen Asli Sedang Dalam Tahap Unggah
+                      </p>
+                      <p className="mt-1.5 max-w-md text-xs text-slate-500 leading-relaxed">
+                        Pratinjau ini menampilkan lembar dokumen resmi sekolah.
+                        Berkas asli dalam format gambar atau PDF akan langsung
+                        tampil pada kanvas ini setelah diserahkan oleh Bidang
+                        Kurikulum SD Swasta My Dolphin Christian School.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Footer Kertas */}
+                  <div className="mt-10 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>SD Swasta My Dolphin Christian School</span>
+                    <span className="tabular-nums">
+                      {selectedDoc.pageCountLabel} • {selectedDoc.academicYear}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

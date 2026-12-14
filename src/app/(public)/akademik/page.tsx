@@ -5,9 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 
 export const metadata: Metadata = {
-  title: "Dokumen Akademik | SD My Dolphin Christian School",
+  title: "Kalender Akademik | SD My Dolphin Christian School",
   description:
-    "Kalender Akademik, Jadwal Pelajaran, dan Jadwal Ujian SD Swasta My Dolphin Christian School Tahun Ajaran 2026/2027.",
+    "Dokumen resmi Kalender Akademik SD Swasta My Dolphin Christian School Tahun Ajaran 2026/2027.",
 };
 
 export default function AkademikPage() {
