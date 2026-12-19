@@ -52,5 +52,5 @@ export async function loginAction(
 }
 
 export async function logoutAction(): Promise<void> {
-  await signOut({ redirectTo: "/login" });
+  await signOut({ redirectTo: "/login-staf" });
 }

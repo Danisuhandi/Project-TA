@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export default async function KepalaSekolahPage() {
   const session = await auth();
   if (!session?.user) {
-    redirect("/login");
+    redirect("/login-staf");
   }
 
   return (
@@ -29,7 +29,7 @@ export default async function KepalaSekolahPage() {
         <form
           action={async () => {
             "use server";
-            await signOut({ redirectTo: "/login" });
+            await signOut({ redirectTo: "/login-staf" });
           }}
         >
           <Button

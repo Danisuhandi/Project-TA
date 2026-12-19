@@ -70,7 +70,7 @@ export function Navbar({ userName, userRole }: NavbarProps) {
               </form>
             </>
           ) : (
-            <Link href="/login">
+            <Link href="/login-staf">
               <Button
                 size="sm"
                 className="bg-blue-700 text-white hover:bg-blue-800"

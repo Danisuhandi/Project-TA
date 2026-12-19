@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 const { auth } = NextAuth({
   providers: [],
   pages: {
-    signIn: "/login",
+    signIn: "/login-staf",
   },
   session: {
     strategy: "jwt",
@@ -35,12 +35,12 @@ export default auth((req) => {
   const isKepsekRoute = pathname.startsWith("/kepala-sekolah");
 
   if (!session && (isAdminRoute || isKepsekRoute)) {
-    const loginUrl = new URL("/login", req.nextUrl.origin);
+    const loginUrl = new URL("/login-staf", req.nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  if (session && pathname === "/login") {
+  if (session && pathname === "/login-staf") {
     const redirectPath =
       session.user.role === "KEPALA_SEKOLAH" ? "/kepala-sekolah" : "/admin";
     return NextResponse.redirect(new URL(redirectPath, req.nextUrl.origin));
@@ -60,5 +60,5 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/admin/:path*", "/kepala-sekolah/:path*", "/login"],
+  matcher: ["/admin/:path*", "/kepala-sekolah/:path*", "/login-staf"],
 };

@@ -1,10 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, KeyRound } from "lucide-react";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { LoginBackground } from "@/components/ui/LoginBackground";
 
-export default function LoginPage() {
+export const metadata: Metadata = {
+  title: "Login Staf | SD My Dolphin Christian School",
+  description:
+    "Portal login internal staf Tata Usaha dan Kepala Sekolah SD Swasta My Dolphin Christian School.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function LoginStafPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4 sm:p-6">
       <LoginBackground />
@@ -78,7 +89,10 @@ export default function LoginPage() {
             </p>
 
             <div className="mt-7 text-xs leading-relaxed text-blue-200/75">
-              <p>Jl. Selat Malaka III Gg. Selat Sunda 4 No. 9, Panjang Selatan, Kec. Panjang, Kota Bandar Lampung, Lampung.</p>
+              <p>
+                Jl. Selat Malaka III Gg. Selat Sunda 4 No. 9, Panjang Selatan,
+                Kec. Panjang, Kota Bandar Lampung, Lampung.
+              </p>
             </div>
           </div>
 

@@ -9,7 +9,7 @@ export default async function KepalaSekolahLayout({
 }) {
   const session = await auth();
   if (!session?.user) {
-    redirect("/login");
+    redirect("/login-staf");
   }
   if (session.user.role !== "KEPALA_SEKOLAH") {
     redirect("/admin");
