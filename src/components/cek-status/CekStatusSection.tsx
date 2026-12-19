@@ -411,7 +411,17 @@ function getDocumentPillClass(status: DocumentStatus): string {
   }
 }
 
-export function CekStatusSection() {
+type SpmbTabKey = "alur-syarat" | "daftar" | "cek-status";
+
+interface CekStatusSectionProps {
+  embedded?: boolean;
+  onSwitchTab?: (tab: SpmbTabKey) => void;
+}
+
+export function CekStatusSection({
+  embedded = false,
+  onSwitchTab,
+}: CekStatusSectionProps) {
   const [localRecords, setLocalRecords] = useState<NormalizedRegistration[]>(
     []
   );
@@ -580,10 +590,10 @@ export function CekStatusSection() {
     ];
   };
 
-  return (
-    <section className="overflow-x-clip bg-[#F8FAFC]">
-      <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        {/* Header Halaman */}
+  const content = (
+    <>
+      {/* Header Halaman */}
+      {!embedded ? (
         <ScrollReveal variant="fade-up" delay={0} duration={500}>
           <div className="print:hidden">
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1A235C]">
@@ -600,24 +610,29 @@ export function CekStatusSection() {
             </p>
           </div>
         </ScrollReveal>
+      ) : null}
 
-        {/* Kop Ringkas Khusus Cetak */}
-        <div className="mb-6 hidden border-b-2 border-[#1A235C] pb-4 print:block">
-          <p className="text-xs font-bold tracking-wider text-[#1A235C] uppercase">
-            Bukti Pelacakan Status SPMB Online
-          </p>
-          <h2 className="mt-1 text-xl font-extrabold text-slate-900">
-            SD SWASTA MY DOLPHIN CHRISTIAN SCHOOL
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota
-            Bandar Lampung • Telp/WA: 0812-7249-733
-          </p>
-        </div>
+      {/* Kop Ringkas Khusus Cetak */}
+      <div className="mb-6 hidden border-b-2 border-[#1A235C] pb-4 print:block">
+        <p className="text-xs font-bold tracking-wider text-[#1A235C] uppercase">
+          Bukti Pelacakan Status SPMB Online
+        </p>
+        <h2 className="mt-1 text-xl font-extrabold text-slate-900">
+          SD SWASTA MY DOLPHIN CHRISTIAN SCHOOL
+        </h2>
+        <p className="mt-0.5 text-xs text-slate-600">
+          Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota
+          Bandar Lampung • Telp/WA: 0812-7249-733
+        </p>
+      </div>
 
-        {/* Kartu Pencarian Utama */}
-        <ScrollReveal variant="fade-up" delay={80} duration={500}>
-          <div className="mt-6 rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs sm:p-6 print:hidden">
+      {/* Kartu Pencarian Utama */}
+      <ScrollReveal variant="fade-up" delay={80} duration={500}>
+        <div
+          className={`${
+            embedded ? "mt-8" : "mt-6"
+          } rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs sm:p-6 print:hidden`}
+        >
             <form
               onSubmit={handleSubmit}
               className="flex flex-col gap-3 sm:flex-row"
@@ -1136,17 +1151,39 @@ export function CekStatusSection() {
                   <span>Coba Cari Lagi</span>
                 </button>
 
-                <Link
-                  href="/daftar"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
-                >
-                  <span>Belum Mendaftar? Daftar SPMB</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                </Link>
+                {onSwitchTab ? (
+                  <button
+                    type="button"
+                    onClick={() => onSwitchTab("daftar")}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
+                  >
+                    <span>Belum Mendaftar? Daftar SPMB</span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                  </button>
+                ) : (
+                  <Link
+                    href="/spmb?tab=daftar"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
+                  >
+                    <span>Belum Mendaftar? Daftar SPMB</span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                  </Link>
+                )}
               </div>
             </div>
           </ScrollReveal>
         ) : null}
+    </>
+  );
+
+  if (embedded) {
+    return <div>{content}</div>;
+  }
+
+  return (
+    <section className="overflow-x-clip bg-[#F8FAFC]">
+      <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        {content}
       </div>
     </section>
   );

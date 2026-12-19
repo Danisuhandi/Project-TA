@@ -175,7 +175,17 @@ const ADMISSION_FAQ: readonly AdmissionFaqItem[] = [
   },
 ];
 
-export function AlurSyaratSection() {
+type SpmbTabKey = "alur-syarat" | "daftar" | "cek-status";
+
+interface AlurSyaratSectionProps {
+  embedded?: boolean;
+  onSwitchTab?: (tab: SpmbTabKey) => void;
+}
+
+export function AlurSyaratSection({
+  embedded = false,
+  onSwitchTab,
+}: AlurSyaratSectionProps) {
   const [openFaqId, setOpenFaqId] = useState<string | null>(
     ADMISSION_FAQ[0].id
   );
@@ -184,10 +194,9 @@ export function AlurSyaratSection() {
     setOpenFaqId((prev) => (prev === id ? null : id));
   };
 
-  return (
-    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* A. Header Halaman */}
+  const content = (
+    <>
+      {!embedded ? (
         <ScrollReveal variant="fade-up" delay={0} duration={500}>
           <header className="text-left">
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1A235C]">
@@ -206,9 +215,10 @@ export function AlurSyaratSection() {
             </p>
           </header>
         </ScrollReveal>
+      ) : null}
 
-        {/* B. Seksi 1 — Alur Pendaftaran Online (5 Tahap Berurutan) */}
-        <div className="mt-8">
+      {/* B. Seksi 1 — Alur Pendaftaran Online (5 Tahap Berurutan) */}
+      <div className="mt-8">
           <ScrollReveal variant="fade-up" delay={60} duration={500}>
             <div className="flex items-center gap-3">
               <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -446,24 +456,57 @@ export function AlurSyaratSection() {
             </div>
 
             <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <Link
-                href="/daftar"
-                className="bg-white text-[#1A235C] font-extrabold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm"
-              >
-                <span>Daftar SPMB Sekarang</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-              </Link>
+              {onSwitchTab ? (
+                <button
+                  type="button"
+                  onClick={() => onSwitchTab("daftar")}
+                  className="bg-white text-[#1A235C] font-extrabold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                >
+                  <span>Daftar SPMB Sekarang</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+              ) : (
+                <Link
+                  href="/spmb?tab=daftar"
+                  className="bg-white text-[#1A235C] font-extrabold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span>Daftar SPMB Sekarang</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                </Link>
+              )}
 
-              <Link
-                href="/cek-status"
-                className="bg-white/12 border border-white/20 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/20 transition inline-flex items-center justify-center gap-2"
-              >
-                <Search className="h-4 w-4" strokeWidth={1.75} />
-                <span>Cek Status Pendaftaran</span>
-              </Link>
+              {onSwitchTab ? (
+                <button
+                  type="button"
+                  onClick={() => onSwitchTab("cek-status")}
+                  className="bg-white/12 border border-white/20 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/20 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Search className="h-4 w-4" strokeWidth={1.75} />
+                  <span>Cek Status Pendaftaran</span>
+                </button>
+              ) : (
+                <Link
+                  href="/spmb?tab=cek-status"
+                  className="bg-white/12 border border-white/20 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/20 transition inline-flex items-center justify-center gap-2"
+                >
+                  <Search className="h-4 w-4" strokeWidth={1.75} />
+                  <span>Cek Status Pendaftaran</span>
+                </Link>
+              )}
             </div>
           </div>
         </ScrollReveal>
+    </>
+  );
+
+  if (embedded) {
+    return <div>{content}</div>;
+  }
+
+  return (
+    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        {content}
       </div>
     </section>
   );

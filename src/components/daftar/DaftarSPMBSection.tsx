@@ -298,7 +298,17 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-export function DaftarSPMBSection() {
+type SpmbTabKey = "alur-syarat" | "daftar" | "cek-status";
+
+interface DaftarSPMBSectionProps {
+  embedded?: boolean;
+  onSwitchTab?: (tab: SpmbTabKey) => void;
+}
+
+export function DaftarSPMBSection({
+  embedded = false,
+  onSwitchTab,
+}: DaftarSPMBSectionProps) {
   const [step, setStep] = useState<StepNumber>(1);
   const [maxReachedStep, setMaxReachedStep] = useState<StepNumber>(1);
   const [formData, setFormData] = useState<DaftarFormData>(INITIAL_FORM_DATA);
@@ -627,10 +637,10 @@ export function DaftarSPMBSection() {
     scrollToFormTop();
   };
 
-  return (
-    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Halaman */}
+  const content = (
+    <>
+      {/* Header Halaman */}
+      {!embedded ? (
         <div className="print:hidden">
           <ScrollReveal variant="fade-up" delay={0} duration={500}>
             <header className="text-left">
@@ -651,13 +661,14 @@ export function DaftarSPMBSection() {
             </header>
           </ScrollReveal>
         </div>
+      ) : null}
 
-        {/* Anchor scroll formulir */}
-        <div ref={formCardRef} />
+      {/* Anchor scroll formulir */}
+      <div ref={formCardRef} />
 
-        {/* TAMPILAN SUKSES & KARTU BUKTI PENDAFTARAN */}
-        {submittedRecord ? (
-          <div className="mt-6 max-w-4xl mx-auto">
+      {/* TAMPILAN SUKSES & KARTU BUKTI PENDAFTARAN */}
+      {submittedRecord ? (
+        <div className={embedded ? "mt-8 max-w-4xl mx-auto" : "mt-6 max-w-4xl mx-auto"}>
             <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
               {/* Kop Bukti untuk Print */}
               <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-5">
@@ -836,13 +847,24 @@ export function DaftarSPMBSection() {
                   <span>Cetak Bukti Pendaftaran</span>
                 </button>
 
-                <Link
-                  href="/cek-status"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1A235C] hover:bg-blue-100 transition"
-                >
-                  <Search className="h-4 w-4" strokeWidth={1.75} />
-                  <span>Cek Status Pendaftaran</span>
-                </Link>
+                {onSwitchTab ? (
+                  <button
+                    type="button"
+                    onClick={() => onSwitchTab("cek-status")}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1A235C] hover:bg-blue-100 transition cursor-pointer"
+                  >
+                    <Search className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Cek Status Pendaftaran</span>
+                  </button>
+                ) : (
+                  <Link
+                    href="/spmb?tab=cek-status"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1A235C] hover:bg-blue-100 transition"
+                  >
+                    <Search className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Cek Status Pendaftaran</span>
+                  </Link>
+                )}
 
                 <button
                   type="button"
@@ -859,7 +881,11 @@ export function DaftarSPMBSection() {
           <>
             {/* Progress Stepper Horizontal 4 Langkah */}
             <ScrollReveal variant="fade-up" delay={80} duration={500}>
-              <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 p-4 sm:p-5 shadow-xs">
+              <div
+                className={`${
+                  embedded ? "mt-8" : "mt-6"
+                } rounded-2xl bg-white border border-slate-200/85 p-4 sm:p-5 shadow-xs`}
+              >
                 <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {STEPS_META.map((item) => {
                     const isActive = step === item.number;
@@ -2322,16 +2348,30 @@ export function DaftarSPMBSection() {
                         <span>Chat WhatsApp Sekretariat</span>
                       </a>
 
-                      <Link
-                        href="/alur-syarat"
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#1A235C] hover:bg-blue-50 hover:border-blue-200 transition"
-                      >
-                        <FileCheck2
-                          className="h-3.5 w-3.5"
-                          strokeWidth={1.75}
-                        />
-                        <span>Lihat Alur &amp; Persyaratan</span>
-                      </Link>
+                      {onSwitchTab ? (
+                        <button
+                          type="button"
+                          onClick={() => onSwitchTab("alur-syarat")}
+                          className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#1A235C] hover:bg-blue-50 hover:border-blue-200 transition cursor-pointer"
+                        >
+                          <FileCheck2
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.75}
+                          />
+                          <span>Lihat Alur &amp; Persyaratan</span>
+                        </button>
+                      ) : (
+                        <Link
+                          href="/spmb?tab=alur-syarat"
+                          className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#1A235C] hover:bg-blue-50 hover:border-blue-200 transition"
+                        >
+                          <FileCheck2
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.75}
+                          />
+                          <span>Lihat Alur &amp; Persyaratan</span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </ScrollReveal>
@@ -2339,6 +2379,17 @@ export function DaftarSPMBSection() {
             </div>
           </>
         )}
+    </>
+  );
+
+  if (embedded) {
+    return <div>{content}</div>;
+  }
+
+  return (
+    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+        {content}
       </div>
     </section>
   );
