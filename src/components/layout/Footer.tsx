@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -36,209 +33,10 @@ const SERVICE_LINKS = [
   },
 ] as const;
 
-interface FooterParticle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  color: string;
-}
-
-const PARTICLE_LINK_DISTANCE = 120;
-const CURSOR_LINK_RADIUS = 150;
-
 export function Footer() {
-  const footerRef = useRef<HTMLElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
-
-  useEffect(() => {
-    const footerEl = footerRef.current;
-    const canvas = canvasRef.current;
-    if (!footerEl || !canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let width = footerEl.clientWidth;
-    let height = footerEl.clientHeight;
-    let animationFrameId = 0;
-
-    const createParticles = (w: number, h: number): FooterParticle[] => {
-      const count = Math.min(65, Math.max(55, Math.round((w * h) / 9000)));
-      return Array.from({ length: count }, (_, index) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: 1.5 + Math.random() * 1.5,
-        color:
-          index % 2 === 0
-            ? "rgba(56, 189, 248, 0.85)"
-            : "rgba(186, 230, 253, 0.8)",
-      }));
-    };
-
-    const syncCanvasSize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = footerEl.clientWidth;
-      height = footerEl.clientHeight;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    syncCanvasSize();
-    let particles = createParticles(width, height);
-
-    const drawFrame = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
-
-        if (!prefersReducedMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0) {
-            p.x = 0;
-            p.vx *= -1;
-          } else if (p.x > width) {
-            p.x = width;
-            p.vx *= -1;
-          }
-
-          if (p.y < 0) {
-            p.y = 0;
-            p.vy *= -1;
-          } else if (p.y > height) {
-            p.y = height;
-            p.vy *= -1;
-          }
-        }
-
-        // Garis konstelasi antar partikel berdekatan
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const other = particles[j];
-          const dx = p.x - other.x;
-          const dy = p.y - other.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < PARTICLE_LINK_DISTANCE) {
-            const opacity = (1 - dist / PARTICLE_LINK_DISTANCE) * 0.35;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${opacity.toFixed(3)})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-
-        // Garis interaksi ke titik kursor
-        if (mouseRef.current.active) {
-          const dxMouse = p.x - mouseRef.current.x;
-          const dyMouse = p.y - mouseRef.current.y;
-          const distMouse = Math.hypot(dxMouse, dyMouse);
-
-          if (distMouse < CURSOR_LINK_RADIUS) {
-            const opacity = (1 - distMouse / CURSOR_LINK_RADIUS) * 0.45;
-            ctx.beginPath();
-            ctx.moveTo(mouseRef.current.x, mouseRef.current.y);
-            ctx.lineTo(p.x, p.y);
-            ctx.strokeStyle = `rgba(125, 211, 252, ${opacity.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Pendar cahaya lembut di titik kursor
-      if (mouseRef.current.active) {
-        const glow = ctx.createRadialGradient(
-          mouseRef.current.x,
-          mouseRef.current.y,
-          0,
-          mouseRef.current.x,
-          mouseRef.current.y,
-          90
-        );
-        glow.addColorStop(0, "rgba(125, 211, 252, 0.25)");
-        glow.addColorStop(1, "rgba(56, 189, 248, 0)");
-        ctx.beginPath();
-        ctx.arc(mouseRef.current.x, mouseRef.current.y, 90, 0, Math.PI * 2);
-        ctx.fillStyle = glow;
-        ctx.fill();
-      }
-
-      // Gambar partikel titik cahaya
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-      }
-    };
-
-    const renderLoop = () => {
-      drawFrame();
-      animationFrameId = window.requestAnimationFrame(renderLoop);
-    };
-
-    const handleResize = () => {
-      syncCanvasSize();
-      particles = createParticles(width, height);
-      if (prefersReducedMotion) {
-        drawFrame();
-      }
-    };
-
-    const resizeObserver = new ResizeObserver(handleResize);
-    resizeObserver.observe(footerEl);
-
-    if (prefersReducedMotion) {
-      drawFrame();
-    } else {
-      renderLoop();
-    }
-
-    return () => {
-      window.cancelAnimationFrame(animationFrameId);
-      resizeObserver.disconnect();
-    };
-  }, []);
-
-  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseRef.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-      active: true,
-    };
-  };
-
-  const handleMouseLeave = () => {
-    mouseRef.current.active = false;
-  };
-
   return (
-    <footer
-      ref={footerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#16265C] via-[#121F4B] to-[#0E183C] text-white"
-    >
-      {/* Lapisan Visual Latar Belakang */}
+    <footer className="relative w-full overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#16265C] via-[#121F4B] to-[#0E183C] text-white">
+      {/* Lapisan Visual Latar Belakang Statis */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -246,15 +44,9 @@ export function Footer() {
         {/* Garis Kilau Tepi Atas Footer */}
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent" />
 
-        {/* Pendar Cahaya Aurora */}
-        <div className="absolute -top-24 -left-20 h-72 w-72 animate-pulse rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="absolute -right-16 -bottom-24 h-80 w-80 animate-pulse rounded-full bg-cyan-400/15 blur-3xl" />
-
-        {/* Canvas Konstelasi Cahaya Interaktif */}
-        <canvas
-          ref={canvasRef}
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        />
+        {/* Pendar Cahaya Statis */}
+        <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+        <div className="absolute -right-16 -bottom-24 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl" />
 
         {/* Bingkai Geometri Pelengkap (Sisi Kiri Tengah) */}
         <div className="pointer-events-none select-none absolute top-1/2 -left-10 z-0 h-36 w-36 -translate-y-1/2 rotate-12 rounded-[26px] border border-white/[0.05] bg-white/[0.025] sm:h-44 sm:w-44" />
