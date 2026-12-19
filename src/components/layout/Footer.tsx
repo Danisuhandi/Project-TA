@@ -17,8 +17,6 @@ const PORTAL_LINKS = [
   { id: "portal-alur-syarat", label: "Alur & Syarat SPMB", href: "/alur-syarat" },
   { id: "portal-daftar", label: "Pendaftaran Wali Murid", href: "/daftar" },
   { id: "portal-cek-status", label: "Cek Status Berkas", href: "/cek-status" },
-  { id: "portal-login-tu", label: "Login Staf Tata Usaha", href: "/login" },
-  { id: "portal-login-kepsek", label: "Login Kepala Sekolah", href: "/login" },
 ] as const;
 
 const SERVICE_LINKS = [
@@ -321,10 +319,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Kolom 2 — Portal Masuk Pengguna */}
+        {/* Kolom 2 — Layanan SPMB Online */}
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
           <h3 className="mb-4 text-xs font-bold tracking-wider text-white uppercase">
-            PORTAL MASUK PENGGUNA
+            LAYANAN SPMB ONLINE
           </h3>
           <ul className="flex flex-col items-center space-y-2.5 sm:items-start">
             {PORTAL_LINKS.map((item) => (

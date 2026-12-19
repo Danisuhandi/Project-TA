@@ -9,7 +9,6 @@ import {
   Building2,
   Compass,
   FileCheck2,
-  LogIn,
   Menu,
   SearchCheck,
   UserPlus,
@@ -113,10 +112,10 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Menu Kapsul Tengah (Desktop) */}
+        {/* Menu Kapsul Kanan (Desktop) */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-1 rounded-full border border-white/15 bg-[#0D1846]/80 px-2 py-1.5 backdrop-blur-sm lg:flex"
+          className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#0D1846]/80 px-2.5 py-1.5 backdrop-blur-sm lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -131,8 +130,8 @@ export function Navbar() {
                 }
                 className={
                   isActive
-                    ? "relative inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
-                    : "relative inline-flex items-center gap-1 rounded-full px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
+                    ? "relative inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap transition-colors"
+                    : "relative inline-flex items-center gap-1.5 rounded-full px-3 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-medium text-blue-100/85 whitespace-nowrap transition-colors hover:bg-white/10 hover:text-white"
                 }
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -148,30 +147,20 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Aksi Kanan & Mobile Menu Button */}
-        <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 sm:inline-flex"
-          >
-            <LogIn className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Login Staf</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
-            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.75} />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
-            )}
-          </button>
-        </div>
+        {/* Tombol Menu Mobile */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
+          aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.75} />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
+          )}
+        </button>
       </div>
 
       {/* Dropdown Navigasi Mobile */}
@@ -201,17 +190,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-
-            <div className="pt-2">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
-              >
-                <LogIn className="h-4 w-4" strokeWidth={1.75} />
-                <span>Login Staf</span>
-              </Link>
-            </div>
           </nav>
         </div>
       ) : null}
