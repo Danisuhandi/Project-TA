@@ -222,7 +222,7 @@ export function HeroBanner() {
 
         {/* Bar Info Bawah */}
         <div className="relative z-10 bg-[#091233] border-t border-white/10 px-5 sm:px-8 py-3 text-xs text-blue-100/85">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
             <a
               href="https://www.instagram.com/mydolphinchristianschool_"
               target="_blank"
