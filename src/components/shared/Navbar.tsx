@@ -17,27 +17,16 @@ export function Navbar({ userName, userRole }: NavbarProps) {
         : null;
 
   return (
-    <header className="w-full border-b border-slate-200 bg-white">
-      <div className="bg-blue-900 px-4 py-2 text-xs text-blue-50 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <span>SD My Dolphin Christian School — Bandar Lampung</span>
-          <span className="hidden text-blue-100 sm:inline">
-            Portal SPMB Resmi (.sch.id)
-          </span>
-        </div>
-      </div>
-
+    <header className="w-full border-b border-zinc-200/80 bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900 text-white">
-            <GraduationCap className="h-5 w-5" strokeWidth={1.75} />
-          </div>
+          <GraduationCap className="h-6 w-6 text-zinc-900" strokeWidth={1.75} />
           <div>
-            <p className="text-sm font-semibold leading-tight text-blue-900">
+            <p className="text-sm font-semibold leading-tight text-zinc-950">
               SD My Dolphin Christian School
             </p>
-            <p className="text-xs text-slate-500">
-              Sistem Penerimaan Murid Baru (SPMB)
+            <p className="text-xs text-zinc-500">
+              Sistem Penerimaan Murid Baru, Bandar Lampung
             </p>
           </div>
         </Link>

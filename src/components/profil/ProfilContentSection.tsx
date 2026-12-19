@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
   Armchair,
@@ -11,16 +12,13 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Cpu,
   Droplets,
   Heart,
   HeartHandshake,
-  Layers,
   Monitor,
   Palette,
   Search,
-  ShieldCheck,
   Sparkles,
   Sprout,
   Target,
@@ -30,6 +28,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 type ProfilTabKey =
@@ -237,7 +236,7 @@ const STAFF_DIRECTORY: readonly StaffMember[] = [
     name: "Febriany, S.Pd.",
     role: "Tenaga Pendidik SD",
     education: "S1 Pendidikan",
-    nuptk: "Status: Aktif • SD My Dolphin",
+    nuptk: "Status Aktif, SD My Dolphin",
     category: "Guru",
     photo: "/images/P6.jpg",
   },
@@ -246,7 +245,7 @@ const STAFF_DIRECTORY: readonly StaffMember[] = [
     name: "Aditya Pratama Sihotang",
     role: "Tenaga Pendidik SD",
     education: "Tenaga Pendidik SD Swasta My Dolphin",
-    nuptk: "Status: Aktif • SD My Dolphin",
+    nuptk: "Status Aktif, SD My Dolphin",
     category: "Guru",
     photo: "/images/P7.jpeg",
   },
@@ -255,19 +254,32 @@ const STAFF_DIRECTORY: readonly StaffMember[] = [
     name: "Jessica",
     role: "Tenaga Pendidik SD",
     education: "Tenaga Pendidik SD Swasta My Dolphin",
-    nuptk: "Status: Aktif • SD My Dolphin",
+    nuptk: "Status Aktif, SD My Dolphin",
     category: "Guru",
     photo: "/images/P8.jpg",
   },
 ];
 
-const PROFIL_TABS: readonly { key: ProfilTabKey; label: string }[] = [
-  { key: "visi-misi", label: "Visi Misi" },
-  { key: "struktur", label: "Struktur Organisasi" },
-  { key: "guru-staff", label: "Dewan Guru" },
-  { key: "identitas", label: "Identitas Sekolah" },
-  { key: "fasilitas", label: "Fasilitas" },
-];
+const PROFIL_SECTION_TITLES: Record<ProfilTabKey, string> = {
+  "visi-misi": "Visi & Misi",
+  struktur: "Struktur Organisasi",
+  "guru-staff": "Dewan Guru",
+  identitas: "Identitas Sekolah",
+  fasilitas: "Fasilitas Sekolah",
+};
+
+function parseProfilTab(rawTab: string | null): ProfilTabKey {
+  if (
+    rawTab === "visi-misi" ||
+    rawTab === "struktur" ||
+    rawTab === "guru-staff" ||
+    rawTab === "identitas" ||
+    rawTab === "fasilitas"
+  ) {
+    return rawTab;
+  }
+  return "visi-misi";
+}
 
 const VISION_PILLARS: readonly {
   title: string;
@@ -434,7 +446,7 @@ const ORG_UNITS: readonly OrgUnitItem[] = [
 const ORG_STUDENTS: OrgStudentsData = {
   badge: "SUBJEK PENDIDIKAN",
   title: "Peserta Didik SD Swasta My Dolphin Christian School",
-  subtitle: "19 Siswa Aktif • Kelas I – VI (Fase A, B & C)",
+  subtitle: "19 Siswa Aktif Kelas I sampai VI (Fase A, B, dan C)",
 };
 
 function IdentityDetailRow({ item }: { item: SchoolIdentityItem }) {
@@ -541,25 +553,9 @@ function OrgTreeBranch({
   );
 }
 
-function SectionHeading({
-  icon: Icon,
-  title,
-}: {
-  icon: LucideIcon;
-  title: string;
-}) {
-  return (
-    <div className="mt-8 flex items-center gap-3">
-      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#16265C] text-white shrink-0">
-        <Icon className="h-4 w-4" strokeWidth={1.75} />
-      </span>
-      <h2 className="text-lg sm:text-xl font-bold text-slate-900">{title}</h2>
-    </div>
-  );
-}
-
 export function ProfilContentSection() {
-  const [activeTab, setActiveTab] = useState<ProfilTabKey>("visi-misi");
+  const searchParams = useSearchParams();
+  const activeTab = parseProfilTab(searchParams.get("tab"));
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [facilityPage, setFacilityPage] = useState<number>(1);
@@ -617,64 +613,28 @@ export function ProfilContentSection() {
   };
 
   return (
-    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-10 sm:py-12">
+    <section className="overflow-x-clip bg-[#FAFAFB] min-h-[calc(100vh-200px)] py-8 sm:py-10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Halaman Profil (Rata Kiri) */}
-        <ScrollReveal variant="fade-up" delay={0} duration={500}>
+        {/* Header Ringkas Halaman Profil */}
+        <ScrollReveal variant="fade-up" delay={0} duration={420}>
           <header className="text-left">
-            <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 border border-blue-100 px-3 py-1.5 text-xs font-semibold text-[#16265C]">
+            <Badge variant="subtle" className="px-3 py-1 text-xs font-semibold">
               <Building2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Profil Lembaga Pendidikan</span>
-            </div>
+              <span>Profil Sekolah</span>
+            </Badge>
 
-            <h1 className="mt-3 text-2xl sm:text-3xl md:text-[34px] font-extrabold tracking-tight text-slate-900">
-              Profil Resmi SD My Dolphin Christian School
+            <h1 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+              {PROFIL_SECTION_TITLES[activeTab]}
             </h1>
           </header>
         </ScrollReveal>
 
-        {/* Bar Navigasi Tab Kategori */}
-        <ScrollReveal variant="fade-up" delay={80} duration={500}>
-          <div
-            role="tablist"
-            aria-label="Kategori Profil Sekolah"
-            className="mt-6 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-1.5 border border-slate-200/90 shadow-xs"
-          >
-            {PROFIL_TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.key)}
-                  className={
-                    isActive
-                      ? "rounded-xl bg-[#16265C] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all duration-200 cursor-pointer"
-                      : "rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200 cursor-pointer"
-                  }
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-
-        {/* Pembungkus Konten Tab Aktif (Memicu Animasi Masuk saat Berpindah Tab) */}
-        <div key={activeTab}>
-        {/* Konten Tab 1: Visi Misi */}
+        {/* Konten Seksi Aktif */}
+        <div key={activeTab} className="mt-6">
+        {/* Konten 1: Visi Misi */}
         {activeTab === "visi-misi" && (
-          <div role="tabpanel">
-            <ScrollReveal variant="fade-up" delay={0} duration={500}>
-              <SectionHeading
-                icon={Compass}
-                title="Visi & Misi SD My Dolphin Christian School"
-              />
-            </ScrollReveal>
-
-            <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
               <ScrollReveal
                 variant="fade-right"
                 delay={80}
@@ -795,21 +755,10 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 2: Struktur Organisasi (Bagan 5 Tingkat) */}
+        {/* Konten 2: Struktur Organisasi (Bagan 5 Tingkat) */}
         {activeTab === "struktur" && (
-          <div role="tabpanel">
-            <ScrollReveal variant="fade-up" delay={0} duration={500}>
-              <div className="mt-8 flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1A235C] text-white">
-                  <Layers className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Struktur Organisasi Sekolah
-                </h2>
-              </div>
-            </ScrollReveal>
-
-            <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 shadow-xs px-4 py-8 sm:px-8 sm:py-12">
+          <div>
+            <div className="rounded-2xl bg-white border border-slate-200/85 shadow-xs px-4 py-8 sm:px-8 sm:py-12">
               {/* Tingkat 1: Kepala Sekolah */}
               <ScrollReveal variant="zoom-in" delay={60} duration={550}>
                 <div className="w-full max-w-[420px] mx-auto rounded-2xl bg-[#1A235C] px-6 py-7 text-center shadow-lg shadow-[#1A235C]/15">
@@ -968,30 +917,12 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 3: Dewan Guru (Direktori Interaktif) */}
+        {/* Konten 3: Dewan Guru (Direktori Interaktif) */}
         {activeTab === "guru-staff" && (
-          <div role="tabpanel">
-            {/* Header Seksi Tab */}
-            <ScrollReveal variant="fade-up" delay={0} duration={500}>
-              <div className="mt-8 flex items-center gap-3.5">
-                <span className="h-10 w-10 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Users className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                    Dewan Guru
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    {STAFF_DIRECTORY.length} Pendidik Aktif • SD Swasta My
-                    Dolphin Christian School
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
+          <div>
             {/* Bar Pencarian & Indikator Jumlah Guru */}
-            <ScrollReveal variant="fade-up" delay={80} duration={500}>
-              <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 p-3 sm:p-3.5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3">
+            <ScrollReveal variant="fade-up" delay={40} duration={420}>
+              <div className="rounded-2xl bg-white border border-slate-200/85 p-3 sm:p-3.5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center gap-3">
                 <div className="relative flex-1">
                   <Search
                     className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -1101,19 +1032,19 @@ export function ProfilContentSection() {
                   ) : (
                     <>
                       Menampilkan{" "}
-                      <span className="font-bold text-slate-800 tabular-nums">
-                        {startIndex}–{endIndex}
+                      <span className="font-bold text-zinc-900 tabular-nums">
+                        {startIndex} sampai {endIndex}
                       </span>{" "}
                       dari{" "}
-                      <span className="font-bold text-slate-800 tabular-nums">
+                      <span className="font-bold text-zinc-900 tabular-nums">
                         {filteredStaff.length}
                       </span>{" "}
-                      dewan guru • Halaman{" "}
-                      <span className="font-bold text-slate-800 tabular-nums">
+                      dewan guru, Halaman{" "}
+                      <span className="font-bold text-zinc-900 tabular-nums">
                         {safeCurrentPage}
                       </span>{" "}
                       dari{" "}
-                      <span className="font-bold text-slate-800 tabular-nums">
+                      <span className="font-bold text-zinc-900 tabular-nums">
                         {totalPages}
                       </span>
                     </>
@@ -1174,20 +1105,9 @@ export function ProfilContentSection() {
         {activeTab === "identitas" && (
           <div role="tabpanel">
             {/* Header Seksi Tab */}
-            <ScrollReveal variant="fade-up" delay={0} duration={500}>
-              <div className="mt-8 flex items-center gap-3">
-                <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Identitas Resmi Sekolah
-                </h2>
-              </div>
-            </ScrollReveal>
-
             {/* Kartu Ringkasan Atas */}
-            <ScrollReveal variant="fade-up" delay={80} duration={550}>
-              <div className="mt-5 rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+            <ScrollReveal variant="fade-up" delay={40} duration={450}>
+              <div className="rounded-2xl bg-white border border-slate-200/85 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
                 <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl bg-white border border-slate-200/85 p-2 flex items-center justify-center shrink-0 shadow-2xs">
                   <Image
                     src="/images/P1RB.png"
@@ -1206,8 +1126,8 @@ export function ProfilContentSection() {
                   <h3 className="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
                     SD Swasta My Dolphin Christian School
                   </h3>
-                  <p className="mt-0.5 text-xs sm:text-[13px] font-mono text-slate-500">
-                    NPSN: 10814985 • Jenjang Sekolah Dasar (SD) Swasta
+                  <p className="mt-0.5 text-xs sm:text-[13px] font-mono text-zinc-500">
+                    NPSN 10814985, Jenjang Sekolah Dasar (SD) Swasta
                   </p>
                 </div>
               </div>
@@ -1234,23 +1154,11 @@ export function ProfilContentSection() {
           </div>
         )}
 
-        {/* Konten Tab 5: Fasilitas & Sarana Sekolah */}
+        {/* Konten 5: Fasilitas & Sarana Sekolah */}
         {activeTab === "fasilitas" && (
-          <div role="tabpanel">
-            {/* Header Seksi Tab */}
-            <ScrollReveal variant="fade-up" delay={0} duration={500}>
-              <div className="mt-8 flex items-center gap-3">
-                <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Building2 className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Fasilitas &amp; Sarana Sekolah
-                </h2>
-              </div>
-            </ScrollReveal>
-
+          <div>
             {/* Grid Kartu 3 Kolom (6 Kartu per Halaman) */}
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {paginatedFacilities.map((facility, index) => {
                 const FacilityIcon = FACILITY_ICON_MAP[facility.icon];
                 return (
@@ -1290,19 +1198,19 @@ export function ProfilContentSection() {
               <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
                   Menampilkan{" "}
-                  <span className="font-bold text-slate-800 tabular-nums">
-                    {facilityStart}–{facilityEnd}
+                  <span className="font-bold text-zinc-900 tabular-nums">
+                    {facilityStart} sampai {facilityEnd}
                   </span>{" "}
                   dari{" "}
-                  <span className="font-bold text-slate-800 tabular-nums">
+                  <span className="font-bold text-zinc-900 tabular-nums">
                     {FACILITIES_LIST.length}
                   </span>{" "}
-                  fasilitas sarana • Halaman{" "}
-                  <span className="font-bold text-slate-800 tabular-nums">
+                  fasilitas sarana, Halaman{" "}
+                  <span className="font-bold text-zinc-900 tabular-nums">
                     {facilityPage}
                   </span>{" "}
                   dari{" "}
-                  <span className="font-bold text-slate-800 tabular-nums">
+                  <span className="font-bold text-zinc-900 tabular-nums">
                     {totalFacilityPages}
                   </span>
                 </p>

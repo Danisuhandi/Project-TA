@@ -3,21 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-200 outline-none select-none focus-visible:ring-3 focus-visible:ring-zinc-900/15 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 ease-out outline-none select-none focus-visible:ring-3 focus-visible:ring-[#1B347A]/20 active:not-aria-[haspopup]:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-zinc-900 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(15,23,42,0.16)] hover:bg-zinc-800",
+          "bg-gradient-to-b from-[#1D3780] to-[#14275E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(16,31,77,0.22)] hover:from-[#224092] hover:to-[#182F6E]",
         outline:
-          "border-zinc-200/90 bg-white text-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950",
+          "border-slate-200/90 bg-white text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-[#1B347A]/30 hover:bg-[#F5F8FF] hover:text-[#14275E]",
         secondary:
-          "border-zinc-200/70 bg-zinc-100 text-zinc-900 hover:bg-zinc-200/80",
+          "border-blue-100/90 bg-gradient-to-b from-[#F4F7FF] to-[#EBF1FF] text-[#152963] hover:from-[#EDF2FF] hover:to-[#E1EAFF]",
         ghost:
-          "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950",
+          "text-slate-700 hover:bg-slate-100 hover:text-[#14275E]",
         destructive:
           "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100",
-        link: "text-zinc-900 underline-offset-4 hover:underline",
+        link: "text-[#162B66] underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 gap-2 px-4",

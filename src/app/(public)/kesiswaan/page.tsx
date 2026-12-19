@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ChatbotFloatingButton } from "@/components/chatbot/ChatbotFloatingButton";
 import { KesiswaanContentSection } from "@/components/kesiswaan/KesiswaanContentSection";
@@ -12,10 +13,12 @@ export const metadata: Metadata = {
 
 export default function KesiswaanPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFB]">
       <Navbar />
       <main className="flex-1">
-        <KesiswaanContentSection />
+        <Suspense fallback={null}>
+          <KesiswaanContentSection />
+        </Suspense>
       </main>
       <Footer />
       <ChatbotFloatingButton />

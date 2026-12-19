@@ -88,7 +88,7 @@ const AGE_REQUIREMENTS: readonly AgeRequirementItem[] = [
   {
     title: "Siswa Baru Kelas I",
     description:
-      "Berusia minimal 6 tahun pada 1 Juli tahun berjalan (prioritas 6–7 tahun sesuai ketentuan jenjang Sekolah Dasar).",
+      "Berusia minimal 6 tahun pada 1 Juli tahun berjalan (prioritas 6 sampai 7 tahun sesuai ketentuan jenjang Sekolah Dasar).",
   },
   {
     title: "Pengecualian Usia 5 Tahun 6 Bulan",
@@ -217,8 +217,8 @@ export function AlurSyaratSection({
         </ScrollReveal>
       ) : null}
 
-      {/* B. Seksi 1 — Alur Pendaftaran Online (5 Tahap Berurutan) */}
-      <div className="mt-8">
+      {/* B. Seksi 1: Alur Pendaftaran Online */}
+      <div className={embedded ? "mt-6" : "mt-8"}>
           <ScrollReveal variant="fade-up" delay={60} duration={500}>
             <div className="flex items-center gap-3">
               <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -433,22 +433,13 @@ export function AlurSyaratSection({
           </div>
         </div>
 
-        {/* E. Seksi 4 — Banner CTA Penutup (Siap Mendaftar?) */}
+        {/* E. Seksi 4: Banner CTA Penutup */}
         <ScrollReveal variant="fade-up" delay={120} duration={550}>
-          <div className="mt-10 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#132052] via-[#1A235C] to-[#26357E] p-6 sm:p-8 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl"
-            />
-
+          <div className="mt-10 relative overflow-hidden rounded-2xl border border-[#1E3A8A]/25 bg-gradient-to-br from-[#0F1E4A] via-[#152963] to-[#1C357C] p-6 sm:p-8 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="relative z-10 max-w-2xl">
               <h2 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
                 Berkas Sudah Siap? Mulai Pendaftaran Sekarang
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-blue-100/85 leading-relaxed">
-                Isi formulir SPMB online dalam beberapa menit dan pantau status
-                verifikasi dengan mudah.
-              </p>
               <p className="mt-2 text-xs text-blue-200/80">
                 Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Panjang, Bandar
                 Lampung 35243
@@ -460,7 +451,7 @@ export function AlurSyaratSection({
                 <button
                   type="button"
                   onClick={() => onSwitchTab("daftar")}
-                  className="bg-white text-[#1A235C] font-extrabold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="bg-white text-[#132559] font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>Daftar SPMB Sekarang</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -468,7 +459,7 @@ export function AlurSyaratSection({
               ) : (
                 <Link
                   href="/spmb?tab=daftar"
-                  className="bg-white text-[#1A235C] font-extrabold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm"
+                  className="bg-white text-[#132559] font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-blue-50 transition inline-flex items-center justify-center gap-2 shadow-sm"
                 >
                   <span>Daftar SPMB Sekarang</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -479,7 +470,7 @@ export function AlurSyaratSection({
                 <button
                   type="button"
                   onClick={() => onSwitchTab("cek-status")}
-                  className="bg-white/12 border border-white/20 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/20 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="bg-white/10 border border-white/15 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/15 transition inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Search className="h-4 w-4" strokeWidth={1.75} />
                   <span>Cek Status Pendaftaran</span>
@@ -487,7 +478,7 @@ export function AlurSyaratSection({
               ) : (
                 <Link
                   href="/spmb?tab=cek-status"
-                  className="bg-white/12 border border-white/20 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/20 transition inline-flex items-center justify-center gap-2"
+                  className="bg-white/10 border border-white/15 text-white font-semibold rounded-xl px-5 py-3 text-xs sm:text-sm hover:bg-white/15 transition inline-flex items-center justify-center gap-2"
                 >
                   <Search className="h-4 w-4" strokeWidth={1.75} />
                   <span>Cek Status Pendaftaran</span>

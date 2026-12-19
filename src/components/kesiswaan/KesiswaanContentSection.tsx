@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
@@ -16,19 +17,17 @@ import {
   Compass,
   Cpu,
   ExternalLink,
-  HeartHandshake,
   HeartPulse,
   MapPin,
   Music,
   Palette,
-  ShieldCheck,
   Sparkles,
-  Trophy,
   UserRound,
   Users,
   Waves,
   X,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 type KesiswaanTab = "tata-tertib" | "prestasi" | "karakter" | "ekskul";
@@ -53,7 +52,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     rank: "Medali Emas",
     year: "2026",
     category: "Olahraga",
-    title: "Pencak Silat Walikota Cup 2026 — Kategori Seni Tunggal Putra",
+    title: "Pencak Silat Walikota Cup 2026 (Kategori Seni Tunggal Putra)",
     studentName: "Arjuna Sultan Riansyah",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -64,7 +63,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     rank: "Medali Emas",
     year: "2026",
     category: "Olahraga",
-    title: "Pencak Silat Walikota Cup 2026 — Kategori Seni Tunggal Putri",
+    title: "Pencak Silat Walikota Cup 2026 (Kategori Seni Tunggal Putri)",
     studentName: "Mihika Naura Arveansyah",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -75,7 +74,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     rank: "Medali Emas",
     year: "2026",
     category: "Olahraga",
-    title: "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas C Putra",
+    title: "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas C Putra)",
     studentName: "Mohamed Nehan",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -87,7 +86,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     year: "2026",
     category: "Olahraga",
     title:
-      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putri",
+      "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas Under A Putri)",
     studentName: "Ratu Lampads Aprilion",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -99,7 +98,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     year: "2026",
     category: "Olahraga",
     title:
-      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putri",
+      "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas Under A Putri)",
     studentName: "Arsyla Cania Ramadani",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -111,7 +110,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     year: "2026",
     category: "Olahraga",
     title:
-      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+      "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas Under A Putra)",
     studentName: "Alviano Gabriel Sihotang",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -123,7 +122,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     year: "2026",
     category: "Olahraga",
     title:
-      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+      "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas Under A Putra)",
     studentName: "Adam Wijaya Syahputra",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -135,7 +134,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     year: "2026",
     category: "Olahraga",
     title:
-      "Pencak Silat Walikota Cup 2026 — Kategori Tanding Kelas Under A Putra",
+      "Pencak Silat Walikota Cup 2026 (Kategori Tanding Kelas Under A Putra)",
     studentName: "Ghani Rafandra",
     organizer: "IPSI & Pemerintah Kota Bandar Lampung",
     level: "Tingkat Kota Bandar Lampung",
@@ -157,7 +156,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     rank: "Juara 2",
     year: "2026",
     category: "Olahraga",
-    title: "O2SN SD Pencak Silat — Kategori Tunggal Putri",
+    title: "O2SN SD Pencak Silat (Kategori Tunggal Putri)",
     studentName: "Mihika Naura Arveansyah",
     organizer: "Panitia O2SN SD Kecamatan Panjang",
     level: "Tingkat Kecamatan Panjang",
@@ -179,7 +178,7 @@ const ACHIEVEMENTS_LIST: readonly AchievementItem[] = [
     rank: "Juara 1",
     year: "2026",
     category: "Olahraga",
-    title: "O2SN SD Pencak Silat — Kategori Tunggal Putra",
+    title: "O2SN SD Pencak Silat (Kategori Tunggal Putra)",
     studentName: "Arjuna Sultan Riansyah",
     organizer: "Panitia O2SN SD Kecamatan Panjang",
     level: "Tingkat Kecamatan Panjang",
@@ -229,7 +228,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Pramuka Siaga & Penggalang",
     category: "Kepanduan Wajib",
     advisor: "Pembina Pramuka SD My Dolphin",
-    schedule: "Kamis • 13.30 – 15.00 WIB",
+    schedule: "Kamis, 13.30 - 15.00 WIB",
     location: "Lapangan Bermain & Area Olahraga",
     achievement: "Aktif Jambore & Perkemahan Pelajar Kecamatan",
     icon: "compass",
@@ -240,7 +239,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Koding & AI / Komputer",
     category: "Teknologi & Digital",
     advisor: "Guru Pembina TIK & Koding",
-    schedule: "Rabu • 13.30 – 15.00 WIB",
+    schedule: "Rabu, 13.30 - 15.00 WIB",
     location: "Laboratorium Komputer Sekolah",
     achievement: "Program Unggulan Literasi Digital & Koding SD",
     icon: "cpu",
@@ -251,7 +250,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Klub Renang My Dolphin",
     category: "Olahraga Air",
     advisor: "Pelatih Renang & Guru PJOK",
-    schedule: "Sabtu • 08.00 – 10.00 WIB",
+    schedule: "Sabtu, 08.00 - 10.00 WIB",
     location: "Kolam Renang Sekolah",
     achievement: "Juara 2 Kejuaraan Renang Pelajar Kota Bandar Lampung",
     icon: "waves",
@@ -262,7 +261,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Pencak Silat Pelajar (O2SN)",
     category: "Seni Beladiri",
     advisor: "Pelatih IPSI & Guru Pembina",
-    schedule: "Selasa & Jumat • 14.00 – 15.30 WIB",
+    schedule: "Selasa & Jumat, 14.00 - 15.30 WIB",
     location: "Lapangan Utama Sekolah",
     achievement: "Medali Emas & Perak O2SN Pencak Silat Pelajar",
     icon: "heart-pulse",
@@ -273,7 +272,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Seni Musik, Gitar & Vokal",
     category: "Seni & Kreativitas",
     advisor: "Guru Pembina Seni Musik",
-    schedule: "Jumat • 13.30 – 15.00 WIB",
+    schedule: "Jumat, 13.30 - 15.00 WIB",
     location: "Ruang Serba Guna & Bina Karakter",
     achievement: "Juara 1 FLS2N Menyanyi Solo & Ansambel Musik",
     icon: "music",
@@ -284,7 +283,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Melukis & Gambar Bercerita",
     category: "Seni Rupa",
     advisor: "Guru Pembina Seni Rupa",
-    schedule: "Rabu • 13.30 – 15.00 WIB",
+    schedule: "Rabu, 13.30 - 15.00 WIB",
     location: "Ruang Kelas Seni & Taman Edukasi",
     achievement: "Juara 2 FLS2N Gambar Bercerita Tingkat Kota",
     icon: "palette",
@@ -295,7 +294,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "Klub Bahasa Mandarin & English",
     category: "Bahasa & Literasi",
     advisor: "Guru Pembina Bahasa Asing",
-    schedule: "Senin • 13.30 – 15.00 WIB",
+    schedule: "Senin, 13.30 - 15.00 WIB",
     location: "Taman Baca & Ruang Bahasa",
     achievement: "Juara 1 English Storytelling Tingkat Provinsi",
     icon: "compass",
@@ -306,7 +305,7 @@ const EXTRACURRICULARS_LIST: readonly ExtracurricularItem[] = [
     name: "UKS & Dokter Kecil",
     category: "Kesehatan Sekolah",
     advisor: "Guru Pembina UKS & Kesehatan",
-    schedule: "Jumat • 10.00 – 11.30 WIB",
+    schedule: "Jumat, 10.00 - 11.30 WIB",
     location: "Ruang Unit Kesehatan Sekolah (UKS)",
     achievement: "Pelopor Sekolah Sehat, Bersih & Ramah Anak",
     icon: "heart-pulse",
@@ -353,12 +352,24 @@ const EKSKUL_THEME_STYLES: Record<
   },
 };
 
-const KESISWAAN_TABS: readonly { key: KesiswaanTab; label: string }[] = [
-  { key: "tata-tertib", label: "Tata Tertib" },
-  { key: "prestasi", label: "Prestasi" },
-  { key: "karakter", label: "Karakter 5S" },
-  { key: "ekskul", label: "Ekstrakurikuler" },
-];
+const KESISWAAN_SECTION_TITLES: Record<KesiswaanTab, string> = {
+  "tata-tertib": "Tata Tertib Siswa",
+  prestasi: "Prestasi Siswa",
+  karakter: "Budaya 5S & Karakter",
+  ekskul: "Ekstrakurikuler",
+};
+
+function parseKesiswaanTab(rawTab: string | null): KesiswaanTab {
+  if (
+    rawTab === "tata-tertib" ||
+    rawTab === "prestasi" ||
+    rawTab === "karakter" ||
+    rawTab === "ekskul"
+  ) {
+    return rawTab;
+  }
+  return "tata-tertib";
+}
 
 const DISCIPLINE_RULES: readonly DisciplineRuleGroup[] = [
   {
@@ -423,7 +434,7 @@ const DAILY_HABITUATION_ITEMS: readonly string[] = [
   "Doa pagi bersama sebelum memulai pembelajaran dan doa penutup di akhir kegiatan kelas.",
   "Ibadah rutin sekolah untuk menumbuhkan iman, rasa syukur, dan karakter takut akan Tuhan.",
   "Gerakan peduli kebersihan kelas, cuci tangan air mengalir, dan perawatan taman edukasi sekolah.",
-  "Pembiasaan sikap toleransi, saling menolong, serta anti-perundungan di seluruh jenjang kelas I–VI.",
+  "Pembiasaan sikap toleransi, saling menolong, serta anti-perundungan di seluruh jenjang kelas I sampai VI.",
 ];
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -462,7 +473,8 @@ function getRankBadgeClass(rank: string): string {
 }
 
 export function KesiswaanContentSection() {
-  const [activeTab, setActiveTab] = useState<KesiswaanTab>("tata-tertib");
+  const searchParams = useSearchParams();
+  const activeTab = parseKesiswaanTab(searchParams.get("tab"));
   const [achievementPage, setAchievementPage] = useState<number>(1);
   const [ekskulPage, setEkskulPage] = useState<number>(1);
   const [selectedAchievement, setSelectedAchievement] =
@@ -517,69 +529,41 @@ export function KesiswaanContentSection() {
   }, [selectedAchievement]);
 
   return (
-    <section className="overflow-x-clip bg-[#F8FAFC] min-h-[calc(100vh-200px)] py-8 sm:py-12">
+    <section className="overflow-x-clip bg-[#FAFAFB] min-h-[calc(100vh-200px)] py-8 sm:py-10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Halaman Kesiswaan */}
-        <ScrollReveal variant="fade-up" delay={0} duration={500}>
-          <header className="text-left">
-            <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1A235C]">
-              <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Pengembangan Karakter Siswa</span>
+        {/* Header Ringkas Halaman Kesiswaan */}
+        <ScrollReveal variant="fade-up" delay={0} duration={420}>
+          <header className="flex flex-wrap items-end justify-between gap-3 text-left">
+            <div>
+              <Badge variant="subtle" className="px-3 py-1 text-xs font-semibold">
+                <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>Kesiswaan</span>
+              </Badge>
+
+              <h1 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+                {KESISWAAN_SECTION_TITLES[activeTab]}
+              </h1>
             </div>
 
-            <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-              Kesiswaan, Tata Tertib &amp; Ekstrakurikuler
-            </h1>
+            {activeTab === "prestasi" ? (
+              <Badge variant="subtle" className="px-3 py-1 text-xs font-semibold tabular-nums">
+                {ACHIEVEMENTS_LIST.length} Prestasi Tercatat
+              </Badge>
+            ) : activeTab === "ekskul" ? (
+              <Badge variant="subtle" className="px-3 py-1 text-xs font-semibold tabular-nums">
+                {EXTRACURRICULARS_LIST.length} Cabang Ekskul
+              </Badge>
+            ) : null}
           </header>
         </ScrollReveal>
 
-        {/* Bilah 4 Tab Kesiswaan */}
-        <ScrollReveal variant="fade-up" delay={80} duration={500}>
-          <div
-            role="tablist"
-            aria-label="Kategori Kesiswaan"
-            className="mt-6 inline-flex flex-wrap items-center gap-1 rounded-2xl bg-white border border-slate-200/85 p-1.5 shadow-xs"
-          >
-            {KESISWAAN_TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.key)}
-                  className={
-                    isActive
-                      ? "rounded-xl bg-[#1A235C] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-all duration-200 cursor-pointer"
-                      : "rounded-xl px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 cursor-pointer"
-                  }
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-
-        {/* Konten Tab Aktif */}
-        <div key={activeTab}>
-          {/* TAB 1: Tata Tertib */}
+        {/* Konten Seksi Aktif */}
+        <div key={activeTab} className="mt-6">
+          {/* SEKSI 1: Tata Tertib */}
           {activeTab === "tata-tertib" && (
-            <div role="tabpanel">
-              <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
-                  </span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    Tata Tertib &amp; Norma Kedisiplinan Siswa
-                  </h2>
-                </div>
-              </ScrollReveal>
-
+            <div>
               {/* Grid 3 Kartu Tata Tertib */}
-              <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
                 {DISCIPLINE_RULES.map((group, index) => (
                   <ScrollReveal
                     key={group.id}
@@ -622,47 +606,20 @@ export function KesiswaanContentSection() {
                     <h3>Pembinaan Disiplin Positif &amp; Pendampingan Siswa</h3>
                   </div>
                   <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-amber-900/80">
-                    Pembinaan kedisiplinan di SD Swasta My Dolphin Christian
-                    School mengedepankan pendekatan edukatif, kasih Kristiani,
-                    dan bebas hukuman fisik. Pelanggaran ringan dibina melalui
-                    teguran ramah dan refleksi bersama wali kelas, sedangkan
-                    pelanggaran berulang ditindaklanjuti melalui komunikasi
-                    serta pendampingan bersama orang tua/wali murid demi tumbuh
-                    kembang karakter terbaik siswa.
+                    Pembinaan kedisiplinan mengedepankan pendekatan edukatif dan
+                    bebas hukuman fisik, bekerja sama dengan wali kelas serta
+                    orang tua untuk pendampingan karakter siswa.
                   </p>
                 </div>
               </ScrollReveal>
             </div>
           )}
 
-          {/* TAB 2: Prestasi — Galeri 4 Kolom Rekam Jejak Prestasi Siswa */}
+          {/* SEKSI 2: Prestasi */}
           {activeTab === "prestasi" && (
-            <div role="tabpanel">
-              <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Trophy className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                        Rekam Jejak Prestasi Siswa
-                      </h2>
-                      <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
-                        Menampilkan sebagian prestasi unggulan siswa — arsip
-                        dokumentasi lengkap tersedia di Instagram resmi sekolah.
-                      </p>
-                    </div>
-                  </div>
-
-                  <span className="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
-                    {ACHIEVEMENTS_LIST.length} Prestasi Tercatat
-                  </span>
-                </div>
-              </ScrollReveal>
-
+            <div>
               {/* Galeri Grid 4 Kolom (8 Kartu per Halaman) */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
                 {paginatedAchievements.map((item, index) => (
                   <ScrollReveal
                     key={`${item.id}-p${achievementPage}`}
@@ -702,10 +659,6 @@ export function KesiswaanContentSection() {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px]"
                             />
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-amber-400/15 blur-2xl"
-                            />
                             <div className="relative z-10 h-full w-full flex flex-col items-center justify-center px-4 text-center">
                               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/20 p-2 shadow-sm transition-transform duration-300 group-hover:scale-105">
                                 <Image
@@ -736,13 +689,13 @@ export function KesiswaanContentSection() {
                           >
                             {item.rank}
                           </span>
-                          <span className="rounded-md bg-slate-950/75 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur-xs tabular-nums">
+                          <span className="rounded-md bg-slate-950/85 px-2 py-0.5 text-[11px] font-bold text-white tabular-nums">
                             {item.year}
                           </span>
                         </div>
 
                         {/* Badge Kategori (Kiri Bawah) */}
-                        <span className="absolute bottom-3 left-3 z-20 rounded-md bg-[#1A235C]/90 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100 backdrop-blur-xs">
+                        <span className="absolute bottom-3 left-3 z-20 rounded-md bg-[#132559]/95 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
                           {item.category}
                         </span>
                       </div>
@@ -791,19 +744,19 @@ export function KesiswaanContentSection() {
                 <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                   <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
                     Menampilkan{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
-                      {achievementStart}–{achievementEnd}
+                    <span className="font-bold text-zinc-900 tabular-nums">
+                      {achievementStart} sampai {achievementEnd}
                     </span>{" "}
                     dari{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {ACHIEVEMENTS_LIST.length}
                     </span>{" "}
-                    prestasi siswa • Halaman{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    prestasi siswa, Halaman{" "}
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {achievementPage}
                     </span>{" "}
                     dari{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {totalPrestasiPages}
                     </span>
                   </p>
@@ -866,22 +819,13 @@ export function KesiswaanContentSection() {
               </ScrollReveal>
 
               {/* Banner CTA Instagram Dokumentasi Prestasi Lainnya */}
-              <ScrollReveal variant="fade-up" delay={140} duration={550}>
-                <div className="mt-6 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#132052] via-[#1A235C] to-[#26357E] p-6 sm:p-7 text-white shadow-md shadow-[#1A235C]/15 border border-white/10">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-14 -right-14 h-52 w-52 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] opacity-25 blur-2xl"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-16 -left-16 h-52 w-52 rounded-full bg-sky-400 opacity-25 blur-2xl"
-                  />
-
+              <ScrollReveal variant="fade-up" delay={140} duration={500}>
+                <div className="mt-6 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F1E4A] via-[#152963] to-[#1C357C] p-6 sm:p-7 text-white shadow-md border border-white/10">
                   <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     {/* Sisi Kiri */}
                     <div className="flex items-start sm:items-center gap-4">
-                      <div className="h-13 w-13 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2px] shrink-0 shadow-md">
-                        <div className="h-full w-full rounded-[14px] bg-white/10 backdrop-blur-xs flex items-center justify-center">
+                      <div className="h-13 w-13 sm:h-14 sm:w-14 rounded-2xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2px] shrink-0 shadow-sm">
+                        <div className="h-full w-full rounded-[14px] bg-[#132559]/75 flex items-center justify-center">
                           <InstagramIcon className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                         </div>
                       </div>
@@ -898,8 +842,7 @@ export function KesiswaanContentSection() {
                           Lihat Prestasi &amp; Kegiatan Lainnya
                         </h3>
                         <p className="mt-1 text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-2xl">
-                          Temukan dokumentasi kejuaraan, momen membanggakan, dan
-                          kegiatan terbaru siswa kami di Instagram resmi{" "}
+                          Dokumentasi kejuaraan dan kegiatan siswa di{" "}
                           <span className="font-bold text-white">
                             @mydolphinchristianschool_
                           </span>
@@ -930,22 +873,11 @@ export function KesiswaanContentSection() {
             </div>
           )}
 
-          {/* TAB 3: Karakter 5S */}
+          {/* SEKSI 3: Karakter 5S */}
           {activeTab === "karakter" && (
-            <div role="tabpanel">
-              <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex items-center gap-3">
-                  <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <HeartHandshake className="h-4 w-4" strokeWidth={1.75} />
-                  </span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    Pembiasaan Budaya 5S &amp; Karakter Kristiani
-                  </h2>
-                </div>
-              </ScrollReveal>
-
+            <div>
               {/* Grid 5 Kartu Pilar 5S */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
                 {KARAKTER_5S_ITEMS.map((pillar, index) => (
                   <ScrollReveal
                     key={pillar.title}
@@ -998,34 +930,11 @@ export function KesiswaanContentSection() {
             </div>
           )}
 
-          {/* TAB 4: Ekstrakurikuler — Cabang Kegiatan Ekstrakurikuler */}
+          {/* SEKSI 4: Ekstrakurikuler */}
           {activeTab === "ekskul" && (
-            <div role="tabpanel">
-              <ScrollReveal variant="fade-up" delay={0} duration={500}>
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="h-9 w-9 rounded-xl bg-[#1A235C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Sparkles className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                        Cabang Kegiatan Ekstrakurikuler
-                      </h2>
-                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        Wadah pengembangan minat, bakat, teknologi, seni, dan
-                        olahraga siswa SD Swasta My Dolphin.
-                      </p>
-                    </div>
-                  </div>
-
-                  <span className="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-1.5 text-xs font-bold text-[#1A235C] tabular-nums">
-                    {EXTRACURRICULARS_LIST.length} Cabang Ekskul
-                  </span>
-                </div>
-              </ScrollReveal>
-
+            <div>
               {/* Grid 3 Kolom (6 Kartu per Halaman) */}
-              <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
                 {paginatedEkskul.map((item, index) => {
                   const ItemIcon = EKSKUL_ICON_MAP[item.icon];
                   const themeStyle = EKSKUL_THEME_STYLES[item.theme];
@@ -1122,19 +1031,19 @@ export function KesiswaanContentSection() {
                 <div className="mt-6 rounded-2xl bg-white border border-slate-200/85 px-4 sm:px-5 py-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                   <p className="text-xs sm:text-[13px] text-slate-500 text-center sm:text-left">
                     Menampilkan{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
-                      {ekskulStart}–{ekskulEnd}
+                    <span className="font-bold text-zinc-900 tabular-nums">
+                      {ekskulStart} sampai {ekskulEnd}
                     </span>{" "}
                     dari{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {EXTRACURRICULARS_LIST.length}
                     </span>{" "}
-                    cabang ekstrakurikuler • Halaman{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    cabang ekstrakurikuler, Halaman{" "}
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {ekskulPage}
                     </span>{" "}
                     dari{" "}
-                    <span className="font-bold text-slate-800 tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       {totalEkskulPages}
                     </span>
                   </p>
@@ -1207,7 +1116,7 @@ export function KesiswaanContentSection() {
           aria-modal="true"
           aria-label={selectedAchievement.title}
           onClick={() => setSelectedAchievement(null)}
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4 sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
@@ -1242,7 +1151,7 @@ export function KesiswaanContentSection() {
                       />
                     </div>
                     <p className="mt-3 text-xs font-extrabold tracking-widest uppercase text-amber-300">
-                      {selectedAchievement.rank} • {selectedAchievement.year}
+                      {selectedAchievement.rank}, {selectedAchievement.year}
                     </p>
                     <p className="mt-1 text-xs text-blue-100/80">
                       SD Swasta My Dolphin Christian School
@@ -1331,8 +1240,8 @@ export function KesiswaanContentSection() {
                     />
                     <span>Tahun &amp; Kategori</span>
                   </dt>
-                  <dd className="font-semibold text-slate-800 text-right tabular-nums">
-                    {selectedAchievement.year} • {selectedAchievement.category}
+                  <dd className="font-semibold text-zinc-900 text-right tabular-nums">
+                    {selectedAchievement.year}, {selectedAchievement.category}
                   </dd>
                 </div>
               </dl>

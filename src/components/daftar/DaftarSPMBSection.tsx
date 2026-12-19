@@ -200,15 +200,15 @@ const UPLOAD_FIELDS_META: readonly {
     subtitle: "Sesuai formulir: 1 lembar pas foto berwarna terbaru",
     required: true,
     accept: "image/jpeg,image/png",
-    formatLabel: "JPG / PNG • Maks. 2MB",
+    formatLabel: "JPG / PNG, Maks. 2MB",
   },
   {
     key: "fotoPostCard",
     label: "Foto Post Card (Siswa / Keluarga)",
-    subtitle: "Opsional / disarankan — sesuai formulir: 1 lembar",
+    subtitle: "Opsional atau disarankan, sesuai formulir 1 lembar",
     required: false,
     accept: "image/jpeg,image/png",
-    formatLabel: "JPG / PNG • Maks. 2MB",
+    formatLabel: "JPG / PNG, Maks. 2MB",
   },
   {
     key: "aktaKelahiran",
@@ -216,7 +216,7 @@ const UPLOAD_FIELDS_META: readonly {
     subtitle: "Pastikan nama dan tanggal lahir terbaca dengan jelas",
     required: true,
     accept: "image/jpeg,image/png,application/pdf",
-    formatLabel: "JPG / PNG / PDF • Maks. 2MB",
+    formatLabel: "JPG / PNG / PDF, Maks. 2MB",
   },
   {
     key: "kartuKeluarga",
@@ -224,7 +224,7 @@ const UPLOAD_FIELDS_META: readonly {
     subtitle: "Kartu Keluarga terbaru yang memuat data calon siswa",
     required: true,
     accept: "image/jpeg,image/png,application/pdf",
-    formatLabel: "JPG / PNG / PDF • Maks. 2MB",
+    formatLabel: "JPG / PNG / PDF, Maks. 2MB",
   },
   {
     key: "ktpOrangTua",
@@ -232,7 +232,7 @@ const UPLOAD_FIELDS_META: readonly {
     subtitle: "Identitas resmi salah satu orang tua atau wali murid",
     required: true,
     accept: "image/jpeg,image/png,application/pdf",
-    formatLabel: "JPG / PNG / PDF • Maks. 2MB",
+    formatLabel: "JPG / PNG / PDF, Maks. 2MB",
   },
 ];
 
@@ -396,7 +396,7 @@ export function DaftarSPMBSection({
     if (!allowedTypes.includes(file.type)) {
       setErrors((prev) => ({
         ...prev,
-        [key]: `Format file tidak didukung. Gunakan ${meta.formatLabel.split(" • ")[0]}.`,
+        [key]: `Format file tidak didukung. Gunakan ${meta.formatLabel.split(", ")[0]}.`,
       }));
       return;
     }
@@ -688,7 +688,7 @@ export function DaftarSPMBSection({
                       SD Swasta My Dolphin Christian School
                     </p>
                     <p className="text-xs text-slate-500">
-                      Bukti Pendaftaran Online SPMB • Tahun Ajaran 2026/2027
+                      Bukti Pendaftaran Online SPMB, Tahun Ajaran 2026/2027
                     </p>
                   </div>
                 </div>
@@ -1865,7 +1865,7 @@ export function DaftarSPMBSection({
                                         {fileItem.name}
                                       </p>
                                       <p className="mt-0.5 text-[11px] font-medium text-emerald-700 tabular-nums">
-                                        {formatFileSize(fileItem.size)} • Siap
+                                        {formatFileSize(fileItem.size)}, Siap
                                         diunggah
                                       </p>
                                     </div>
@@ -1995,7 +1995,7 @@ export function DaftarSPMBSection({
                                 Jenis Kelamin / Agama
                               </dt>
                               <dd className="font-semibold text-slate-800">
-                                {formData.jenisKelamin} • {formData.agama}
+                                {formData.jenisKelamin}, {formData.agama}
                               </dd>
                             </div>
                             <div>

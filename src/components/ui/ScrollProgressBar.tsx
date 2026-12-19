@@ -16,7 +16,9 @@ export function ScrollProgressBar() {
       const docEl = document.documentElement;
       const maxScroll = docEl.scrollHeight - window.innerHeight;
       const progress =
-        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        maxScroll > 0
+          ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+          : 0;
 
       bar.style.transform = `scaleX(${progress})`;
     };
@@ -42,12 +44,12 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-[60] h-[3px] pointer-events-none bg-transparent"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[2.5px] bg-transparent"
     >
       <div
         ref={barRef}
         style={{ transform: "scaleX(0)" }}
-        className="h-full w-full origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 will-change-transform"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#14275E] via-[#1C367E] to-[#27489E] will-change-transform"
       />
     </div>
   );

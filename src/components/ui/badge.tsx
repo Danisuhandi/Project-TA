@@ -8,13 +8,14 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-transparent bg-zinc-900 text-white",
+        default:
+          "border-transparent bg-gradient-to-b from-[#1B347A] to-[#14265E] text-white",
         secondary:
-          "border-zinc-200/80 bg-zinc-100 text-zinc-700",
+          "border-slate-200/80 bg-slate-100 text-slate-700",
         subtle:
-          "border-zinc-200/80 bg-white text-zinc-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)]",
+          "border-blue-200/75 bg-gradient-to-b from-[#F5F8FF] to-[#EDF3FF] text-[#162B66] shadow-[0_1px_2px_rgba(16,31,77,0.04)]",
         accent:
-          "border-indigo-200/80 bg-indigo-50/80 text-indigo-800",
+          "border-blue-200/80 bg-blue-50/90 text-[#152963]",
         success:
           "border-emerald-200/80 bg-emerald-50 text-emerald-700",
         warning:
@@ -22,10 +23,10 @@ const badgeVariants = cva(
         destructive:
           "border-rose-200/80 bg-rose-50 text-rose-700",
         outline:
-          "border-zinc-200 bg-transparent text-zinc-700",
+          "border-slate-200 bg-transparent text-slate-700",
         ghost:
-          "border-transparent bg-transparent text-zinc-600 hover:bg-zinc-100",
-        link: "border-transparent text-zinc-900 underline-offset-4 hover:underline",
+          "border-transparent bg-transparent text-slate-600 hover:bg-slate-100",
+        link: "border-transparent text-[#162B66] underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {

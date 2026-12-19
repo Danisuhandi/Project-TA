@@ -187,7 +187,7 @@ const DEMO_REGISTRATIONS: NormalizedRegistration[] = [
       },
     ],
     committeeNote:
-      "Mohon kirimkan ulang foto/scan Akta Kelahiran yang lebih jelas ke WhatsApp Sekretariat (0812-7249-733 — Ms. Dea) dengan menyertakan nomor registrasi SPMB-2026-00102.",
+      "Mohon kirimkan ulang foto/scan Akta Kelahiran yang lebih jelas ke WhatsApp Sekretariat (0812-7249-733, Ms. Dea) dengan menyertakan nomor registrasi SPMB-2026-00102.",
   },
   {
     registrationNumber: "SPMB-2026-00103",
@@ -233,7 +233,7 @@ const DEMO_REGISTRATIONS: NormalizedRegistration[] = [
       },
     ],
     committeeNote:
-      "Formulir dan berkas Anda telah masuk dalam antrean verifikasi panitia SPMB. Proses pemeriksaan maksimal 1–2 hari kerja.",
+      "Formulir dan berkas Anda telah masuk dalam antrean verifikasi panitia SPMB. Proses pemeriksaan maksimal 1 sampai 2 hari kerja.",
   },
 ];
 
@@ -342,7 +342,7 @@ function normalizeLocalRecord(
     entryDate: status === "Diterima" ? "13 Juli 2026" : "Menunggu verifikasi",
     documents,
     committeeNote:
-      "Formulir dan berkas Anda telah masuk dalam antrean verifikasi panitia SPMB. Proses pemeriksaan maksimal 1–2 hari kerja.",
+      "Formulir dan berkas Anda telah masuk dalam antrean verifikasi panitia SPMB. Proses pemeriksaan maksimal 1 sampai 2 hari kerja.",
     isLocalSubmission: true,
   };
 }
@@ -583,7 +583,7 @@ export function CekStatusSection({
         step: "Tahap 4",
         title: "Daftar Ulang & NIS",
         caption: isAccepted
-          ? `Siap daftar ulang • NIS ${record.nis}`
+          ? `Siap daftar ulang (NIS ${record.nis})`
           : "Tersedia setelah diterima",
         state: isAccepted ? ("ready" as const) : ("pending" as const),
       },
@@ -622,7 +622,7 @@ export function CekStatusSection({
         </h2>
         <p className="mt-0.5 text-xs text-slate-600">
           Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota
-          Bandar Lampung • Telp/WA: 0812-7249-733
+          Bandar Lampung. Telp/WA: 0812-7249-733
         </p>
       </div>
 
@@ -809,7 +809,7 @@ export function CekStatusSection({
                           {result.jenisPendaftaran}
                         </strong>
                       </span>
-                      <span className="hidden text-slate-300 sm:inline">•</span>
+                      <span className="hidden text-slate-300 sm:inline">|</span>
                       <span>
                         Tanggal Daftar:{" "}
                         <strong className="font-semibold text-slate-700">
@@ -1038,7 +1038,7 @@ export function CekStatusSection({
                                 )}
                                 {doc.note ? (
                                   <span className="font-semibold text-rose-600">
-                                    • {doc.note}
+                                    ({doc.note})
                                   </span>
                                 ) : null}
                               </div>
@@ -1082,7 +1082,7 @@ export function CekStatusSection({
                         >
                           <MessageCircle className="h-4 w-4" strokeWidth={2} />
                           <span>
-                            Kirim Revisi via WhatsApp (0812-7249-733 — Ms. Dea)
+                            Kirim Revisi via WhatsApp (0812-7249-733, Ms. Dea)
                           </span>
                         </a>
                       </div>

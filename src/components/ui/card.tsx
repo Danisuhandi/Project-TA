@@ -3,17 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const cardVariants = cva(
-  "rounded-2xl border bg-white text-zinc-950 transition-all duration-200",
+  "rounded-2xl border bg-white text-zinc-950 transition-[transform,border-color] duration-200 ease-out",
   {
     variants: {
       variant: {
         default:
-          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(15,23,42,0.12)]",
+          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-16px_rgba(15,23,42,0.1)]",
         elevated:
-          "border-zinc-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_16px_40px_-20px_rgba(15,23,42,0.14)]",
+          "border-zinc-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_14px_32px_-20px_rgba(15,23,42,0.12)]",
         subtle: "border-zinc-200/75 bg-zinc-50/75 shadow-none",
         interactive:
-          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-16px_rgba(15,23,42,0.1)] hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_4px_12px_rgba(15,23,42,0.06),0_16px_32px_-16px_rgba(15,23,42,0.14)]",
+          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-16px_rgba(15,23,42,0.1)] hover:-translate-y-0.5 hover:border-[#1B347A]/30",
         dashed: "border-dashed border-zinc-300 bg-white shadow-none",
       },
     },
