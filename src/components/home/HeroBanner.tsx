@@ -45,8 +45,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       "Dana Masuk SD: Rp 2.600.000 (Termasuk Seragam, SPP 1 Bulan & Asuransi 24 Jam)",
       "SPP SD: Rp 270.000/bulan • Ekskul: Pencak Silat, Renang, Gitar & Mandarin",
     ],
-    primaryCta: { label: "Daftar SPMB Sekarang", href: "/daftar" },
-    secondaryCta: { label: "Alur & Persyaratan", href: "/alur-syarat" },
+    primaryCta: { label: "Daftar SPMB Sekarang", href: "/spmb?tab=daftar" },
+    secondaryCta: { label: "Alur & Persyaratan", href: "/spmb?tab=alur-syarat" },
   },
   {
     id: 2,
@@ -62,7 +62,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
       "Terakreditasi B • Panjang, Kota Bandar Lampung",
     ],
     primaryCta: { label: "Profil Sekolah", href: "/profil" },
-    secondaryCta: { label: "Cek Status Berkas", href: "/cek-status" },
+    secondaryCta: { label: "Cek Status Berkas", href: "/spmb?tab=cek-status" },
   },
 ];
 

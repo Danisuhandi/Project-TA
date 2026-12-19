@@ -8,9 +8,7 @@ import {
   BookOpen,
   Building2,
   Compass,
-  FileCheck2,
   Menu,
-  SearchCheck,
   UserPlus,
   Users,
   X,
@@ -21,9 +19,7 @@ const NAV_ITEMS = [
   { label: "Profil", href: "/profil", icon: Building2 },
   { label: "Akademik", href: "/akademik", icon: BookOpen },
   { label: "Kesiswaan", href: "/kesiswaan", icon: Users },
-  { label: "Alur & Syarat", href: "/alur-syarat", icon: FileCheck2 },
-  { label: "Daftar SPMB", href: "/daftar", icon: UserPlus },
-  { label: "Cek Status", href: "/cek-status", icon: SearchCheck },
+  { label: "SPMB", href: "/spmb", icon: UserPlus },
 ] as const;
 
 export function Navbar() {
@@ -51,6 +47,9 @@ export function Navbar() {
     }
     if (href.startsWith("/#")) {
       return pathname === "/" && activeHash === href;
+    }
+    if (href === "/spmb") {
+      return pathname?.startsWith("/spmb") ?? false;
     }
     return pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
   };

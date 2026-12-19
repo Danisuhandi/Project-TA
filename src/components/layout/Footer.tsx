@@ -11,9 +11,21 @@ import {
 } from "lucide-react";
 
 const PORTAL_LINKS = [
-  { id: "portal-alur-syarat", label: "Alur & Syarat SPMB", href: "/alur-syarat" },
-  { id: "portal-daftar", label: "Pendaftaran Wali Murid", href: "/daftar" },
-  { id: "portal-cek-status", label: "Cek Status Berkas", href: "/cek-status" },
+  {
+    id: "portal-alur-syarat",
+    label: "Alur & Syarat SPMB",
+    href: "/spmb?tab=alur-syarat",
+  },
+  {
+    id: "portal-daftar",
+    label: "Pendaftaran Wali Murid",
+    href: "/spmb?tab=daftar",
+  },
+  {
+    id: "portal-cek-status",
+    label: "Cek Status Berkas",
+    href: "/spmb?tab=cek-status",
+  },
 ] as const;
 
 const SERVICE_LINKS = [

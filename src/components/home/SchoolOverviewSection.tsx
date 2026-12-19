@@ -47,7 +47,7 @@ export function SchoolOverviewSection() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <Link
-              href="/daftar"
+              href="/spmb?tab=daftar"
               className="inline-flex items-center gap-2 rounded-lg bg-[#1B3180] px-5 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#14235C] sm:text-sm"
             >
               <span>Daftar SPMB Sekarang</span>
@@ -55,7 +55,7 @@ export function SchoolOverviewSection() {
             </Link>
 
             <Link
-              href="/cek-status"
+              href="/spmb?tab=cek-status"
               className="inline-flex items-center gap-2 rounded-lg border border-slate-200/90 bg-white px-5 py-3 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-slate-50 sm:text-sm"
             >
               <Search
