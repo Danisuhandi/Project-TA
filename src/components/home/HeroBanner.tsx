@@ -12,7 +12,6 @@ import {
   Maximize2,
   Phone,
   X,
-  ZoomIn,
 } from "lucide-react";
 
 interface HeroSlide {
@@ -217,22 +216,13 @@ export function HeroBanner() {
               >
                 <span>{currentSlide.secondaryCta.label}</span>
               </Link>
-
-              <button
-                type="button"
-                onClick={() => setLightboxImage(currentSlide)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300/30 bg-sky-400/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-sky-200 hover:bg-sky-400/20 transition-all cursor-pointer"
-              >
-                <ZoomIn className="w-4 h-4" strokeWidth={1.75} />
-                <span>Lihat Poster Penuh</span>
-              </button>
             </div>
           </div>
         </div>
 
-        {/* Bar Info Bawah & Indikator Slide */}
-        <div className="relative z-10 bg-[#091233] border-t border-white/10 px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-blue-100/85">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        {/* Bar Info Bawah */}
+        <div className="relative z-10 bg-[#091233] border-t border-white/10 px-5 sm:px-8 py-3 text-xs text-blue-100/85">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-1.5">
             <a
               href="https://www.instagram.com/mydolphinchristianschool_"
               target="_blank"
@@ -264,39 +254,6 @@ export function HeroBanner() {
               <MapPin className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.75} />
               <span>Bandar Lampung, Lampung</span>
             </span>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="tablist"
-            aria-label="Pilih slide banner"
-          >
-            {HERO_SLIDES.map((slide, index) => {
-              const isActive = activeSlide === index;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveSlide(index)}
-                  className={
-                    isActive
-                      ? "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#091233] transition-all cursor-pointer"
-                      : "inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-blue-100/80 hover:bg-white/20 hover:text-white transition-all cursor-pointer"
-                  }
-                >
-                  <span
-                    className={
-                      isActive
-                        ? "h-1.5 w-1.5 rounded-full bg-[#13286E]"
-                        : "h-1.5 w-1.5 rounded-full bg-white/40"
-                    }
-                  />
-                  <span>{`Slide ${index + 1}`}</span>
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>
