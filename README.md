@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SPMB SD Swasta My Dolphin Christian School (Monorepo)
 
-## Getting Started
+Monorepo full-stack untuk portal SPMB SD Swasta My Dolphin Christian School dengan arsitektur frontend & backend terpisah, siap dideploy ke **Vercel** dan terhubung ke **Neon** (Lakebase Postgres + Neon Object Storage).
 
-First, run the development server:
+## Struktur Monorepo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+├── apps/
+│   ├── web/              # Frontend Next.js 16 (Vercel Root Directory: apps/web)
+│   └── api/              # Backend terpisah Hono (Vercel Root Directory: apps/api)
+├── packages/
+│   ├── db/               # Prisma 7 + Neon Postgres (@vercel/functions attachDatabasePool)
+│   ├── storage/          # Neon Object Storage (files-sdk/neon, bucket: uploads)
+│   └── shared/           # Schema Zod, tipe domain SPMB & aturan upload bersama
+├── neon.ts               # Neon IaC config (Postgres + Object Storage)
+└── package.json          # npm workspaces root
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Menjalankan Secara Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependensi monorepo dan generate Prisma client:
+   ```bash
+   npm install
+   npm run db:generate
+   ```
+2. Pastikan env Neon tersedia di `.env.local` (via `neon deploy` atau `neon env pull`), lalu sinkronisasi & seed database:
+   ```bash
+   npm run db:push
+   npm run db:seed
+   ```
+3. Jalankan backend dan frontend di dua terminal:
+   ```bash
+   npm run dev:api   # http://127.0.0.1:4000
+   npm run dev:web   # http://localhost:3000
+   ```
+4. Build seluruh monorepo:
+   ```bash
+   npm run build
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy ke Vercel (2 Project dari 1 Monorepo)
 
-## Learn More
+Buat 2 project di Vercel yang terhubung ke repository yang sama:
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Backend API (`apps/api`)
+- **Root Directory**: `apps/api`
+- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/api/vercel.json`)
+- **Build Command**: `npm run db:generate --prefix ../.. && npm run build`
+- **Environment Variables**:
+  - `DATABASE_URL` (Neon pooled URL)
+  - `DATABASE_URL_UNPOOLED` (Neon direct URL)
+  - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`
+  - `CORS_ORIGIN` (URL production frontend Vercel, contoh: `https://spmb-mydolphin.vercel.app`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Frontend Web (`apps/web`)
+- **Root Directory**: `apps/web`
+- **Framework Preset**: Next.js
+- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/web/vercel.json`)
+- **Build Command**: `npm run build`
+- **Environment Variables**:
+  - `API_BASE_URL` (URL production backend Vercel, contoh: `https://spmb-mydolphin-api.vercel.app`)
+  - `AUTH_SECRET` (secret acak 32+ byte untuk NextAuth v5)

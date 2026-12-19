@@ -1,0 +1,260 @@
+import { randomInt } from "node:crypto";
+import { Hono } from "hono";
+import { prisma, type DocumentKey } from "@spmb/db";
+import {
+  registrationPayloadSchema,
+  UPLOAD_FIELD_KEYS,
+  UPLOAD_FIELD_RULES,
+  uploadedObjectRefSchema,
+  validateUploadFile,
+  type UploadedObjectRef,
+  type UploadFieldKey,
+} from "@spmb/shared";
+import { spmbFileExists, uploadSpmbFile } from "@spmb/storage";
+import { serializeRegistrationWithSignedUrls } from "../lib/registration-serializer";
+
+export const registrationRoutes = new Hono();
+
+async function generateUniqueRegistrationNumber(): Promise<string> {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const candidate = `SPMB-2026-${randomInt(10000, 99999)}`;
+    const existing = await prisma.registration.findUnique({
+      where: { registrationNumber: candidate },
+      select: { id: true },
+    });
+    if (!existing) return candidate;
+  }
+  return `SPMB-2026-${Date.now().toString().slice(-6)}`;
+}
+
+registrationRoutes.get("/stats", async (c) => {
+  try {
+    const totalRegistrations = await prisma.registration.count();
+    return c.json({ totalRegistrations });
+  } catch (error) {
+    console.error("Failed to load registration stats:", error);
+    return c.json({ error: "Gagal mengambil statistik pendaftaran." }, 500);
+  }
+});
+
+registrationRoutes.get("/", async (c) => {
+  try {
+    const rawQuery = c.req.query("q")?.trim() ?? "";
+    if (!rawQuery) {
+      return c.json({ error: "Parameter pencarian q wajib diisi." }, 400);
+    }
+
+    const exact = await prisma.registration.findFirst({
+      where: {
+        registrationNumber: { equals: rawQuery, mode: "insensitive" },
+      },
+      include: { documents: true },
+    });
+
+    if (exact) {
+      return c.json({
+        registration: await serializeRegistrationWithSignedUrls(exact),
+      });
+    }
+
+    const digitsOnly = rawQuery.replace(/\D/g, "");
+    const orFilters: Array<Record<string, unknown>> = [
+      { registrationNumber: { contains: rawQuery, mode: "insensitive" } },
+      { namaLengkap: { contains: rawQuery, mode: "insensitive" } },
+    ];
+    if (digitsOnly.length >= 4) {
+      orFilters.push({ noHpWhatsapp: { contains: digitsOnly } });
+    }
+
+    const matched = await prisma.registration.findFirst({
+      where: { OR: orFilters },
+      include: { documents: true },
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (!matched) {
+      return c.json({ registration: null }, 404);
+    }
+
+    return c.json({
+      registration: await serializeRegistrationWithSignedUrls(matched),
+    });
+  } catch (error) {
+    console.error("Failed to query SPMB registrations:", error);
+    return c.json(
+      { error: "Gagal mengambil data pendaftaran dari database." },
+      500
+    );
+  }
+});
+
+registrationRoutes.post("/", async (c) => {
+  try {
+    const contentTypeHeader = c.req.header("content-type") ?? "";
+    let rawPayload: unknown;
+    const filesToUpload: Partial<Record<UploadFieldKey, File>> = {};
+    let preUploadedObjects: Partial<Record<UploadFieldKey, UploadedObjectRef>> =
+      {};
+
+    if (contentTypeHeader.includes("multipart/form-data")) {
+      const formData = await c.req.formData();
+      const payloadEntry = formData.get("payload");
+      if (typeof payloadEntry !== "string") {
+        return c.json({ error: "Data formulir (payload) tidak ditemukan." }, 400);
+      }
+
+      try {
+        rawPayload = JSON.parse(payloadEntry);
+      } catch {
+        return c.json({ error: "Format JSON formulir tidak valid." }, 400);
+      }
+
+      const uploadedMetaEntry = formData.get("uploadedObjects");
+      if (typeof uploadedMetaEntry === "string" && uploadedMetaEntry.trim()) {
+        try {
+          preUploadedObjects = JSON.parse(uploadedMetaEntry);
+        } catch {
+          return c.json({ error: "Format metadata berkas tidak valid." }, 400);
+        }
+      }
+
+      for (const key of UPLOAD_FIELD_KEYS) {
+        const entry = formData.get(key);
+        if (entry instanceof File && entry.size > 0) {
+          filesToUpload[key] = entry;
+        }
+      }
+    } else {
+      const body = (await c.req.json()) as {
+        payload?: unknown;
+        uploadedObjects?: typeof preUploadedObjects;
+      };
+      rawPayload = body.payload ?? body;
+      preUploadedObjects = body.uploadedObjects ?? {};
+    }
+
+    const parsed = registrationPayloadSchema.safeParse(rawPayload);
+    if (!parsed.success) {
+      return c.json(
+        {
+          error: parsed.error.issues[0]?.message ?? "Data formulir tidak lengkap.",
+          issues: parsed.error.issues,
+        },
+        400
+      );
+    }
+
+    for (const key of UPLOAD_FIELD_KEYS) {
+      const rule = UPLOAD_FIELD_RULES[key];
+      const file = filesToUpload[key];
+      const existingRef = preUploadedObjects[key];
+
+      if (file) {
+        const err = validateUploadFile(key, { type: file.type, size: file.size });
+        if (err) return c.json({ error: err }, 400);
+      } else if (existingRef) {
+        const refCheck = uploadedObjectRefSchema.safeParse(existingRef);
+        if (!refCheck.success) {
+          return c.json({ error: `Metadata berkas ${rule.label} tidak valid.` }, 400);
+        }
+      } else if (rule.required) {
+        return c.json({ error: `${rule.label} wajib diunggah.` }, 400);
+      }
+    }
+
+    const documentCreates: Array<{
+      docKey: DocumentKey;
+      objectKey: string;
+      fileName: string;
+      contentType: string;
+      fileSize: number;
+    }> = [];
+
+    for (const key of UPLOAD_FIELD_KEYS) {
+      const rule = UPLOAD_FIELD_RULES[key];
+      const file = filesToUpload[key];
+      const existingRef = preUploadedObjects[key];
+
+      if (file) {
+        const buffer = Buffer.from(await file.arrayBuffer());
+        const uploaded = await uploadSpmbFile({
+          fieldKey: key,
+          fileName: file.name,
+          contentType: file.type,
+          body: buffer,
+        });
+        documentCreates.push({
+          docKey: rule.prismaKey,
+          objectKey: uploaded.objectKey,
+          fileName: uploaded.fileName,
+          contentType: uploaded.contentType,
+          fileSize: uploaded.fileSize,
+        });
+      } else if (existingRef) {
+        const exists = await spmbFileExists(existingRef.objectKey);
+        if (!exists) {
+          return c.json(
+            { error: `Berkas ${rule.label} tidak ditemukan di penyimpanan.` },
+            400
+          );
+        }
+        documentCreates.push({
+          docKey: rule.prismaKey,
+          objectKey: existingRef.objectKey,
+          fileName: existingRef.fileName,
+          contentType: existingRef.contentType,
+          fileSize: existingRef.fileSize,
+        });
+      }
+    }
+
+    const registrationNumber = await generateUniqueRegistrationNumber();
+    const data = parsed.data;
+
+    const created = await prisma.registration.create({
+      data: {
+        registrationNumber,
+        jenisPendaftaran: data.jenisPendaftaran,
+        namaLengkap: data.namaLengkap,
+        namaPanggilan: data.namaPanggilan,
+        jenisKelamin: data.jenisKelamin,
+        tempatLahir: data.tempatLahir,
+        tanggalLahir: data.tanggalLahir,
+        golonganDarah: data.golonganDarah || "Belum Diketahui",
+        agama: data.agama,
+        alamatSiswa: data.alamatSiswa,
+        teleponSiswa: data.teleponSiswa || null,
+        sekolahAsal: data.sekolahAsal,
+        alamatSekolahAsal: data.alamatSekolahAsal,
+        programMinat: data.programMinat,
+        namaAyah: data.namaAyah,
+        tempatLahirAyah: data.tempatLahirAyah || null,
+        tanggalLahirAyah: data.tanggalLahirAyah || null,
+        pendidikanAyah: data.pendidikanAyah || null,
+        pekerjaanAyah: data.pekerjaanAyah,
+        kantorAyah: data.kantorAyah || null,
+        namaIbu: data.namaIbu,
+        tempatLahirIbu: data.tempatLahirIbu || null,
+        tanggalLahirIbu: data.tanggalLahirIbu || null,
+        pendidikanIbu: data.pendidikanIbu || null,
+        pekerjaanIbu: data.pekerjaanIbu,
+        kantorIbu: data.kantorIbu || null,
+        alamatOrangTua: data.alamatOrangTua,
+        noHpWhatsapp: data.noHpWhatsapp,
+        teleponRumah: data.teleponRumah || null,
+        emailOrangTua: data.emailOrangTua || null,
+        documents: { create: documentCreates },
+      },
+      include: { documents: true },
+    });
+
+    const serialized = await serializeRegistrationWithSignedUrls(created);
+    return c.json({ registration: serialized }, 201);
+  } catch (error) {
+    console.error("Failed to submit SPMB registration:", error);
+    return c.json(
+      { error: "Terjadi kesalahan saat menyimpan pendaftaran SPMB." },
+      500
+    );
+  }
+});

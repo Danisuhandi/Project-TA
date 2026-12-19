@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  KEPALA_SEKOLAH
+}
+
+enum RegistrationStatus {
+  MENUNGGU_VERIFIKASI
+  PERLU_REVISI_BERKAS
+  DITERIMA
+}
+
+enum DocumentKey {
+  PAS_FOTO
+  FOTO_POST_CARD
+  AKTA_KELAHIRAN
+  KARTU_KELUARGA
+  KTP_ORANG_TUA
+}
+
+enum DocumentVerificationStatus {
+  MENUNGGU_CEK_ADMIN
+  TERVERIFIKASI
+  PERLU_DIUNGGAH_ULANG
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Registration {
+  id                 String                 @id @default(cuid())
+  registrationNumber String                 @unique
+  status             RegistrationStatus     @default(MENUNGGU_VERIFIKASI)
+  jenisPendaftaran   String
+  namaLengkap        String
+  namaPanggilan      String
+  jenisKelamin       String
+  tempatLahir        String
+  tanggalLahir       String
+  golonganDarah      String                 @default("Belum Diketahui")
+  agama              String
+  alamatSiswa        String
+  teleponSiswa       String?
+  sekolahAsal        String
+  alamatSekolahAsal  String
+  programMinat       String[]               @default([])
+
+  namaAyah           String
+  tempatLahirAyah    String?
+  tanggalLahirAyah   String?
+  pendidikanAyah     String?
+  pekerjaanAyah      String
+  kantorAyah         String?
+
+  namaIbu            String
+  tempatLahirIbu     String?
+  tanggalLahirIbu    String?
+  pendidikanIbu      String?
+  pekerjaanIbu       String
+  kantorIbu          String?
+
+  alamatOrangTua     String
+  noHpWhatsapp       String
+  teleponRumah       String?
+  emailOrangTua      String?
+
+  nis                String?
+  entryDate          String?
+  committeeNote      String                 @default("Formulir dan berkas Anda telah masuk dalam antrean verifikasi panitia SPMB. Proses pemeriksaan maksimal 1 sampai 2 hari kerja.")
+
+  documents          RegistrationDocument[]
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  @@index([namaLengkap])
+  @@index([noHpWhatsapp])
+}
+
+model RegistrationDocument {
+  id             String                     @id @default(cuid())
+  registrationId String
+  registration   Registration               @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  docKey         DocumentKey
+  objectKey      String
+  fileName       String
+  contentType    String
+  fileSize       Int
+  status         DocumentVerificationStatus @default(MENUNGGU_CEK_ADMIN)
+  note           String?
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+
+  @@unique([registrationId, docKey])
+}

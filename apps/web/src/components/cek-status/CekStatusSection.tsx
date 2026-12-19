@@ -1,0 +1,234 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SearchCheck } from "lucide-react";
+import type { SerializedRegistration, SpmbTabKey } from "@spmb/shared";
+import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
+import {
+  DEMO_REGISTRATIONS,
+  STORAGE_KEY,
+} from "./data/demo-registrations";
+import {
+  normalizeLocalRecord,
+  type RawLocalRegistration,
+} from "./cek-status-utils";
+import { StatusDetailsGrid } from "./StatusDetailsGrid";
+import { StatusGuideGrid } from "./StatusGuideGrid";
+import { StatusNotFoundCard } from "./StatusNotFoundCard";
+import { StatusSearchCard } from "./StatusSearchCard";
+import { StatusSummaryCard } from "./StatusSummaryCard";
+
+interface CekStatusSectionProps {
+  embedded?: boolean;
+  onSwitchTab?: (tab: SpmbTabKey) => void;
+}
+
+export function CekStatusSection({
+  embedded = false,
+  onSwitchTab,
+}: CekStatusSectionProps) {
+  const [localRecords, setLocalRecords] = useState<SerializedRegistration[]>(
+    []
+  );
+  const [query, setQuery] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [lastSearchedQuery, setLastSearchedQuery] = useState("");
+  const [result, setResult] = useState<SerializedRegistration | null>(null);
+  const [copiedRegNo, setCopiedRegNo] = useState(false);
+
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return;
+
+      const normalized = parsed
+        .map((entry) =>
+          entry && typeof entry === "object"
+            ? normalizeLocalRecord(entry as RawLocalRegistration)
+            : null
+        )
+        .filter((entry): entry is SerializedRegistration => entry !== null);
+
+      const rafId = window.requestAnimationFrame(() => {
+        setLocalRecords(normalized);
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  const allRecords: SerializedRegistration[] = [
+    ...localRecords,
+    ...DEMO_REGISTRATIONS.filter(
+      (demo) =>
+        !localRecords.some(
+          (localItem) =>
+            localItem.registrationNumber.toLowerCase() ===
+            demo.registrationNumber.toLowerCase()
+        )
+    ),
+  ];
+
+  const executeSearch = async (rawTerm: string) => {
+    const trimmed = rawTerm.trim();
+    if (!trimmed) {
+      setHasSearched(false);
+      setResult(null);
+      setLastSearchedQuery("");
+      return;
+    }
+
+    setIsSearching(true);
+    setCopiedRegNo(false);
+
+    let matched: SerializedRegistration | null = null;
+
+    try {
+      const response = await fetch(
+        `/api/registrations?q=${encodeURIComponent(trimmed)}`
+      );
+      if (response.ok) {
+        const data = (await response.json()) as {
+          registration?: SerializedRegistration | null;
+        };
+        if (data.registration) matched = data.registration;
+      }
+    } catch {
+      // Fallback to local/demo records
+    }
+
+    if (!matched) {
+      const lowerTerm = trimmed.toLowerCase();
+      const digitsTerm = trimmed.replace(/\D/g, "");
+
+      matched =
+        allRecords.find(
+          (rec) => rec.registrationNumber.toLowerCase() === lowerTerm
+        ) ??
+        allRecords.find((rec) => {
+          if (rec.registrationNumber.toLowerCase().includes(lowerTerm)) return true;
+          if (rec.namaLengkap.toLowerCase().includes(lowerTerm)) return true;
+          if (digitsTerm.length >= 4) {
+            const recDigits = rec.whatsapp.replace(/\D/g, "");
+            if (recDigits && recDigits.includes(digitsTerm)) return true;
+          }
+          return false;
+        }) ??
+        null;
+    }
+
+    setLastSearchedQuery(trimmed);
+    setResult(matched);
+    setHasSearched(true);
+    setIsSearching(false);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void executeSearch(query);
+  };
+
+  const handleQuickPick = (regNo: string) => {
+    setQuery(regNo);
+    void executeSearch(regNo);
+  };
+
+  const handleClearSearch = () => {
+    setQuery("");
+    setHasSearched(false);
+    setResult(null);
+    setLastSearchedQuery("");
+    setCopiedRegNo(false);
+    searchInputRef.current?.focus();
+  };
+
+  const handleCopyRegNo = async (regNo: string) => {
+    try {
+      await navigator.clipboard.writeText(regNo);
+      setCopiedRegNo(true);
+      window.setTimeout(() => setCopiedRegNo(false), 2000);
+    } catch {
+      setCopiedRegNo(false);
+    }
+  };
+
+  const content = (
+    <>
+      {!embedded ? (
+        <div className="print:hidden">
+          <PageSectionHeader
+            badgeLabel="Pelacakan SPMB Online"
+            badgeIcon={SearchCheck}
+            title="Cek Status Pendaftaran & Berkas"
+            subtitle="Masukkan Nomor Registrasi SPMB, Nama Lengkap calon siswa, atau Nomor WhatsApp orang tua untuk memantau hasil verifikasi panitia sekolah."
+          />
+        </div>
+      ) : null}
+
+      <div className="mb-6 hidden border-b-2 border-[#1A235C] pb-4 print:block">
+        <p className="text-xs font-bold tracking-wider text-[#1A235C] uppercase">
+          Bukti Pelacakan Status SPMB Online
+        </p>
+        <h2 className="mt-1 text-xl font-extrabold text-slate-900">
+          SD SWASTA MY DOLPHIN CHRISTIAN SCHOOL
+        </h2>
+        <p className="mt-0.5 text-xs text-slate-600">
+          Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota
+          Bandar Lampung. Telp/WA: 0812-7249-733
+        </p>
+      </div>
+
+      <StatusSearchCard
+        embedded={embedded}
+        query={query}
+        isSearching={isSearching}
+        hasSearched={hasSearched}
+        activeRegNo={result?.registrationNumber}
+        latestLocalRecord={localRecords[0] ?? null}
+        searchInputRef={searchInputRef}
+        onQueryChange={setQuery}
+        onSubmit={handleSubmit}
+        onQuickPick={handleQuickPick}
+        onClear={handleClearSearch}
+      />
+
+      {!hasSearched ? <StatusGuideGrid /> : null}
+
+      {hasSearched && result ? (
+        <div key={result.registrationNumber} className="mt-6 space-y-5">
+          <StatusSummaryCard
+            result={result}
+            copiedRegNo={copiedRegNo}
+            onCopyRegNo={handleCopyRegNo}
+            onPrint={() => window.print()}
+          />
+          <StatusDetailsGrid result={result} />
+        </div>
+      ) : null}
+
+      {hasSearched && !result ? (
+        <StatusNotFoundCard
+          lastSearchedQuery={lastSearchedQuery}
+          onClearSearch={handleClearSearch}
+          onSwitchTab={onSwitchTab}
+        />
+      ) : null}
+    </>
+  );
+
+  if (embedded) return <div>{content}</div>;
+
+  return (
+    <section className="overflow-x-clip bg-[#F8FAFC]">
+      <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        {content}
+      </div>
+    </section>
+  );
+}

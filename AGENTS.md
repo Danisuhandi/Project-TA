@@ -1,9 +1,45 @@
-<!-- BEGIN:nextjs-agent-rules -->
+---
+description: Aturan batas perubahan Frontend vs Backend, penggunaan skill relevan untuk backend, alur kerja monorepo, dan standar kode SPMB SD My Dolphin Christian School.
+---
 
-## This is NOT the Next.js you know
+# Workspace Rules — SPMB SD My Dolphin Christian School (Monorepo)
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+Aturan ini wajib dipatuhi pada setiap sesi pengembangan di proyek monorepo `spmb-my-dolphin-monorepo`.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## 1. Batas Ketat Frontend (UI/FE) vs Backend (BE)
 
-<!-- END:nextjs-agent-rules -->
+- **Perubahan UI / Frontend HANYA boleh menyentuh `apps/web/`**:
+  - Jika permintaan berkaitan dengan tampilan, layout, warna, tipografi, animasi, responsivitas, komponen UI, konten statis, atau aset gambar, batasi seluruh perubahan hanya di dalam `apps/web/` (`src/components/`, `src/app/(public)/`, `src/app/globals.css`, `public/images/`, `src/lib/media-assets.ts`).
+  - **DILARANG** mengubah `apps/api/**`, `packages/db/**`, `packages/storage/**`, `packages/shared/**`, `apps/web/src/app/api/**`, `apps/web/src/lib/proxy-api.ts`, `neon.ts`, maupun `.env.local` saat mengerjakan tugas UI/FE atau perubahan minor.
+  - **DILARANG** menjalankan perintah yang mengubah state database/infrastruktur (`db:push`, `db:seed`, `neon deploy`, atau migrasi Prisma) untuk pekerjaan UI/FE.
+
+## 2. Aturan Perubahan Backend & Kewajiban Menggunakan Skill
+
+- **Jangan ubah backend kecuali benar-benar diperlukan**:
+  - Perubahan minor, perbaikan tampilan, atau penyesuaian copy/UX **tidak boleh** memodifikasi backend.
+  - Backend hanya boleh disentuh bila ada kebutuhan fungsional nyata (bug backend, perubahan kontrak API, penambahan field/tabel database, atau perubahan storage/auth).
+  - Bila permintaan terlihat minor tetapi berpotensi menyentuh backend, konfirmasi dulu atau cari solusi murni di sisi frontend sebelum menyentuh backend.
+- **Wajib membaca & mengikuti Skill yang relevan sebelum mengubah backend**:
+  - Database / Prisma / SQL / Postgres → wajib baca skill `neon-postgres`.
+  - Upload berkas / bucket storage → wajib baca skill `neon-object-storage`.
+  - Autentikasi / fungsi serverless / layanan Neon lain → wajib baca skill `neon-auth`, `neon-functions`, atau `neon`.
+  - Pastikan tidak memecah kontrak API yang dikonsumsi `apps/web` (`@spmb/shared`).
+
+## 3. Alur Kerja (*Flow*) Monorepo yang Efisien
+
+- **Struktur Monorepo (`npm workspaces`)**:
+  - `apps/web` (`@spmb/web`): Frontend Next.js 16 + Tailwind CSS v4.
+  - `apps/api` (`@spmb/api`): Backend Hono API terpisah.
+  - `packages/db` (`@spmb/db`): Prisma 7 + Neon Postgres (`pg` pool).
+  - `packages/storage` (`@spmb/storage`): Neon Object Storage (`files-sdk`).
+  - `packages/shared` (`@spmb/shared`): Skema Zod & tipe bersama FE/BE.
+- **Verifikasi sesuai cakupan perubahan**:
+  - **Perubahan UI/FE saja**: cukup jalankan `npm run lint` dan `npm run build:web` (jangan sentuh/rebuild backend atau database yang tidak berubah).
+  - **Perubahan Backend / Shared / DB**: jalankan `npm run lint` dan `npm run build` (full monorepo) serta uji endpoint yang berubah.
+
+## 4. Standar Kualitas Kode & Aset
+
+- **Modularitas**: Jaga setiap komponen/file tetap di bawah 200–300 baris; pecah menjadi komponen fragmen bila mulai membesar.
+- **Hindari Duplikasi**: Selalu impor ulang komponen bersama di `apps/web/src/components/shared/` dan `apps/web/src/components/ui/`.
+- **Aset Gambar**: Gunakan penamaan `kebab-case` terstruktur di `apps/web/public/images/`, daftarkan di `apps/web/src/lib/media-assets.ts`, dan perbarui `apps/web/public/images/README.md`.
+- **Responsif**: Pastikan setiap perubahan UI rapi di *desktop*, *tablet*, dan *mobile* tanpa *horizontal overflow*.
