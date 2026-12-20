@@ -19,6 +19,7 @@ out/
 # production
 build/
 dist/
+apps/backend/api/index.mjs
 
 # misc
 .DS_Store
