@@ -23,7 +23,7 @@ export function SectionHeading({
       }`}
     >
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A235C] text-white shadow-xs">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#003696] text-white shadow-xs">
           <Icon className="h-4 w-4" strokeWidth={1.75} />
         </span>
         <div>

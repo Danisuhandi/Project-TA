@@ -23,12 +23,12 @@ function IdentityDetailRow({ item }: { item: SchoolIdentityItem }) {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-bold text-[#1A235C] hover:underline sm:text-[13px]"
+            className="text-xs font-bold text-[#003696] hover:underline sm:text-[13px]"
           >
             {item.value}
           </a>
         ) : item.isMono ? (
-          <span className="font-mono text-xs font-bold text-[#1A235C] sm:text-[13px]">
+          <span className="font-mono text-xs font-bold text-[#003696] sm:text-[13px]">
             {item.value}
           </span>
         ) : (
@@ -58,7 +58,7 @@ export function IdentitasTab() {
           </div>
 
           <div>
-            <span className="inline-flex rounded-md bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#1A235C] uppercase">
+            <span className="inline-flex rounded-md bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#003696] uppercase">
               TERAKREDITASI B
             </span>
             <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">

@@ -15,7 +15,7 @@ export function TataTertibTab() {
             className="h-full"
           >
             <div className="flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white p-6 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm">
-              <span className="inline-flex w-fit rounded-md bg-blue-50 px-3 py-1 text-xs font-bold text-[#1A235C]">
+              <span className="inline-flex w-fit rounded-md bg-blue-50 px-3 py-1 text-xs font-bold text-[#003696]">
                 {group.badge}
               </span>
 

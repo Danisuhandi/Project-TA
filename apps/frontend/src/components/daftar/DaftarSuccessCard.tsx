@@ -65,7 +65,7 @@ export function DaftarSuccessCard({
             <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
               Nomor Registrasi Resmi
             </p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tracking-wider text-[#1A235C] tabular-nums sm:text-3xl">
+            <p className="mt-1 font-mono text-2xl font-extrabold tracking-wider text-[#003696] tabular-nums sm:text-3xl">
               {submittedRecord.registrationNumber}
             </p>
           </div>
@@ -73,7 +73,7 @@ export function DaftarSuccessCard({
           <button
             type="button"
             onClick={onCopyRegNumber}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#13204F] sm:w-auto sm:text-sm print:hidden"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#003696] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#13204F] sm:w-auto sm:text-sm print:hidden"
           >
             {copiedRegNumber ? (
               <>
@@ -90,14 +90,14 @@ export function DaftarSuccessCard({
         </div>
 
         <div className="mt-6 rounded-2xl border border-slate-200/85 bg-slate-50/70 p-5">
-          <p className="text-xs font-bold tracking-wider text-[#1A235C] uppercase">
+          <p className="text-xs font-bold tracking-wider text-[#003696] uppercase">
             Diisi Bag. Pendaftaran / Status Sistem
           </p>
 
           <dl className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2 sm:text-[13px]">
             <div className="rounded-xl border border-slate-200/75 bg-white p-3.5">
               <dt className="text-slate-500">No. Registrasi</dt>
-              <dd className="mt-1 font-mono font-bold text-[#1A235C]">
+              <dd className="mt-1 font-mono font-bold text-[#003696]">
                 {submittedRecord.registrationNumber}
               </dd>
             </div>
@@ -179,7 +179,7 @@ export function DaftarSuccessCard({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#13204F] sm:text-sm"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#003696] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#13204F] sm:text-sm"
           >
             <Printer className="h-4 w-4" strokeWidth={1.75} />
             <span>Cetak Bukti Pendaftaran</span>
@@ -189,7 +189,7 @@ export function DaftarSuccessCard({
             <button
               type="button"
               onClick={() => onSwitchTab("cek-status")}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs font-bold text-[#1A235C] transition hover:bg-blue-100 sm:text-sm"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs font-bold text-[#003696] transition hover:bg-blue-100 sm:text-sm"
             >
               <Search className="h-4 w-4" strokeWidth={1.75} />
               <span>Cek Status Pendaftaran</span>
@@ -197,7 +197,7 @@ export function DaftarSuccessCard({
           ) : (
             <Link
               href="/spmb?tab=cek-status"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs font-bold text-[#1A235C] transition hover:bg-blue-100 sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-2.5 text-xs font-bold text-[#003696] transition hover:bg-blue-100 sm:text-sm"
             >
               <Search className="h-4 w-4" strokeWidth={1.75} />
               <span>Cek Status Pendaftaran</span>

@@ -69,7 +69,7 @@ export function RequirementsSection() {
             title="Berkas Persyaratan Pendaftaran"
             bordered
             rightSlot={
-              <span className="rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-[#1A235C]">
+              <span className="rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-[#003696]">
                 Format JPG / PNG / PDF (Maks. 2MB)
               </span>
             }
@@ -82,7 +82,7 @@ export function RequirementsSection() {
                 className="flex items-start justify-between gap-4 py-3.5"
               >
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/75 bg-slate-50 text-[#1A235C]">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/75 bg-slate-50 text-[#003696]">
                     <FileText className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">

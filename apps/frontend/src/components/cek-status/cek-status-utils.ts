@@ -100,7 +100,7 @@ export function getStatusStyleConfig(status: RegistrationStatusLabel) {
   return {
     wrapperClass: "border-amber-200 bg-amber-50 text-amber-800",
     noteBoxClass: "border-blue-200/80 bg-blue-50/65 text-slate-800",
-    noteTitleClass: "text-[#1A235C]",
+    noteTitleClass: "text-[#003696]",
   };
 }
 

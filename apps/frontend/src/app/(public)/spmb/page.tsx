@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function SpmbPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FB]">
       <div className="sticky top-0 z-40 print:hidden">
         <Navbar />
       </div>

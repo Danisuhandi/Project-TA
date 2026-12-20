@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { MEDIA_ASSETS } from "@/lib/media-assets";
 
 interface PageSectionHeaderProps {
   badgeLabel: string;
-  badgeIcon: LucideIcon;
+  badgeIcon?: LucideIcon;
   title: string;
   subtitle?: string;
   rightSlot?: ReactNode;
@@ -14,7 +14,6 @@ interface PageSectionHeaderProps {
 
 export function PageSectionHeader({
   badgeLabel,
-  badgeIcon: Icon,
   title,
   subtitle,
   rightSlot,
@@ -23,26 +22,37 @@ export function PageSectionHeader({
   return (
     <ScrollReveal variant="fade-up" delay={0} duration={420}>
       <header
-        className={`flex flex-wrap items-end justify-between gap-3 text-left ${className}`}
+        className={`relative isolate flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-2xl bg-[#003696] px-6 py-7 text-left text-white shadow-[0_12px_32px_-16px_rgba(0,54,150,0.45)] sm:px-8 sm:py-8 ${className}`}
       >
-        <div>
-          <Badge variant="subtle" className="px-3 py-1 text-xs font-semibold">
-            <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>{badgeLabel}</span>
-          </Badge>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={MEDIA_ASSETS.hero.visualSiswaSpmb}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-20 select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#002875]/95 via-[#003696]/85 to-[#003696]/65"
+        />
 
-          <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-sky-200 uppercase">
+            {badgeLabel}
+          </p>
+
+          <h1 className="mt-2 text-2xl leading-tight font-extrabold tracking-tight text-white sm:text-3xl">
             {title}
           </h1>
 
           {subtitle ? (
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-500">
+            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-blue-100/90 sm:text-sm">
               {subtitle}
             </p>
           ) : null}
         </div>
 
-        {rightSlot ? <div>{rightSlot}</div> : null}
+        {rightSlot ? <div className="shrink-0">{rightSlot}</div> : null}
       </header>
     </ScrollReveal>
   );

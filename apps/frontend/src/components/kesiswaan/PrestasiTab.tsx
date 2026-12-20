@@ -59,7 +59,7 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
                   onSelectAchievement(item);
                 }
               }}
-              className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-md focus:ring-2 focus:ring-[#1A235C]/25 focus:outline-none"
+              className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-md focus:ring-2 focus:ring-[#003696]/25 focus:outline-none"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#0D1A4B] via-[#1A2D78] to-[#11215B]">
                 {item.imageUrl ? (
@@ -104,20 +104,20 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
                   </span>
                 </div>
 
-                <span className="absolute bottom-3 left-3 z-20 rounded-md border border-white/15 bg-[#132559]/95 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
+                <span className="absolute bottom-3 left-3 z-20 rounded-md border border-white/15 bg-[#003696]/95 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
                   {item.category}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-4">
-                <h3 className="line-clamp-2 text-sm leading-snug font-extrabold text-slate-900 transition-colors group-hover:text-[#1A235C]">
+                <h3 className="line-clamp-2 text-sm leading-snug font-extrabold text-slate-900 transition-colors group-hover:text-[#003696]">
                   {item.title}
                 </h3>
 
                 <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-[11.5px] text-slate-600">
                   <li className="flex min-w-0 items-center gap-2">
                     <UserRound
-                      className="h-3.5 w-3.5 shrink-0 text-[#1A235C]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#003696]"
                       strokeWidth={1.75}
                     />
                     <span className="truncate font-semibold text-slate-700">
@@ -159,11 +159,11 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
       />
 
       <ScrollReveal variant="fade-up" delay={140} duration={500}>
-        <div className="relative mt-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F1E4A] via-[#152963] to-[#1C357C] p-6 text-white shadow-md sm:p-7">
+        <div className="relative mt-6 overflow-hidden rounded-2xl bg-[#003696] p-6 text-white shadow-[0_12px_32px_-16px_rgba(0,54,150,0.45)] sm:p-7">
           <div className="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div className="flex items-start gap-4 sm:items-center">
               <div className="h-13 w-13 shrink-0 rounded-2xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2px] shadow-sm sm:h-14 sm:w-14">
-                <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#132559]/75">
+                <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#002875]/80">
                   <InstagramIcon className="h-6 w-6 text-white sm:h-7 sm:w-7" />
                 </div>
               </div>
@@ -194,7 +194,7 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
                 href="https://www.instagram.com/mydolphinchristianschool_"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#1A235C] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 active:translate-y-0 sm:text-sm lg:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#003696] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 active:translate-y-0 sm:text-sm lg:w-auto"
               >
                 <InstagramIcon className="h-4 w-4 shrink-0 text-[#DD2A7B]" />
                 <span>Kunjungi Instagram</span>

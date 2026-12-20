@@ -23,10 +23,10 @@ export function AdmissionStepsGrid({ embedded }: { embedded: boolean }) {
             >
               <article className="flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-extrabold text-[#1A235C] tabular-nums">
+                  <span className="inline-flex rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-extrabold text-[#003696] tabular-nums">
                     {step.number}
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 text-[#1A235C]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 text-[#003696]">
                     <StepIcon className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                 </div>

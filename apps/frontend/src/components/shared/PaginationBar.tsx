@@ -61,7 +61,7 @@ export function PaginationBar({
                 onClick={() => onPageChange(page)}
                 className={
                   isActive
-                    ? "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#1A235C] text-xs font-bold text-white tabular-nums"
+                    ? "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#003696] text-xs font-bold text-white tabular-nums"
                     : "inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-xs font-semibold text-zinc-600 tabular-nums transition hover:bg-zinc-50 hover:text-zinc-950"
                 }
               >

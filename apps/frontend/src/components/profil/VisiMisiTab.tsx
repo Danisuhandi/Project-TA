@@ -18,7 +18,7 @@ export function VisiMisiTab() {
         >
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
             <div>
-              <span className="inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold text-[#16265C]">
+              <span className="inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold text-[#003696]">
                 Visi Sekolah
               </span>
               <p className="mt-4 text-xl leading-snug font-extrabold text-slate-900 sm:text-2xl">
@@ -31,7 +31,7 @@ export function VisiMisiTab() {
               <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
                 MOTTO SEKOLAH
               </p>
-              <p className="mt-1 text-sm font-semibold italic text-[#13286E]">
+              <p className="mt-1 text-sm font-semibold italic text-[#003696]">
                 “Let&rsquo;s Open Your Mind With Us”
               </p>
 
@@ -43,7 +43,7 @@ export function VisiMisiTab() {
                       key={pillar.title}
                       className="rounded-xl border border-slate-200/70 bg-slate-50 p-3"
                     >
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[#13286E]">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[#003696]">
                         <PillarIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
                       </div>
                       <p className="mt-2 text-xs leading-snug font-bold text-slate-900">
@@ -91,7 +91,7 @@ export function VisiMisiTab() {
       <ScrollReveal variant="fade-up" delay={100} duration={600}>
         <div className="mt-6 rounded-2xl border border-slate-200/85 bg-white p-6 shadow-xs sm:p-7">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-[#13286E]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-[#003696]">
               <Target className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Tujuan Satuan Pendidikan</span>
             </span>
@@ -111,7 +111,7 @@ export function VisiMisiTab() {
                 className="h-full"
               >
                 <div className="flex h-full items-start gap-3 rounded-xl border border-slate-200/75 bg-slate-50/60 px-4 py-3">
-                  <span className="mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md bg-[#16265C] text-[11px] font-bold text-white tabular-nums">
+                  <span className="mt-0.5 inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md bg-[#003696] text-[11px] font-bold text-white tabular-nums">
                     {goal.number}
                   </span>
                   <p className="text-xs leading-relaxed text-slate-700 sm:text-[13.5px]">

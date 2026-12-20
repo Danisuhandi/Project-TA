@@ -33,7 +33,7 @@ function OrgVerticalConnector({
         className={compact ? "h-3 w-px bg-slate-300" : "h-4 w-px bg-slate-300"}
       />
       <div className="flex h-5 w-3.5 items-center justify-center rounded-full border border-slate-200/90 bg-white">
-        <span className="h-2 w-0.5 rounded-full bg-[#1A235C]" />
+        <span className="h-2 w-0.5 rounded-full bg-[#003696]" />
       </div>
       <div
         className={compact ? "h-3 w-px bg-slate-300" : "h-4 w-px bg-slate-300"}
@@ -81,7 +81,7 @@ export function StrukturTab() {
   return (
     <div className="rounded-2xl border border-slate-200/85 bg-white px-4 py-8 shadow-xs sm:px-8 sm:py-12">
       <ScrollReveal variant="zoom-in" delay={60} duration={550}>
-        <div className="mx-auto w-full max-w-[420px] rounded-2xl bg-[#1A235C] px-6 py-7 text-center shadow-lg shadow-[#1A235C]/15">
+        <div className="mx-auto w-full max-w-[420px] rounded-2xl bg-[#003696] px-6 py-7 text-center shadow-lg shadow-[#003696]/15">
           <div className="relative mx-auto h-24 w-24 overflow-hidden rounded-full shadow-md ring-4 ring-white">
             <Image
               src={ORG_LEADER.photo}
@@ -108,7 +108,7 @@ export function StrukturTab() {
       <ScrollReveal variant="fade-up" delay={120} duration={550}>
         <div className="mx-auto w-full max-w-[360px] rounded-2xl border border-blue-200/90 bg-[#F4F8FF] px-6 py-6 text-center">
           {ORG_COMMITTEE.photo ? (
-            <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-2 border-[#1A235C]/20 shadow-xs">
+            <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-2 border-[#003696]/20 shadow-xs">
               <Image
                 src={ORG_COMMITTEE.photo}
                 alt={ORG_COMMITTEE.name}
@@ -118,11 +118,11 @@ export function StrukturTab() {
               />
             </div>
           ) : (
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#1A235C]/20 bg-white shadow-xs">
-              <Users className="h-8 w-8 text-[#1A235C]" strokeWidth={1.75} />
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#003696]/20 bg-white shadow-xs">
+              <Users className="h-8 w-8 text-[#003696]" strokeWidth={1.75} />
             </div>
           )}
-          <span className="mt-3.5 inline-flex rounded-full bg-blue-100/90 px-3 py-1 text-[11px] font-bold tracking-wider text-[#1A235C] uppercase">
+          <span className="mt-3.5 inline-flex rounded-full bg-blue-100/90 px-3 py-1 text-[11px] font-bold tracking-wider text-[#003696] uppercase">
             {ORG_COMMITTEE.badge}
           </span>
           <h3 className="mt-2 text-base font-extrabold text-slate-900">
@@ -147,7 +147,7 @@ export function StrukturTab() {
             className="h-full"
           >
             <div className="flex h-full flex-col items-center rounded-2xl border border-slate-200/90 bg-white px-4 py-6 text-center shadow-xs transition-all hover:border-blue-200 hover:shadow-sm">
-              <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full ring-2 ring-[#1A235C]/25">
+              <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full ring-2 ring-[#003696]/25">
                 <Image
                   src={staff.photo}
                   alt={staff.name}
@@ -156,7 +156,7 @@ export function StrukturTab() {
                   className="object-cover object-top"
                 />
               </div>
-              <span className="mt-3.5 inline-flex rounded-md bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#1A235C]">
+              <span className="mt-3.5 inline-flex rounded-md bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#003696]">
                 {staff.badge}
               </span>
               <h3 className="mt-2 text-sm leading-snug font-extrabold text-slate-900">
@@ -193,7 +193,7 @@ export function StrukturTab() {
               <span
                 className={
                   unit.highlighted
-                    ? "inline-flex rounded-md bg-[#1A235C] px-3 py-1 text-[11px] font-semibold text-white"
+                    ? "inline-flex rounded-md bg-[#003696] px-3 py-1 text-[11px] font-semibold text-white"
                     : "inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600"
                 }
               >

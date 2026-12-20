@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
 import { AchievementDetailModal } from "./AchievementDetailModal";
 import {
@@ -45,23 +44,17 @@ export function KesiswaanContentSection() {
 
   const countBadge =
     activeTab === "prestasi" ? (
-      <Badge
-        variant="subtle"
-        className="px-3 py-1 text-xs font-semibold tabular-nums"
-      >
+      <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
         {ACHIEVEMENTS_LIST.length} Prestasi Tercatat
-      </Badge>
+      </span>
     ) : activeTab === "ekskul" ? (
-      <Badge
-        variant="subtle"
-        className="px-3 py-1 text-xs font-semibold tabular-nums"
-      >
+      <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
         {EXTRACURRICULARS_LIST.length} Cabang Ekskul
-      </Badge>
+      </span>
     ) : null;
 
   return (
-    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#FAFAFB] py-8 sm:py-10">
+    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-8 sm:py-10">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <PageSectionHeader
           badgeLabel="Kesiswaan"

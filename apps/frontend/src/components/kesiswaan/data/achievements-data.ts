@@ -166,5 +166,5 @@ export function getRankBadgeClass(rank: string): string {
   if (normalized.includes("2") || normalized.includes("perak")) {
     return "bg-slate-100 text-slate-900";
   }
-  return "bg-sky-100 text-[#1A235C]";
+  return "bg-sky-100 text-[#003696]";
 }

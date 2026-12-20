@@ -47,7 +47,7 @@ export function AdmissionFaqAccordion() {
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#1A235C] transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-[#003696] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : "rotate-0"
                     }`}
                     strokeWidth={2}

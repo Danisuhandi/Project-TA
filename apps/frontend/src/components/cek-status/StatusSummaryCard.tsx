@@ -46,13 +46,13 @@ export function StatusSummaryCard({
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-lg border border-blue-200/80 bg-blue-50/70 px-3 py-1 font-mono text-xs font-bold text-[#1A235C] sm:text-[13px]">
+              <span className="inline-flex items-center rounded-lg border border-blue-200/80 bg-blue-50/70 px-3 py-1 font-mono text-xs font-bold text-[#003696] sm:text-[13px]">
                 {result.registrationNumber}
               </span>
               <button
                 type="button"
                 onClick={() => onCopyRegNo(result.registrationNumber)}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition-colors hover:border-[#1A235C]/40 hover:text-[#1A235C] print:hidden"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition-colors hover:border-[#003696]/40 hover:text-[#003696] print:hidden"
               >
                 {copiedRegNo ? (
                   <>
@@ -105,7 +105,7 @@ export function StatusSummaryCard({
             <button
               type="button"
               onClick={onPrint}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#1A235C]/40 hover:bg-slate-50 hover:text-[#1A235C] sm:text-sm print:hidden"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#003696]/40 hover:bg-slate-50 hover:text-[#003696] sm:text-sm print:hidden"
             >
               <Printer className="h-4 w-4" strokeWidth={1.9} />
               <span>Cetak Status</span>
@@ -145,7 +145,7 @@ export function StatusSummaryCard({
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
                     </span>
                   ) : stage.state === "ready" ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1A235C]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#003696]" />
                   ) : (
                     <Clock className="h-4 w-4 shrink-0 text-slate-400" />
                   )}

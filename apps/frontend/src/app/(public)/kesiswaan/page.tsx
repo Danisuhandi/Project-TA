@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function KesiswaanPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAFB]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FB]">
       <Navbar />
       <main className="flex-1">
         <Suspense fallback={null}>

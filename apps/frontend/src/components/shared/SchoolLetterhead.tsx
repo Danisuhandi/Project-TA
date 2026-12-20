@@ -41,15 +41,15 @@ export function SchoolLetterhead({
         <p
           className={
             size === "md"
-              ? "text-base font-extrabold tracking-tight text-[#1A235C] sm:text-lg"
-              : "text-sm font-extrabold leading-snug text-[#1A235C] sm:text-base"
+              ? "text-base font-extrabold tracking-tight text-[#003696] sm:text-lg"
+              : "text-sm font-extrabold leading-snug text-[#003696] sm:text-base"
           }
         >
           SD Swasta My Dolphin Christian School
         </p>
         <p
           className={`mt-0.5 text-xs leading-snug ${
-            italicSubtitle ? "italic text-[#1A235C]" : "text-slate-500"
+            italicSubtitle ? "italic text-[#003696]" : "text-slate-500"
           }`}
         >
           {subtitle}

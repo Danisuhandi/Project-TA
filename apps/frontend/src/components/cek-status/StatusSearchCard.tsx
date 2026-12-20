@@ -53,7 +53,7 @@ export function StatusSearchCard({
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Contoh: SPMB-2026-00101 atau Nama Calon Siswa..."
               aria-label="Cari Nomor Registrasi SPMB, Nama Calon Siswa, atau Nomor WhatsApp"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pr-11 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#1A235C] focus:bg-white focus:ring-2 focus:ring-[#1A235C]/15 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pr-11 pl-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#003696] focus:bg-white focus:ring-2 focus:ring-[#003696]/15 focus:outline-none"
             />
             {query ? (
               <button
@@ -103,8 +103,8 @@ export function StatusSearchCard({
                 onClick={() => onQuickPick(chip.regNo)}
                 className={
                   isSelected
-                    ? "cursor-pointer rounded-full border border-[#1A235C] bg-[#1A235C] px-3 py-1 text-xs font-semibold text-white transition-colors"
-                    : "cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#1A235C]/40 hover:bg-blue-50/60 hover:text-[#1A235C]"
+                    ? "cursor-pointer rounded-full border border-[#003696] bg-[#003696] px-3 py-1 text-xs font-semibold text-white transition-colors"
+                    : "cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-[#003696]/40 hover:bg-blue-50/60 hover:text-[#003696]"
                 }
               >
                 {chip.shortLabel}

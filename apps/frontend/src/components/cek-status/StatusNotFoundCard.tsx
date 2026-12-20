@@ -40,7 +40,7 @@ export function StatusNotFoundCard({
           <button
             type="button"
             onClick={onClearSearch}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#1A235C]/40 hover:bg-slate-50 hover:text-[#1A235C] sm:text-sm"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#003696]/40 hover:bg-slate-50 hover:text-[#003696] sm:text-sm"
           >
             <Search className="h-4 w-4" strokeWidth={2} />
             <span>Coba Cari Lagi</span>
@@ -50,7 +50,7 @@ export function StatusNotFoundCard({
             <button
               type="button"
               onClick={() => onSwitchTab("daftar")}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#003696] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
             >
               <span>Belum Mendaftar? Daftar SPMB</span>
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -58,7 +58,7 @@ export function StatusNotFoundCard({
           ) : (
             <Link
               href="/spmb?tab=daftar"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A235C] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#003696] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#131b49] sm:text-sm"
             >
               <span>Belum Mendaftar? Daftar SPMB</span>
               <ArrowRight className="h-4 w-4" strokeWidth={2} />

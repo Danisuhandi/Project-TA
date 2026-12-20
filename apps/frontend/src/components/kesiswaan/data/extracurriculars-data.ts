@@ -135,7 +135,7 @@ export const EKSKUL_THEME_STYLES: Record<
   },
   blue: {
     iconBox: "bg-blue-50 border-blue-200/80 text-blue-700",
-    badge: "bg-blue-50 border-blue-200/80 text-[#1A235C]",
+    badge: "bg-blue-50 border-blue-200/80 text-[#003696]",
   },
   sky: {
     iconBox: "bg-sky-50 border-sky-200/80 text-sky-600",

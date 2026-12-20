@@ -40,7 +40,7 @@ export function EkskulTab() {
               duration={480}
               className="h-full"
             >
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all hover:border-[#1A235C]/45 hover:shadow-md sm:p-6">
+              <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all hover:border-[#003696]/45 hover:shadow-md sm:p-6">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span

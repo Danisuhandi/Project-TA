@@ -3,18 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const cardVariants = cva(
-  "rounded-2xl border bg-white text-zinc-950 transition-[transform,border-color] duration-200 ease-out",
+  "rounded-2xl border bg-white text-slate-900 transition-[transform,border-color,box-shadow] duration-200 ease-out",
   {
     variants: {
       variant: {
         default:
-          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-16px_rgba(15,23,42,0.1)]",
+          "border-slate-200/80 shadow-[0_6px_24px_-12px_rgba(0,54,150,0.1)]",
         elevated:
-          "border-zinc-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_14px_32px_-20px_rgba(15,23,42,0.12)]",
-        subtle: "border-zinc-200/75 bg-zinc-50/75 shadow-none",
+          "border-slate-200/80 shadow-[0_10px_28px_-14px_rgba(0,54,150,0.14)]",
+        subtle: "border-slate-200/75 bg-[#F5F7FB] shadow-none",
         interactive:
-          "border-zinc-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-16px_rgba(15,23,42,0.1)] hover:-translate-y-0.5 hover:border-[#1B347A]/30",
-        dashed: "border-dashed border-zinc-300 bg-white shadow-none",
+          "border-slate-200/80 shadow-[0_6px_24px_-12px_rgba(0,54,150,0.1)] hover:-translate-y-0.5 hover:border-[#003696]/30",
+        dashed: "border-dashed border-slate-300 bg-white shadow-none",
       },
     },
     defaultVariants: {
@@ -52,7 +52,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
     <h3
       data-slot="card-title"
       className={cn(
-        "text-base font-semibold leading-snug tracking-tight text-zinc-950",
+        "text-base leading-snug font-semibold tracking-tight text-slate-900",
         className
       )}
       {...props}
@@ -64,7 +64,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-description"
-      className={cn("text-sm leading-relaxed text-zinc-500", className)}
+      className={cn("text-sm leading-relaxed text-slate-500", className)}
       {...props}
     />
   );
@@ -85,7 +85,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center border-t border-zinc-100 px-6 py-4",
+        "flex items-center border-t border-slate-100 px-6 py-4",
         className
       )}
       {...props}

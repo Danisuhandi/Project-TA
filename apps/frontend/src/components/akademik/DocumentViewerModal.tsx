@@ -55,7 +55,7 @@ export function DocumentViewerModal({
         onClick={(event) => event.stopPropagation()}
         className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-2xl"
       >
-        <div className="flex shrink-0 items-center justify-between gap-4 bg-gradient-to-r from-[#0F1E4A] via-[#152963] to-[#1C357C] px-4 py-4 text-white sm:px-6">
+        <div className="flex shrink-0 items-center justify-between gap-4 bg-[#003696] px-4 py-4 text-white sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-zinc-200">
               <FileText className="h-4 w-4" strokeWidth={1.75} />
@@ -142,7 +142,7 @@ export function DocumentViewerModal({
                 href={doc.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-1 inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#1A235C] transition hover:bg-blue-50"
+                className="ml-1 inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-[#003696] transition hover:bg-blue-50"
               >
                 <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span className="hidden sm:inline">Tab Baru</span>
@@ -183,7 +183,7 @@ export function DocumentViewerModal({
               className="flex min-h-[620px] max-w-none shrink-0 flex-col justify-between rounded-sm border border-slate-200 bg-white p-8 shadow-lg transition-[width] duration-200 sm:p-12"
             >
               <div>
-                <div className="border-b-2 border-[#1A235C] pb-4">
+                <div className="border-b-2 border-[#003696] pb-4">
                   <SchoolLetterhead
                     size="md"
                     eyebrow="YAYASAN PENDIDIKAN MY DOLPHIN"
@@ -200,7 +200,7 @@ export function DocumentViewerModal({
                 </div>
 
                 <div className="mt-8 flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/75 px-6 py-14 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#1A235C] shadow-2xs">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#003696] shadow-2xs">
                     <FolderClock className="h-6 w-6" strokeWidth={1.75} />
                   </div>
                   <p className="mt-4 text-sm font-bold text-slate-800">

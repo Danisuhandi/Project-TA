@@ -55,7 +55,7 @@ export function GuruStaffTab() {
               }}
               placeholder="Cari nama guru, NUPTK, atau jabatan..."
               aria-label="Cari dewan guru"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pr-9 pl-10 text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-[#1A235C] focus:bg-white focus:ring-2 focus:ring-[#1A235C]/10 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pr-9 pl-10 text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-[#003696] focus:bg-white focus:ring-2 focus:ring-[#003696]/10 focus:outline-none"
             />
             {searchQuery ? (
               <button
@@ -72,7 +72,7 @@ export function GuruStaffTab() {
             ) : null}
           </div>
 
-          <span className="shrink-0 rounded-xl bg-[#1A235C] px-4 py-2 text-center text-xs font-bold text-white tabular-nums sm:text-[13px]">
+          <span className="shrink-0 rounded-xl bg-[#003696] px-4 py-2 text-center text-xs font-bold text-white tabular-nums sm:text-[13px]">
             Total {filteredStaff.length} Guru
           </span>
         </div>
@@ -104,7 +104,7 @@ export function GuruStaffTab() {
                     <h3 className="text-sm leading-snug font-extrabold text-slate-900 sm:text-[15px]">
                       {member.name}
                     </h3>
-                    <span className="shrink-0 rounded-md bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1A235C]">
+                    <span className="shrink-0 rounded-md bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#003696]">
                       {member.category}
                     </span>
                   </div>
@@ -142,7 +142,7 @@ export function GuruStaffTab() {
               setSearchQuery("");
               setCurrentPage(1);
             }}
-            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1A235C] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#13204F]"
+            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#003696] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#13204F]"
           >
             Reset Pencarian
           </button>

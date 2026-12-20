@@ -12,7 +12,7 @@ export function AlurSyaratCtaBanner({
 }: AlurSyaratCtaBannerProps) {
   return (
     <ScrollReveal variant="fade-up" delay={120} duration={550}>
-      <div className="relative mt-10 flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-[#1E3A8A]/25 bg-gradient-to-br from-[#0F1E4A] via-[#152963] to-[#1C357C] p-6 text-white shadow-md sm:p-8 lg:flex-row lg:items-center">
+      <div className="relative mt-10 flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-[#003696] p-6 text-white shadow-[0_12px_32px_-16px_rgba(0,54,150,0.45)] sm:p-8 lg:flex-row lg:items-center">
         <div className="relative z-10 max-w-2xl">
           <h2 className="text-lg leading-snug font-extrabold text-white sm:text-xl">
             Berkas Sudah Siap? Mulai Pendaftaran Sekarang
@@ -28,7 +28,7 @@ export function AlurSyaratCtaBanner({
             <button
               type="button"
               onClick={() => onSwitchTab("daftar")}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#132559] shadow-sm transition hover:bg-blue-50 sm:text-sm"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#003696] shadow-sm transition hover:bg-blue-50 sm:text-sm"
             >
               <span>Daftar SPMB Sekarang</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -36,7 +36,7 @@ export function AlurSyaratCtaBanner({
           ) : (
             <Link
               href="/spmb?tab=daftar"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#132559] shadow-sm transition hover:bg-blue-50 sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-[#003696] shadow-sm transition hover:bg-blue-50 sm:text-sm"
             >
               <span>Daftar SPMB Sekarang</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />

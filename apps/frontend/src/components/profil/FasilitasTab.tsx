@@ -35,10 +35,10 @@ export function FasilitasTab() {
             >
               <div className="flex h-full min-h-[132px] flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm sm:p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 text-[#1A235C]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 text-[#003696]">
                     <FacilityIcon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
-                  <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold whitespace-nowrap text-[#1A235C]">
+                  <span className="rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold whitespace-nowrap text-[#003696]">
                     {facility.badge}
                   </span>
                 </div>

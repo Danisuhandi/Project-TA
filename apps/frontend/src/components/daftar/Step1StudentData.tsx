@@ -49,7 +49,7 @@ export function Step1StudentData({
                     key={option}
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition-all ${
                       selected
-                        ? "border-[#1A235C] bg-blue-50/50 ring-2 ring-[#1A235C]/10"
+                        ? "border-[#003696] bg-blue-50/50 ring-2 ring-[#003696]/10"
                         : "border-slate-200 bg-white hover:border-slate-300"
                     }`}
                   >
@@ -59,7 +59,7 @@ export function Step1StudentData({
                       value={option}
                       checked={selected}
                       onChange={() => updateField("jenisPendaftaran", option)}
-                      className="h-4 w-4 accent-[#1A235C]"
+                      className="h-4 w-4 accent-[#003696]"
                     />
                     <span className="text-sm font-bold text-slate-900">
                       {option}
@@ -120,7 +120,7 @@ export function Step1StudentData({
                 key={gender}
                 className={`inline-flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
                   formData.jenisKelamin === gender
-                    ? "border-[#1A235C] bg-blue-50/50 text-[#1A235C]"
+                    ? "border-[#003696] bg-blue-50/50 text-[#003696]"
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                 }`}
               >
@@ -130,7 +130,7 @@ export function Step1StudentData({
                   value={gender}
                   checked={formData.jenisKelamin === gender}
                   onChange={() => updateField("jenisKelamin", gender)}
-                  className="h-4 w-4 accent-[#1A235C]"
+                  className="h-4 w-4 accent-[#003696]"
                 />
                 <span>{gender}</span>
               </label>

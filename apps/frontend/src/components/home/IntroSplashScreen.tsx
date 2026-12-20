@@ -70,12 +70,12 @@ export function IntroSplashScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAFAFB] transition-[opacity,transform] duration-[440ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F5F7FB] transition-[opacity,transform] duration-[440ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isExit ? "pointer-events-none -translate-y-3 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >
       {/* Garis Aksen Tipis di Tepian Atas */}
-      <div className="fixed top-0 right-0 left-0 h-[2.5px] bg-gradient-to-r from-[#14275E] via-[#1C367E] to-[#27489E]" />
+      <div className="fixed top-0 right-0 left-0 h-[2.5px] bg-gradient-to-r from-[#002875] via-[#1C367E] to-[#27489E]" />
 
       {/* Konten Minimalis di Tengah */}
       <div
@@ -104,7 +104,7 @@ export function IntroSplashScreen() {
         {/* Bar Progres Minimalis Berbasis GPU scaleX */}
         <div className="mt-6 h-[2px] w-40 overflow-hidden rounded-full bg-zinc-200/90 sm:w-44">
           <div
-            className={`h-full w-full origin-left rounded-full bg-gradient-to-r from-[#14275E] via-[#1C367E] to-[#27489E] transition-transform duration-[960ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`h-full w-full origin-left rounded-full bg-gradient-to-r from-[#002875] via-[#1C367E] to-[#27489E] transition-transform duration-[960ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isEnter ? "scale-x-0" : "scale-x-100"
             }`}
           />

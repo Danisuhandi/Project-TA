@@ -42,7 +42,7 @@ export function ProfilContentSection() {
   const activeTab = parseProfilTab(searchParams.get("tab"));
 
   return (
-    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#FAFAFB] py-8 sm:py-10">
+    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-8 sm:py-10">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <PageSectionHeader
           badgeLabel="Profil Sekolah"

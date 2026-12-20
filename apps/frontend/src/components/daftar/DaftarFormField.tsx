@@ -1,7 +1,7 @@
 import { AlertCircle } from "lucide-react";
 
 export const INPUT_BASE_CLASS =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#1A235C] focus:outline-none focus:ring-2 focus:ring-[#1A235C]/10 transition";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#003696] focus:outline-none focus:ring-2 focus:ring-[#003696]/10 transition";
 
 export const INPUT_ERROR_CLASS =
   "w-full rounded-xl border border-rose-400 bg-rose-50/20 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/15 transition";

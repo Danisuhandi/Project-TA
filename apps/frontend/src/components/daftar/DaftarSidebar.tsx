@@ -19,7 +19,7 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
           />
 
           <div className="mt-5 rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-            <p className="text-[11px] font-bold tracking-wider text-[#1A235C] uppercase">
+            <p className="text-[11px] font-bold tracking-wider text-[#003696] uppercase">
               Diisi Bag. Pendaftaran
             </p>
             <dl className="mt-3 space-y-2.5 text-xs">
@@ -59,7 +59,7 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
           <ul className="mt-4 space-y-3 text-xs text-slate-600">
             <li className="flex items-start gap-2.5">
               <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#1A235C]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#003696]"
                 strokeWidth={1.75}
               />
               <span className="leading-relaxed">
@@ -69,7 +69,7 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone
-                className="h-4 w-4 shrink-0 text-[#1A235C]"
+                className="h-4 w-4 shrink-0 text-[#003696]"
                 strokeWidth={1.75}
               />
               <span className="tabular-nums">Telp: (0721) 31944</span>
@@ -100,7 +100,7 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
               <button
                 type="button"
                 onClick={() => onSwitchTab("alur-syarat")}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#1A235C] transition hover:border-blue-200 hover:bg-blue-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#003696] transition hover:border-blue-200 hover:bg-blue-50"
               >
                 <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Lihat Alur &amp; Persyaratan</span>
@@ -108,7 +108,7 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
             ) : (
               <Link
                 href="/spmb?tab=alur-syarat"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#1A235C] transition hover:border-blue-200 hover:bg-blue-50"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-[#003696] transition hover:border-blue-200 hover:bg-blue-50"
               >
                 <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>Lihat Alur &amp; Persyaratan</span>

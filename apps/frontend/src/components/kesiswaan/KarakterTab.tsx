@@ -18,7 +18,7 @@ export function KarakterTab() {
             className="h-full"
           >
             <div className="flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-xs font-extrabold text-[#1A235C] tabular-nums">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-xs font-extrabold text-[#003696] tabular-nums">
                 {pillar.letter}
               </span>
               <h3 className="mt-3.5 text-base font-extrabold text-slate-900">

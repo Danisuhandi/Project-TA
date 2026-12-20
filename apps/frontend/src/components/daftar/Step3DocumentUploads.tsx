@@ -47,7 +47,7 @@ export function Step3DocumentUploads({
                 errorMsg
                   ? "border-rose-300 bg-rose-50/20"
                   : isDragging
-                    ? "border-[#1A235C] bg-blue-50/40"
+                    ? "border-[#003696] bg-blue-50/40"
                     : fileItem
                       ? "border-emerald-200 bg-emerald-50/30"
                       : "border-slate-200/90 bg-slate-50/40"
@@ -82,7 +82,7 @@ export function Step3DocumentUploads({
                 </div>
 
                 {!fileItem ? (
-                  <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#1A235C] transition hover:border-blue-200 hover:bg-blue-50">
+                  <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#003696] transition hover:border-blue-200 hover:bg-blue-50">
                     <Upload className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>Pilih File</span>
                     <input
@@ -112,7 +112,7 @@ export function Step3DocumentUploads({
                         />
                       </div>
                     ) : (
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[#1A235C]">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-[#003696]">
                         <FileText className="h-5 w-5" strokeWidth={1.75} />
                       </span>
                     )}
@@ -151,7 +151,7 @@ export function Step3DocumentUploads({
                   </div>
                 </div>
               ) : (
-                <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-center transition hover:border-[#1A235C]/50 hover:bg-blue-50/20">
+                <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-center transition hover:border-[#003696]/50 hover:bg-blue-50/20">
                   <Upload className="h-5 w-5 text-slate-400" strokeWidth={1.75} />
                   <p className="mt-1.5 text-xs font-semibold text-slate-600">
                     Klik untuk memilih berkas atau tarik file ke sini

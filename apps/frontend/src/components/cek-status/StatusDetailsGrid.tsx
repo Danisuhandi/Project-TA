@@ -32,7 +32,7 @@ export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs sm:p-6">
             <div>
               <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1A235C]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#003696]">
                   <User className="h-4 w-4" strokeWidth={2} />
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -76,7 +76,7 @@ export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
             </div>
 
             <div className="mt-5 rounded-xl border border-slate-200/80 bg-slate-50 p-4">
-              <p className="text-[11px] font-bold tracking-wider text-[#1A235C] uppercase">
+              <p className="text-[11px] font-bold tracking-wider text-[#003696] uppercase">
                 Diisi Bagian Pendaftaran (Admin Sekolah)
               </p>
               <dl className="mt-3 space-y-2 text-xs">
@@ -112,7 +112,7 @@ export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs sm:p-6">
             <div>
               <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1A235C]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#003696]">
                   <FileCheck2 className="h-4 w-4" strokeWidth={2} />
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -142,7 +142,7 @@ export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
                                 href={doc.signedUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="truncate font-mono text-[#1A235C] underline-offset-2 hover:underline"
+                                className="truncate font-mono text-[#003696] underline-offset-2 hover:underline"
                               >
                                 {doc.fileName}
                               </a>

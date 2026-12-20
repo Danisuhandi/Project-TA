@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { CalendarDays } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
 import { CalendarDocumentCard } from "./CalendarDocumentCard";
 import { DocumentViewerModal } from "./DocumentViewerModal";
@@ -15,19 +14,16 @@ export function AkademikContentSection() {
   const [selectedDoc, setSelectedDoc] = useState<CalendarDocument | null>(null);
 
   return (
-    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#FAFAFB] py-8 sm:py-10">
+    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-8 sm:py-10">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <PageSectionHeader
           badgeLabel="Akademik"
           badgeIcon={CalendarDays}
           title="Kalender Akademik"
           rightSlot={
-            <Badge
-              variant="subtle"
-              className="px-3 py-1 text-xs font-semibold tabular-nums"
-            >
+            <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
               {CALENDAR_DOCUMENTS.length} Dokumen
-            </Badge>
+            </span>
           }
         />
 

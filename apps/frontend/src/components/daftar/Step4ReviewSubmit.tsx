@@ -35,13 +35,13 @@ export function Step4ReviewSubmit({
       <div className="mt-6 space-y-4">
         <div className="rounded-2xl border border-slate-200/85 bg-slate-50/60 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-3">
-            <h3 className="text-xs font-extrabold text-[#1A235C] sm:text-sm">
+            <h3 className="text-xs font-extrabold text-[#003696] sm:text-sm">
               1. Data Calon Siswa
             </h3>
             <button
               type="button"
               onClick={() => onJumpToStep(1)}
-              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#1A235C] transition hover:bg-blue-50"
+              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#003696] transition hover:bg-blue-50"
             >
               Ubah
             </button>
@@ -95,7 +95,7 @@ export function Step4ReviewSubmit({
                 <dt className="text-slate-500">
                   Program Minat / Kelas Tambahan
                 </dt>
-                <dd className="font-semibold text-[#1A235C]">
+                <dd className="font-semibold text-[#003696]">
                   {formData.programMinat.join(", ")}
                 </dd>
               </div>
@@ -105,13 +105,13 @@ export function Step4ReviewSubmit({
 
         <div className="rounded-2xl border border-slate-200/85 bg-slate-50/60 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-3">
-            <h3 className="text-xs font-extrabold text-[#1A235C] sm:text-sm">
+            <h3 className="text-xs font-extrabold text-[#003696] sm:text-sm">
               2. Data Orang Tua / Wali
             </h3>
             <button
               type="button"
               onClick={() => onJumpToStep(2)}
-              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#1A235C] transition hover:bg-blue-50"
+              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#003696] transition hover:bg-blue-50"
             >
               Ubah
             </button>
@@ -163,13 +163,13 @@ export function Step4ReviewSubmit({
 
         <div className="rounded-2xl border border-slate-200/85 bg-slate-50/60 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-3">
-            <h3 className="text-xs font-extrabold text-[#1A235C] sm:text-sm">
+            <h3 className="text-xs font-extrabold text-[#003696] sm:text-sm">
               3. Berkas Persyaratan Terunggah
             </h3>
             <button
               type="button"
               onClick={() => onJumpToStep(3)}
-              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#1A235C] transition hover:bg-blue-50"
+              className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-[#003696] transition hover:bg-blue-50"
             >
               Ubah
             </button>
@@ -215,7 +215,7 @@ export function Step4ReviewSubmit({
               type="checkbox"
               checked={formData.setujuPernyataan}
               onChange={(e) => onToggleAgreement(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#1A235C]"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#003696]"
             />
             <span className="text-xs leading-relaxed font-medium text-slate-700 sm:text-[13px]">
               Dengan mengirimkan formulir ini, saya selaku orang tua/wali murid

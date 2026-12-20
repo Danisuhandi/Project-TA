@@ -45,7 +45,7 @@ function ParentSubform({
 
   return (
     <div className={isFather ? "" : "border-t border-slate-100 pt-5"}>
-      <h3 className="inline-flex rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#1A235C]">
+      <h3 className="inline-flex rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#003696]">
         {badge}
       </h3>
 
@@ -195,7 +195,7 @@ export function Step2ParentData({
                 type="checkbox"
                 checked={formData.samaDenganAlamatSiswa}
                 onChange={(e) => onSameAddressToggle(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#1A235C]"
+                className="h-4 w-4 rounded accent-[#003696]"
               />
               <span>Alamat rumah sama dengan alamat siswa</span>
             </label>

@@ -171,8 +171,8 @@ export function CekStatusSection({
         </div>
       ) : null}
 
-      <div className="mb-6 hidden border-b-2 border-[#1A235C] pb-4 print:block">
-        <p className="text-xs font-bold tracking-wider text-[#1A235C] uppercase">
+      <div className="mb-6 hidden border-b-2 border-[#003696] pb-4 print:block">
+        <p className="text-xs font-bold tracking-wider text-[#003696] uppercase">
           Bukti Pelacakan Status SPMB Online
         </p>
         <h2 className="mt-1 text-xl font-extrabold text-slate-900">

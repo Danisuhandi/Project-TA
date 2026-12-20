@@ -92,7 +92,7 @@ export function Step1SchoolInterestFields({
                 key={program}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   checked
-                    ? "border-[#1A235C] bg-blue-50/60 text-[#1A235C]"
+                    ? "border-[#003696] bg-blue-50/60 text-[#003696]"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                 }`}
               >
@@ -100,7 +100,7 @@ export function Step1SchoolInterestFields({
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleProgramMinat(program)}
-                  className="h-4 w-4 rounded accent-[#1A235C]"
+                  className="h-4 w-4 rounded accent-[#003696]"
                 />
                 <span>{program}</span>
               </label>

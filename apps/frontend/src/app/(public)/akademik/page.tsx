@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AkademikPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FB]">
       <Navbar />
       <main className="flex-1">
         <AkademikContentSection />
