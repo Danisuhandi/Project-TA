@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "outputDirectory": "public",
   "buildCommand": "npm run db:generate --prefix ../.. && npm run build",
   "installCommand": "npm install --prefix ../..",
   "rewrites": [

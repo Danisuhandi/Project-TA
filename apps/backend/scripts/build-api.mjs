@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const backendRoot = path.resolve(__dirname, "..");
 
 mkdirSync(path.join(backendRoot, "api"), { recursive: true });
+mkdirSync(path.join(backendRoot, "public"), { recursive: true });
 
 await build({
   entryPoints: [path.join(backendRoot, "src/vercel-entry.ts")],

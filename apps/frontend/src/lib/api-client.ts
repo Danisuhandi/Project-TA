@@ -8,13 +8,22 @@ export function getApiBaseUrl(): string {
   ).replace(/\/$/, "");
 }
 
+export function getBackendAuthHeaders(): Record<string, string> {
+  const bypassSecret = process.env.API_PROTECTION_BYPASS_SECRET?.trim();
+  if (!bypassSecret) return {};
+  return { "x-vercel-protection-bypass": bypassSecret };
+}
+
 export async function verifyStaffCredentials(
   email: string,
   password: string
 ): Promise<AuthenticatedStaffUser | null> {
   const response = await fetch(`${getApiBaseUrl()}/api/auth/verify`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: {
+      "content-type": "application/json",
+      ...getBackendAuthHeaders(),
+    },
     body: JSON.stringify({ email, password }),
     cache: "no-store",
   });
@@ -30,6 +39,7 @@ export async function verifyStaffCredentials(
 export async function fetchRegistrationStats(): Promise<number> {
   try {
     const response = await fetch(`${getApiBaseUrl()}/api/registrations/stats`, {
+      headers: getBackendAuthHeaders(),
       cache: "no-store",
     });
     if (!response.ok) return 0;

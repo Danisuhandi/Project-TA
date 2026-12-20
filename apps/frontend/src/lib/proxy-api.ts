@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getApiBaseUrl } from "@/lib/api-client";
+import { getApiBaseUrl, getBackendAuthHeaders } from "@/lib/api-client";
 
 async function forwardToBackend(request: Request): Promise<Response> {
   const incomingUrl = new URL(request.url);
   const targetUrl = `${getApiBaseUrl()}${incomingUrl.pathname}${incomingUrl.search}`;
 
-  const headers = new Headers();
+  const headers = new Headers(getBackendAuthHeaders());
   const contentType = request.headers.get("content-type");
   if (contentType) headers.set("content-type", contentType);
   const authorization = request.headers.get("authorization");
