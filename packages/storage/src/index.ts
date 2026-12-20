@@ -40,6 +40,36 @@ export function buildSpmbObjectKey(
   return `spmb/${safeField}/${randomUUID()}-${safeName}`;
 }
 
+export function buildAcademicObjectKey(originalFileName: string): string {
+  const safeName = sanitizeFileName(originalFileName);
+  return `academic/${randomUUID()}-${safeName}`;
+}
+
+export async function uploadAcademicFile(params: {
+  fileName: string;
+  contentType: string;
+  body: Buffer | Uint8Array;
+}): Promise<{
+  objectKey: string;
+  fileName: string;
+  contentType: string;
+  fileSize: number;
+}> {
+  const files = getFilesClient();
+  const objectKey = buildAcademicObjectKey(params.fileName);
+
+  await files.upload(objectKey, params.body, {
+    contentType: params.contentType,
+  });
+
+  return {
+    objectKey,
+    fileName: params.fileName,
+    contentType: params.contentType,
+    fileSize: params.body.byteLength,
+  };
+}
+
 export async function uploadSpmbFile(params: {
   fieldKey: string;
   fileName: string;

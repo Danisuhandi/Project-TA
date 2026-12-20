@@ -70,8 +70,34 @@ async function main() {
     },
   });
 
+  const existingDocsCount = await prisma.academicDocument.count();
+  if (existingDocsCount === 0) {
+    await prisma.academicDocument.createMany({
+      data: [
+        {
+          title: "Kalender Akademik Semester Ganjil & Genap",
+          category: "Kalender Akademik",
+          academicYear: "TA 2026/2027",
+          semester: "Semester I & II",
+          pageCountLabel: "1 Halaman",
+          isPublished: true,
+          sortOrder: 1,
+        },
+        {
+          title: "Kalender Kegiatan Rohani, Budaya 5S & Kokurikuler",
+          category: "Kalender Akademik",
+          academicYear: "TA 2026/2027",
+          semester: "Semester I & II",
+          pageCountLabel: "1 Halaman",
+          isPublished: true,
+          sortOrder: 2,
+        },
+      ],
+    });
+  }
+
   console.log(
-    "Seed 1 Superadmin & 1 Admin SPMB SD My Dolphin Christian School selesai."
+    "Seed 1 Superadmin, 1 Admin & dokumen akademik awal SD My Dolphin selesai."
   );
 }
 

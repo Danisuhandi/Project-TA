@@ -107,3 +107,22 @@ model RegistrationDocument {
 
   @@unique([registrationId, docKey])
 }
+
+model AcademicDocument {
+  id             String   @id @default(cuid())
+  title          String
+  category       String   @default("Kalender Akademik")
+  academicYear   String
+  semester       String
+  pageCountLabel String   @default("1 Halaman")
+  objectKey      String?
+  fileName       String?
+  contentType    String?
+  fileSize       Int?
+  isPublished    Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}

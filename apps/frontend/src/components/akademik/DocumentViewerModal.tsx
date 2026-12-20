@@ -71,10 +71,12 @@ export function DocumentViewerModal({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {doc.previewMode !== "placeholder" ? (
+            {doc.previewMode !== "placeholder" && doc.fileUrl ? (
               <a
                 href={doc.fileUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
+                download={doc.fileName ?? undefined}
                 className="hidden items-center gap-1.5 rounded-lg border border-white/20 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/25 sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -86,7 +88,7 @@ export function DocumentViewerModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup jendela dokumen"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
             >
               <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -137,7 +139,7 @@ export function DocumentViewerModal({
               <span className="hidden sm:inline">Reset</span>
             </button>
 
-            {doc.previewMode !== "placeholder" ? (
+            {doc.previewMode !== "placeholder" && doc.fileUrl ? (
               <a
                 href={doc.fileUrl}
                 target="_blank"
@@ -152,7 +154,7 @@ export function DocumentViewerModal({
         </div>
 
         <div className="flex flex-1 items-start justify-center overflow-auto bg-slate-200/75 p-4 sm:p-8">
-          {doc.previewMode === "pdf" ? (
+          {doc.previewMode === "pdf" && doc.fileUrl ? (
             <div
               style={{ width: `${Math.round((760 * zoom) / 100)}px` }}
               className="max-w-none shrink-0 overflow-hidden rounded-sm border border-slate-200 bg-white shadow-lg"
@@ -163,7 +165,7 @@ export function DocumentViewerModal({
                 className="h-[72vh] min-h-[600px] w-full bg-white"
               />
             </div>
-          ) : doc.previewMode === "image" ? (
+          ) : doc.previewMode === "image" && doc.fileUrl ? (
             <div
               style={{ width: `${Math.round((760 * zoom) / 100)}px` }}
               className="max-w-none shrink-0 rounded-sm border border-slate-200 bg-white p-3 shadow-lg sm:p-4"

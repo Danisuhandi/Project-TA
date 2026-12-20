@@ -6,6 +6,7 @@ import { parseEnv } from "@neon/env";
 import neonConfig from "../../../neon";
 
 export type {
+  AcademicDocument,
   DocumentKey,
   DocumentVerificationStatus,
   Prisma,

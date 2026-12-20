@@ -21,6 +21,7 @@ export interface RolePermissions {
   canViewRegistrations: boolean;
   canVerifyRegistrations: boolean;
   canExportRegistrations: boolean;
+  canManageAcademicDocs: boolean;
   canDeleteRegistrations: boolean;
   canManageUsers: boolean;
 }
@@ -30,6 +31,7 @@ export const ROLE_PERMISSIONS: Record<StaffRole, RolePermissions> = {
     canViewRegistrations: true,
     canVerifyRegistrations: true,
     canExportRegistrations: true,
+    canManageAcademicDocs: true,
     canDeleteRegistrations: true,
     canManageUsers: true,
   },
@@ -37,6 +39,7 @@ export const ROLE_PERMISSIONS: Record<StaffRole, RolePermissions> = {
     canViewRegistrations: true,
     canVerifyRegistrations: true,
     canExportRegistrations: true,
+    canManageAcademicDocs: true,
     canDeleteRegistrations: false,
     canManageUsers: false,
   },

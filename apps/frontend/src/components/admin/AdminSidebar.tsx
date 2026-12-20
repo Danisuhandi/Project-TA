@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ExternalLink,
+  FileText,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -99,6 +100,12 @@ export function AdminSidebar({
       label: "Data Pendaftar",
       icon: Users,
       count: pendingCount > 0 ? pendingCount : undefined,
+      visible: true,
+    },
+    {
+      key: "documents",
+      label: "Dokumen Akademik",
+      icon: FileText,
       visible: true,
     },
     {

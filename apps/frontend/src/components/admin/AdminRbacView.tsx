@@ -19,6 +19,7 @@ const PERMISSION_ROWS: readonly {
   { label: "Lihat Data Pendaftar", key: "canViewRegistrations" },
   { label: "Verifikasi Berkas & Status", key: "canVerifyRegistrations" },
   { label: "Export Data ke Excel", key: "canExportRegistrations" },
+  { label: "Kelola Dokumen Akademik", key: "canManageAcademicDocs" },
   { label: "Hapus Data Pendaftar", key: "canDeleteRegistrations" },
   { label: "Kelola Akun & Hak Akses", key: "canManageUsers" },
 ];

@@ -8,9 +8,11 @@ import type {
   AdminRegistrationDetail,
   AdminRegistrationListItem,
   RegistrationStatusCode,
+  SerializedAcademicDocument,
   StaffAccountItem,
   StaffRole,
 } from "@spmb/shared";
+import { AdminDocumentsView } from "./AdminDocumentsView";
 import { AdminHeader } from "./AdminHeader";
 import { AdminOverviewView } from "./AdminOverviewView";
 import { AdminRbacView } from "./AdminRbacView";
@@ -66,6 +68,9 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   const [totalCount, setTotalCount] = useState(0);
 
   const [staffUsers, setStaffUsers] = useState<StaffAccountItem[]>([]);
+  const [academicDocs, setAcademicDocs] = useState<
+    SerializedAcademicDocument[]
+  >([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -99,11 +104,12 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       if (statusFilter) params.set("status", statusFilter);
 
       try {
-        const [overviewRes, regRes, usersRes] = await Promise.all([
+        const [overviewRes, regRes, docsRes, usersRes] = await Promise.all([
           fetch("/api/admin/overview", { cache: "no-store" }),
           fetch(`/api/admin/registrations?${params.toString()}`, {
             cache: "no-store",
           }),
+          fetch("/api/admin/academic-documents", { cache: "no-store" }),
           user.role === "SUPERADMIN"
             ? fetch("/api/admin/users", { cache: "no-store" })
             : Promise.resolve(null),
@@ -145,6 +151,13 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
             setTotalPages(data.pagination?.totalPages ?? 1);
             setTotalCount(data.pagination?.total ?? 0);
           }
+        }
+
+        if (docsRes.ok) {
+          const data = (await docsRes.json()) as {
+            items?: SerializedAcademicDocument[];
+          };
+          if (active) setAcademicDocs(data.items ?? []);
         }
 
         if (usersRes && usersRes.ok) {
@@ -308,6 +321,29 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                 onDeleteRegistration={(item) =>
                   void handleDeleteRegistration(item)
                 }
+              />
+            ) : null}
+
+            {activeSection === "documents" ? (
+              <AdminDocumentsView
+                documents={academicDocs}
+                loading={isLoading}
+                onSaved={(saved, isNew) => {
+                  setAcademicDocs((prev) =>
+                    isNew
+                      ? [saved, ...prev]
+                      : prev.map((d) => (d.id === saved.id ? saved : d))
+                  );
+                  showToast(
+                    isNew
+                      ? `Dokumen "${saved.title}" ditambahkan.`
+                      : `Dokumen "${saved.title}" diperbarui.`
+                  );
+                }}
+                onDeleted={(id) => {
+                  setAcademicDocs((prev) => prev.filter((d) => d.id !== id));
+                  showToast("Dokumen akademik dihapus.");
+                }}
               />
             ) : null}
 
