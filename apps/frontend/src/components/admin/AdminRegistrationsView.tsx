@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Download,
   Eye,
   FileSearch,
   Search,
@@ -14,6 +15,7 @@ import type {
   RegistrationStatusCode,
   StaffRole,
 } from "@spmb/shared";
+import { AdminPageBanner } from "./AdminPageBanner";
 import { AdminSelect, type AdminSelectOption } from "./AdminSelect";
 import { STATUS_BADGE_STYLE, STATUS_LABEL_SHORT } from "./admin-utils";
 import { RegistrationMobileList } from "./RegistrationMobileList";
@@ -45,6 +47,8 @@ interface AdminRegistrationsViewProps {
   totalPages: number;
   totalCount: number;
   role: StaffRole;
+  isExporting: boolean;
+  onExportExcel: () => void;
   onSearchChange: (value: string) => void;
   onStatusChange: (status: "" | RegistrationStatusCode) => void;
   onPageChange: (nextPage: number) => void;
@@ -61,6 +65,8 @@ export function AdminRegistrationsView({
   totalPages,
   totalCount,
   role,
+  isExporting,
+  onExportExcel,
   onSearchChange,
   onStatusChange,
   onPageChange,
@@ -79,9 +85,25 @@ export function AdminRegistrationsView({
   });
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
+      <AdminPageBanner
+        title="Data Pendaftar"
+        subtitle="Kelola berkas persyaratan, verifikasi kelulusan, dan cetak formulir siswa."
+        actions={
+          <button
+            type="button"
+            onClick={onExportExcel}
+            disabled={isExporting}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3.5 text-xs font-semibold text-[#003696] transition-colors hover:bg-blue-50 disabled:opacity-60"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+            <span>{isExporting ? "Menyiapkan..." : "Export Excel"}</span>
+          </button>
+        }
+      />
+
       {/* Toolbar Pencarian & Filter */}
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1 sm:max-w-sm">
             <Search
@@ -114,7 +136,7 @@ export function AdminRegistrationsView({
                 key={filter.label}
                 type="button"
                 onClick={() => onStatusChange(filter.value)}
-                className={`h-9 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
+                className={`h-9 cursor-pointer rounded-lg px-3.5 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-[#003696] text-white"
                     : "bg-[#F1F5F9] text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
@@ -125,16 +147,16 @@ export function AdminRegistrationsView({
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* Tabel Data Pendaftar */}
-      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs">
+      <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
         {loading ? (
           <div className="flex items-center justify-center py-16 text-sm text-slate-400">
             Memuat data pendaftar...
           </div>
         ) : visibleItems.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
+          <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
             <FileSearch className="h-9 w-9 text-slate-300" strokeWidth={1.75} />
             <p className="mt-2.5 text-sm font-medium text-slate-600">
               Tidak ada data pendaftar yang cocok
@@ -146,12 +168,12 @@ export function AdminRegistrationsView({
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200/80 bg-[#F8FAFC] text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                    <th className="px-5 py-3">No. Registrasi</th>
-                    <th className="px-4 py-3">Calon Siswa</th>
-                    <th className="px-4 py-3">Orang Tua / WA</th>
-                    <th className="px-4 py-3">Berkas</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-5 py-3 text-right">Aksi</th>
+                    <th className="px-5 py-3.5">No. Registrasi</th>
+                    <th className="px-4 py-3.5">Calon Siswa</th>
+                    <th className="px-4 py-3.5">Orang Tua / WA</th>
+                    <th className="px-4 py-3.5">Berkas</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-5 py-3.5 text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -232,7 +254,7 @@ export function AdminRegistrationsView({
           </>
         )}
 
-        <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-xs text-slate-500 sm:px-5">
+        <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3.5 text-xs text-slate-500">
           <span>
             Total <strong className="text-slate-800">{totalCount}</strong>{" "}
             pendaftar
@@ -261,7 +283,7 @@ export function AdminRegistrationsView({
             </button>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

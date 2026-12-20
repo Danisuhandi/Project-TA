@@ -29,12 +29,6 @@ interface AdminDashboardShellProps {
   };
 }
 
-const SECTION_HEADINGS: Record<AdminSectionKey, string> = {
-  overview: "Ringkasan SPMB",
-  registrations: "Data Pendaftar",
-  rbac: "Kelola Akses",
-};
-
 const EMPTY_STATS: AdminOverviewStats = {
   total: 0,
   menungguVerifikasi: 0,
@@ -217,15 +211,12 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   return (
     <div className="flex h-dvh flex-col bg-[#F8FAFC] text-slate-900">
       <AdminHeader
-        activeSection={activeSection}
         rail={rail}
         isRefreshing={isLoading}
-        isExporting={isExporting}
         user={user}
         onToggleRail={() => setRail((prev) => !prev)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onRefresh={refreshActive}
-        onExportExcel={() => void handleExportExcel()}
       />
 
       <div className="flex min-h-0 flex-1">
@@ -240,15 +231,13 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         />
 
         <main className="min-w-0 flex-1 overflow-auto p-4">
-          <div className="mx-auto w-full max-w-[1360px] space-y-4">
-            <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-              {SECTION_HEADINGS[activeSection]}
-            </h1>
-
+          <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-4">
             {activeSection === "overview" ? (
               <AdminOverviewView
                 stats={stats}
                 recentRegistrations={recentRegistrations}
+                isExporting={isExporting}
+                onExportExcel={() => void handleExportExcel()}
                 onViewAll={jumpToRegistrations}
                 onSelectRegistration={(id) => void handleOpenDetail(id)}
               />
@@ -264,6 +253,8 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                 totalPages={totalPages}
                 totalCount={totalCount}
                 role={user.role}
+                isExporting={isExporting}
+                onExportExcel={() => void handleExportExcel()}
                 onSearchChange={(val) => {
                   setSearch(val);
                   setPage(1);

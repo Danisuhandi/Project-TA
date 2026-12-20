@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Pencil, X } from "lucide-react";
 import { ROLE_PERMISSIONS, type StaffAccountItem } from "@spmb/shared";
+import { AdminPageBanner } from "./AdminPageBanner";
 import { AdminRbacEditModal } from "./AdminRbacEditModal";
 
 interface AdminRbacViewProps {
@@ -30,19 +31,24 @@ export function AdminRbacView({
   const [editing, setEditing] = useState<StaffAccountItem | null>(null);
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
+      <AdminPageBanner
+        title="Kelola Akses"
+        subtitle="Pengaturan akun Superadmin, Admin operasional, dan matriks izin RBAC."
+      />
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {loading ? (
-          <div className="col-span-2 rounded-xl border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-400 shadow-xs">
+          <div className="col-span-2 rounded-2xl border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-400 shadow-xs">
             Memuat daftar akun...
           </div>
         ) : (
           users.map((account) => {
             const isSuper = account.role === "SUPERADMIN";
             return (
-              <div
+              <section
                 key={account.id}
-                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs"
+                className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -65,9 +71,9 @@ export function AdminRbacView({
                       {account.isActive ? "Aktif" : "Nonaktif"}
                     </span>
                   </div>
-                  <h3 className="mt-3 truncate text-base font-semibold text-slate-900">
+                  <h2 className="mt-3 truncate text-base font-semibold text-slate-900">
                     {account.name}
-                  </h3>
+                  </h2>
                   <p className="mt-0.5 truncate text-xs text-slate-500">
                     {account.email}
                   </p>
@@ -76,19 +82,19 @@ export function AdminRbacView({
                 <button
                   type="button"
                   onClick={() => setEditing(account)}
-                  className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#003696] hover:bg-[#003696] hover:text-white"
+                  className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#003696] hover:bg-[#003696] hover:text-white"
                 >
                   <Pencil className="h-3.5 w-3.5" strokeWidth={2} />
                   <span>Edit</span>
                 </button>
-              </div>
+              </section>
             );
           })
         )}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs">
-        <div className="border-b border-slate-200/80 px-5 py-3.5">
+      <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+        <div className="border-b border-slate-200/80 px-5 py-4">
           <h2 className="text-sm font-semibold text-slate-900">
             Matriks Hak Akses (RBAC)
           </h2>
@@ -98,25 +104,25 @@ export function AdminRbacView({
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
               <tr className="bg-[#F8FAFC] text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-                <th className="px-5 py-3">Fitur / Izin</th>
-                <th className="px-4 py-3 text-center">Superadmin</th>
-                <th className="px-4 py-3 text-center">Admin</th>
+                <th className="px-5 py-3.5">Fitur / Izin</th>
+                <th className="px-4 py-3.5 text-center">Superadmin</th>
+                <th className="px-4 py-3.5 text-center">Admin</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {PERMISSION_ROWS.map((row) => (
                 <tr key={row.key}>
-                  <td className="px-5 py-3 font-medium text-slate-800">
+                  <td className="px-5 py-3.5 font-medium text-slate-800">
                     {row.label}
                   </td>
-                  <td className="px-4 py-3 text-center">
+                  <td className="px-4 py-3.5 text-center">
                     {ROLE_PERMISSIONS.SUPERADMIN[row.key] ? (
                       <Check className="mx-auto h-4 w-4 text-emerald-600" />
                     ) : (
                       <X className="mx-auto h-4 w-4 text-slate-300" />
                     )}
                   </td>
-                  <td className="px-4 py-3 text-center">
+                  <td className="px-4 py-3.5 text-center">
                     {ROLE_PERMISSIONS.ADMIN[row.key] ? (
                       <Check className="mx-auto h-4 w-4 text-emerald-600" />
                     ) : (
@@ -128,7 +134,7 @@ export function AdminRbacView({
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
       {editing ? (
         <AdminRbacEditModal

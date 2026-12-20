@@ -1,15 +1,25 @@
 "use client";
 
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Download,
+  Users,
+} from "lucide-react";
 import type {
   AdminOverviewStats,
   AdminRegistrationListItem,
   RegistrationStatusCode,
 } from "@spmb/shared";
+import { AdminPageBanner } from "./AdminPageBanner";
 import { OverviewRecentTable } from "./OverviewRecentTable";
 
 interface AdminOverviewViewProps {
   stats: AdminOverviewStats;
   recentRegistrations: AdminRegistrationListItem[];
+  isExporting: boolean;
+  onExportExcel: () => void;
   onViewAll: (status?: "" | RegistrationStatusCode) => void;
   onSelectRegistration: (id: string) => void;
 }
@@ -17,26 +27,46 @@ interface AdminOverviewViewProps {
 export function AdminOverviewView({
   stats,
   recentRegistrations,
+  isExporting,
+  onExportExcel,
   onViewAll,
   onSelectRegistration,
 }: AdminOverviewViewProps) {
   const kpiCards: Array<{
     label: string;
+    caption: string;
     value: number;
     filter: "" | RegistrationStatusCode;
+    icon: typeof Users;
   }> = [
-    { label: "Total Pendaftar", value: stats.total, filter: "" },
+    {
+      label: "Total Pendaftar",
+      caption: "Seluruh formulir masuk",
+      value: stats.total,
+      filter: "",
+      icon: Users,
+    },
     {
       label: "Menunggu Verifikasi",
+      caption: "Antrean pemeriksaan",
       value: stats.menungguVerifikasi,
       filter: "MENUNGGU_VERIFIKASI",
+      icon: Clock,
     },
     {
       label: "Perlu Revisi",
+      caption: "Menunggu perbaikan berkas",
       value: stats.perluRevisi,
       filter: "PERLU_REVISI_BERKAS",
+      icon: AlertTriangle,
     },
-    { label: "Diterima", value: stats.diterima, filter: "DITERIMA" },
+    {
+      label: "Diterima",
+      caption: "Lulus verifikasi panitia",
+      value: stats.diterima,
+      filter: "DITERIMA",
+      icon: CheckCircle2,
+    },
   ];
 
   const safeTotal = Math.max(1, stats.total);
@@ -64,25 +94,59 @@ export function AdminOverviewView({
   const verifiedRate =
     stats.total > 0 ? Math.round((stats.diterima / stats.total) * 100) : 0;
 
-  return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        {kpiCards.map((card) => (
+  const statGrid = (
+    <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      {kpiCards.map((card) => {
+        const Icon = card.icon;
+        return (
           <button
             key={card.label}
             type="button"
             onClick={() => onViewAll(card.filter)}
-            className="cursor-pointer rounded-xl border border-slate-200/80 bg-white p-4 text-left shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50/50 sm:p-5"
+            className="flex min-w-0 cursor-pointer flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-xs transition-colors hover:border-[#003696]/30 hover:bg-[#FAFBFD]"
           >
-            <p className="truncate text-xs font-medium text-slate-500">
-              {card.label}
-            </p>
-            <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 tabular-nums sm:text-3xl">
-              {card.value}
-            </p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#003696]/10 text-[#003696]">
+                <Icon className="h-4.5 w-4.5" strokeWidth={2} />
+              </span>
+              <p className="truncate text-xs font-medium text-slate-600 sm:text-sm">
+                {card.label}
+              </p>
+            </div>
+            <div className="mt-auto flex flex-col gap-1">
+              <p
+                className={`text-2xl leading-none font-semibold tracking-tight tabular-nums sm:text-3xl ${
+                  card.value === 0 ? "text-slate-400" : "text-slate-900"
+                }`}
+              >
+                {card.value}
+              </p>
+              <p className="truncate text-xs text-slate-500">{card.caption}</p>
+            </div>
           </button>
-        ))}
-      </div>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <AdminPageBanner
+        title="Ringkasan SPMB"
+        subtitle="Pantauan pendaftaran calon peserta didik Tahun Ajaran 2027/2028."
+        actions={
+          <button
+            type="button"
+            onClick={onExportExcel}
+            disabled={isExporting}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3.5 text-xs font-semibold text-[#003696] transition-colors hover:bg-blue-50 disabled:opacity-60"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+            <span>{isExporting ? "Menyiapkan..." : "Export Excel"}</span>
+          </button>
+        }
+        stats={statGrid}
+      />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <OverviewRecentTable
@@ -91,7 +155,7 @@ export function AdminOverviewView({
           onSelectRegistration={onSelectRegistration}
         />
 
-        <div className="flex flex-col justify-between gap-5 rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-4">
+        <section className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-4">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
               Progres Verifikasi
@@ -121,7 +185,7 @@ export function AdminOverviewView({
             </div>
           </div>
 
-          <div className="rounded-lg bg-[#F8FAFC] p-3.5 ring-1 ring-slate-200/70">
+          <div className="rounded-xl bg-[#F8FAFC] p-4 ring-1 ring-slate-200/70">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">
                 Rasio Diterima
@@ -130,13 +194,13 @@ export function AdminOverviewView({
                 {verifiedRate}%
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-slate-500">
+            <p className="mt-1 text-xs text-slate-500">
               {stats.menungguVerifikasi > 0
                 ? `${stats.menungguVerifikasi} pendaftar menunggu pemeriksaan berkas.`
                 : "Seluruh antrean verifikasi telah diperiksa."}
             </p>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

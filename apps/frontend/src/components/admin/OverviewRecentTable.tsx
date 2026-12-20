@@ -16,7 +16,7 @@ export function OverviewRecentTable({
   onSelectRegistration,
 }: OverviewRecentTableProps) {
   return (
-    <div className="flex flex-col rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-8">
+    <section className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-8">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-slate-900">
           Pendaftar Terbaru
@@ -32,7 +32,7 @@ export function OverviewRecentTable({
       </div>
 
       {recentRegistrations.length === 0 ? (
-        <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-lg bg-[#F8FAFC] py-14 text-center">
+        <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-xl bg-[#F8FAFC] py-14 text-center">
           <FileCheck2 className="h-8 w-8 text-slate-300" strokeWidth={1.75} />
           <p className="mt-2.5 text-sm font-medium text-slate-600">
             Belum ada pendaftar masuk
@@ -83,6 +83,6 @@ export function OverviewRecentTable({
           </table>
         </div>
       )}
-    </div>
+    </section>
   );
 }

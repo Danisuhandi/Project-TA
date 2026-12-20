@@ -1,17 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Menu, PanelLeft, RefreshCw } from "lucide-react";
+import { Menu, PanelLeft, RefreshCw } from "lucide-react";
 import type { StaffRole } from "@spmb/shared";
 import { MEDIA_ASSETS } from "@/lib/media-assets";
 import { AdminUserMenu } from "./AdminUserMenu";
-import type { AdminSectionKey } from "./admin-utils";
 
 interface AdminHeaderProps {
-  activeSection: AdminSectionKey;
   rail: boolean;
   isRefreshing: boolean;
-  isExporting: boolean;
   user: {
     name: string;
     email: string;
@@ -20,19 +17,15 @@ interface AdminHeaderProps {
   onToggleRail: () => void;
   onOpenMobileMenu: () => void;
   onRefresh: () => void;
-  onExportExcel: () => void;
 }
 
 export function AdminHeader({
-  activeSection,
   rail,
   isRefreshing,
-  isExporting,
   user,
   onToggleRail,
   onOpenMobileMenu,
   onRefresh,
-  onExportExcel,
 }: AdminHeaderProps) {
   return (
     <header className="flex h-14 shrink-0 items-center border-b border-slate-200/80 bg-white px-4">
@@ -64,26 +57,12 @@ export function AdminHeader({
               SPMB My Dolphin
             </p>
             <p className="hidden truncate text-[11px] text-slate-500 sm:block">
-              Panel Panitia Penerimaan
+              SD My Dolphin Christian School
             </p>
           </div>
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          {activeSection !== "rbac" ? (
-            <button
-              type="button"
-              onClick={onExportExcel}
-              disabled={isExporting}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-[#003696] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#002875] disabled:opacity-60"
-            >
-              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              <span className="hidden sm:inline">
-                {isExporting ? "Menyiapkan..." : "Export Excel"}
-              </span>
-            </button>
-          ) : null}
-
           <button
             type="button"
             onClick={onRefresh}

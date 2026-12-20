@@ -116,7 +116,7 @@ export function AdminSidebar({
       {/* Desktop Floating White Sidebar Card */}
       <nav
         aria-label="Menu Admin"
-        className={`my-4 ml-4 hidden min-h-0 shrink-0 flex-col rounded-xl border border-slate-200/80 bg-white py-3 shadow-xs transition-[width] duration-150 md:flex ${
+        className={`my-4 ml-4 hidden min-h-0 shrink-0 flex-col rounded-2xl border border-slate-200/80 bg-white py-4 shadow-xs transition-[width] duration-150 md:flex ${
           rail ? "w-16" : "w-60"
         }`}
       >
