@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import type {
   AdminOverviewStats,
   AdminRegistrationDetail,
@@ -66,15 +67,14 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     useState<AdminRegistrationDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
 
   const showToast = (message: string) => {
     setToast(message);
     window.setTimeout(() => setToast(null), 3200);
   };
 
-  const [refreshTick, setRefreshTick] = useState(0);
-
-  const refreshActive = useCallback(async () => {
+  const refreshActive = useCallback(() => {
     setIsLoading(true);
     setRefreshTick((prev) => prev + 1);
   }, []);
@@ -173,7 +173,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     });
     if (res.ok) {
       showToast(`Data ${item.namaLengkap} dihapus.`);
-      void refreshActive();
+      refreshActive();
     } else {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       showToast(data.error ?? "Gagal menghapus pendaftar.");
@@ -200,13 +200,22 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     }
   };
 
+  const jumpToRegistrations = (nextStatus?: "" | RegistrationStatusCode) => {
+    if (nextStatus !== undefined) {
+      setStatusFilter(nextStatus);
+      setPage(1);
+    }
+    setActiveSection("registrations");
+  };
+
   return (
-    <div className="min-h-dvh bg-[#F5F7FB] text-slate-900">
+    <div className="min-h-dvh bg-[#F4F7FC] text-slate-900">
       <AdminSidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
+        pendingCount={stats.menungguVerifikasi}
         user={user}
       />
 
@@ -214,32 +223,36 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         <AdminHeader
           activeSection={activeSection}
           role={user.role}
+          quickSearch={search}
           isRefreshing={isLoading}
           isExporting={isExporting}
+          onQuickSearchChange={(val) => {
+            setSearch(val);
+            setPage(1);
+            if (val.trim()) setActiveSection("registrations");
+          }}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onRefresh={() => void refreshActive()}
+          onRefresh={refreshActive}
           onExportExcel={() => void handleExportExcel()}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {toast ? (
-            <div className="mb-4 rounded-xl bg-[#003696] px-4 py-2.5 text-xs font-semibold text-white shadow-sm">
-              {toast}
-            </div>
-          ) : null}
-
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8">
           {activeSection === "overview" ? (
             <AdminOverviewView
+              userName={user.name}
+              role={user.role}
               stats={stats}
               recentRegistrations={recentRegistrations}
-              onViewAll={() => setActiveSection("registrations")}
+              onViewAll={jumpToRegistrations}
               onSelectRegistration={(id) => void handleOpenDetail(id)}
+              onOpenRbac={() => setActiveSection("rbac")}
             />
           ) : null}
 
           {activeSection === "registrations" ? (
             <AdminRegistrationsView
               items={items}
+              stats={stats}
               loading={isLoading}
               search={search}
               statusFilter={statusFilter}
@@ -272,12 +285,20 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                   prev.map((u) => (u.id === updated.id ? updated : u))
                 );
                 showToast(`Akun ${updated.name} berhasil diperbarui.`);
-                void refreshActive();
+                refreshActive();
               }}
             />
           ) : null}
         </main>
       </div>
+
+      {/* Floating Toast */}
+      {toast ? (
+        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl bg-[#002875] px-4 py-3 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">
+          <CheckCircle2 className="h-4 w-4 text-emerald-400" strokeWidth={2.2} />
+          <span>{toast}</span>
+        </div>
+      ) : null}
 
       {selectedId ? (
         <RegistrationDetailModal
@@ -291,7 +312,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
           onSaved={(updated) => {
             setSelectedDetail(updated);
             showToast(`Verifikasi ${updated.namaLengkap} disimpan.`);
-            void refreshActive();
+            refreshActive();
           }}
         />
       ) : null}
