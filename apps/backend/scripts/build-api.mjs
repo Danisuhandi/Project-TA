@@ -6,7 +6,7 @@ import { build } from "esbuild";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const backendRoot = path.resolve(__dirname, "..");
 
-mkdirSync(path.join(backendRoot, "api"), { recursive: true });
+mkdirSync(path.join(backendRoot, "dist"), { recursive: true });
 mkdirSync(path.join(backendRoot, "public"), { recursive: true });
 writeFileSync(
   path.join(backendRoot, "public/robots.txt"),
@@ -15,7 +15,7 @@ writeFileSync(
 
 await build({
   entryPoints: [path.join(backendRoot, "src/vercel-entry.ts")],
-  outfile: path.join(backendRoot, "api/index.mjs"),
+  outfile: path.join(backendRoot, "dist/vercel-entry.mjs"),
   bundle: true,
   format: "esm",
   platform: "node",
@@ -41,4 +41,4 @@ await build({
   ],
 });
 
-console.log("Built apps/backend/api/index.mjs successfully.");
+console.log("Built apps/backend/dist/vercel-entry.mjs successfully.");
