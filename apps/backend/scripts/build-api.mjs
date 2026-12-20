@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -8,6 +8,10 @@ const backendRoot = path.resolve(__dirname, "..");
 
 mkdirSync(path.join(backendRoot, "api"), { recursive: true });
 mkdirSync(path.join(backendRoot, "public"), { recursive: true });
+writeFileSync(
+  path.join(backendRoot, "public/robots.txt"),
+  "User-agent: *\nDisallow: /\n"
+);
 
 await build({
   entryPoints: [path.join(backendRoot, "src/vercel-entry.ts")],
