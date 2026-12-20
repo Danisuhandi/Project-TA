@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import { adminRegistrationRoutes } from "./routes/admin-registrations";
 import { adminUserRoutes } from "./routes/admin-users";
 import { authRoutes } from "./routes/auth";
@@ -14,15 +15,15 @@ const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+app.use("*", secureHeaders());
+
 app.use(
   "/api/*",
   cors({
     origin: (origin) => {
-      if (!origin) return allowedOrigins[0] ?? "*";
-      if (allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
-        return origin;
-      }
-      return allowedOrigins[0] ?? "";
+      if (!origin) return "";
+      if (allowedOrigins.includes(origin)) return origin;
+      return "";
     },
     allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
@@ -34,15 +35,6 @@ app.get("/", (c) =>
   c.json({
     service: "spmb-my-dolphin-api",
     status: "ok",
-    endpoints: [
-      "GET /api/health",
-      "POST /api/auth/verify",
-      "POST /api/uploads",
-      "DELETE /api/uploads",
-      "GET /api/registrations?q=...",
-      "GET /api/registrations/stats",
-      "POST /api/registrations",
-    ],
   })
 );
 
@@ -52,5 +44,12 @@ app.route("/api/uploads", uploadRoutes);
 app.route("/api/registrations", registrationRoutes);
 app.route("/api/admin", adminRegistrationRoutes);
 app.route("/api/admin/users", adminUserRoutes);
+
+app.notFound((c) => c.json({ error: "Endpoint tidak ditemukan." }, 404));
+
+app.onError((err, c) => {
+  console.error("Unhandled backend API error:", err);
+  return c.json({ error: "Terjadi kesalahan internal pada server." }, 500);
+});
 
 export default app;

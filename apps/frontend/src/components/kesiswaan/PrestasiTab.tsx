@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  Building2,
-  MapPin,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { ArrowUpRight, Building2, MapPin, UserRound } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { InstagramIcon } from "@/components/shared/InstagramIcon";
 import { PaginationBar } from "@/components/shared/PaginationBar";
@@ -169,14 +163,7 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
               </div>
 
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-blue-100">
-                  <Sparkles
-                    className="h-3 w-3 text-amber-300"
-                    strokeWidth={1.75}
-                  />
-                  <span>Galeri Resmi Sekolah</span>
-                </span>
-                <h3 className="mt-1.5 text-base leading-snug font-extrabold text-white sm:text-lg">
+                <h3 className="text-base leading-snug font-extrabold text-white sm:text-lg">
                   Lihat Prestasi &amp; Kegiatan Lainnya
                 </h3>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-blue-100/85 sm:text-sm">

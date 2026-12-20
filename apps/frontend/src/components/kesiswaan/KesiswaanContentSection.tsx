@@ -1,10 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Users } from "lucide-react";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
-import { AchievementDetailModal } from "./AchievementDetailModal";
 import {
   ACHIEVEMENTS_LIST,
   type AchievementItem,
@@ -14,6 +13,12 @@ import { EkskulTab } from "./EkskulTab";
 import { KarakterTab } from "./KarakterTab";
 import { PrestasiTab } from "./PrestasiTab";
 import { TataTertibTab } from "./TataTertibTab";
+
+const AchievementDetailModal = dynamic(
+  () =>
+    import("./AchievementDetailModal").then((m) => m.AchievementDetailModal),
+  { ssr: false }
+);
 
 type KesiswaanTab = "tata-tertib" | "prestasi" | "karakter" | "ekskul";
 
@@ -44,21 +49,20 @@ export function KesiswaanContentSection() {
 
   const countBadge =
     activeTab === "prestasi" ? (
-      <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
-        {ACHIEVEMENTS_LIST.length} Prestasi Tercatat
+      <span className="inline-flex rounded-lg border border-slate-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+        {ACHIEVEMENTS_LIST.length} Prestasi
       </span>
     ) : activeTab === "ekskul" ? (
-      <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
-        {EXTRACURRICULARS_LIST.length} Cabang Ekskul
+      <span className="inline-flex rounded-lg border border-slate-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+        {EXTRACURRICULARS_LIST.length} Ekskul
       </span>
     ) : null;
 
   return (
-    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-8 sm:py-10">
+    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-6 sm:py-8">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <PageSectionHeader
           badgeLabel="Kesiswaan"
-          badgeIcon={Users}
           title={KESISWAAN_SECTION_TITLES[activeTab]}
           rightSlot={countBadge}
         />

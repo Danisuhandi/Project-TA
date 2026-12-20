@@ -1,4 +1,3 @@
-import * as XLSX from "xlsx";
 import type {
   AdminRegistrationDetail,
   DocumentStatusCode,
@@ -86,9 +85,10 @@ export function formatWhatsAppLink(phone: string, message?: string): string {
   return `https://wa.me/${normalized}${query}`;
 }
 
-export function exportRegistrationsToExcel(
+export async function exportRegistrationsToExcel(
   items: AdminRegistrationDetail[]
-): void {
+): Promise<void> {
+  const XLSX = await import("xlsx");
   const rows = items.map((item, idx) => ({
     No: idx + 1,
     "No. Registrasi": item.registrationNumber,

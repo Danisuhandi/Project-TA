@@ -1,8 +1,40 @@
 import { NextResponse } from "next/server";
 import { getApiBaseUrl, getBackendAuthHeaders } from "@/lib/api-client";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+function enforcePublicRateLimit(request: Request, pathname: string) {
+  const ip = getClientIp(request);
+  const method = request.method.toUpperCase();
+
+  if (pathname.startsWith("/api/uploads")) {
+    return checkRateLimit("uploads", ip, 25, 10 * 60_000);
+  }
+  if (pathname.startsWith("/api/registrations") && method === "POST") {
+    return checkRateLimit("reg-submit", ip, 10, 10 * 60_000);
+  }
+  if (pathname.startsWith("/api/registrations") && method === "GET") {
+    return checkRateLimit("reg-lookup", ip, 30, 60_000);
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 async function forwardToBackend(request: Request): Promise<Response> {
   const incomingUrl = new URL(request.url);
+  const rate = enforcePublicRateLimit(request, incomingUrl.pathname);
+
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "Terlalu banyak permintaan dalam waktu singkat. Silakan coba lagi nanti.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
   const targetUrl = `${getApiBaseUrl()}${incomingUrl.pathname}${incomingUrl.search}`;
 
   const headers = new Headers(getBackendAuthHeaders());
@@ -21,6 +53,7 @@ async function forwardToBackend(request: Request): Promise<Response> {
       headers,
       body,
       cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
     });
 
     const responseHeaders = new Headers();
@@ -28,6 +61,7 @@ async function forwardToBackend(request: Request): Promise<Response> {
     if (upstreamContentType) {
       responseHeaders.set("content-type", upstreamContentType);
     }
+    responseHeaders.set("cache-control", "no-store, max-age=0");
 
     return new Response(await upstream.arrayBuffer(), {
       status: upstream.status,

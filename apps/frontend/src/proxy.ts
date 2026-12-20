@@ -31,30 +31,27 @@ const { auth } = NextAuth({
 export default auth((req) => {
   const { pathname } = req.nextUrl;
   const session = req.auth;
+  const hasValidRole =
+    session?.user?.role === "ADMIN" || session?.user?.role === "SUPERADMIN";
 
   const isAdminRoute = pathname.startsWith("/admin");
   const isLegacyKepsekRoute = pathname.startsWith("/kepala-sekolah");
 
-  if (!session && (isAdminRoute || isLegacyKepsekRoute)) {
+  if (!hasValidRole && (isAdminRoute || isLegacyKepsekRoute)) {
     const loginUrl = new URL("/login-staf", req.nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", "/admin");
     return NextResponse.redirect(loginUrl);
   }
 
-  if (session && (pathname === "/login-staf" || isLegacyKepsekRoute)) {
+  if (hasValidRole && (pathname === "/login-staf" || isLegacyKepsekRoute)) {
     return NextResponse.redirect(new URL("/admin", req.nextUrl.origin));
   }
 
-  if (
-    session &&
-    isAdminRoute &&
-    session.user.role !== "ADMIN" &&
-    session.user.role !== "SUPERADMIN"
-  ) {
-    return NextResponse.redirect(new URL("/login-staf", req.nextUrl.origin));
+  const res = NextResponse.next();
+  if (isAdminRoute || pathname === "/login-staf") {
+    res.headers.set("Cache-Control", "no-store, max-age=0");
   }
-
-  return NextResponse.next();
+  return res;
 });
 
 export const config = {

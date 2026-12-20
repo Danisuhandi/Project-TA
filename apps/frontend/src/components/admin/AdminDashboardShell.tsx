@@ -1,6 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
+import { AlertCircle } from "lucide-react";
 import type {
   AdminOverviewStats,
   AdminRegistrationDetail,
@@ -18,7 +20,12 @@ import {
   exportRegistrationsToExcel,
   type AdminSectionKey,
 } from "./admin-utils";
-import { RegistrationDetailModal } from "./RegistrationDetailModal";
+
+const RegistrationDetailModal = dynamic(
+  () =>
+    import("./RegistrationDetailModal").then((m) => m.RegistrationDetailModal),
+  { ssr: false }
+);
 
 interface AdminDashboardShellProps {
   user: {
@@ -66,6 +73,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   const [selectedDetail, setSelectedDetail] =
     useState<AdminRegistrationDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -103,6 +111,19 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
 
         if (!active) return;
 
+        if (overviewRes.status === 401 || regRes.status === 401) {
+          setLoadError("Sesi login Anda telah berakhir. Silakan login kembali.");
+          return;
+        }
+
+        if (!overviewRes.ok || !regRes.ok) {
+          setLoadError(
+            "Sebagian data gagal dimuat dari server. Silakan coba muat ulang."
+          );
+        } else {
+          setLoadError(null);
+        }
+
         if (overviewRes.ok) {
           const data = (await overviewRes.json()) as {
             stats?: AdminOverviewStats;
@@ -131,6 +152,10 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
             users?: StaffAccountItem[];
           };
           if (active) setStaffUsers(data.users ?? []);
+        }
+      } catch {
+        if (active) {
+          setLoadError("Gagal terhubung ke server. Periksa koneksi internet Anda.");
         }
       } finally {
         if (active) setIsLoading(false);
@@ -193,7 +218,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       );
       if (!res.ok) return;
       const data = (await res.json()) as { items?: AdminRegistrationDetail[] };
-      exportRegistrationsToExcel(data.items ?? []);
+      await exportRegistrationsToExcel(data.items ?? []);
       showToast("File Excel berhasil diunduh.");
     } finally {
       setIsExporting(false);
@@ -232,6 +257,21 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
 
         <main className="min-w-0 flex-1 overflow-auto p-4">
           <div className="flex w-full flex-col gap-4">
+            {loadError ? (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
+                <div className="flex items-center gap-2 font-medium">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>{loadError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={refreshActive}
+                  className="cursor-pointer rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                >
+                  Coba Lagi
+                </button>
+              </div>
+            ) : null}
             {activeSection === "overview" ? (
               <AdminOverviewView
                 stats={stats}

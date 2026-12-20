@@ -8,6 +8,7 @@ import {
 } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { SPMB_CHATBOT_SYSTEM_PROMPT } from "@/lib/chatbot-context";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 30;
 
@@ -35,6 +36,21 @@ function getMessageTextLength(message: UIMessage): number {
 }
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const rate = checkRateLimit("chat", ip, 15, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      {
+        error:
+          "Terlalu banyak pertanyaan dalam waktu singkat. Silakan tunggu sebentar.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
   const apiKey = getGeminiApiKey();
   if (!apiKey) {
     return NextResponse.json(

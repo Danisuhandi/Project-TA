@@ -1,27 +1,30 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { CalendarDays } from "lucide-react";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
 import { CalendarDocumentCard } from "./CalendarDocumentCard";
-import { DocumentViewerModal } from "./DocumentViewerModal";
 import {
   CALENDAR_DOCUMENTS,
   type CalendarDocument,
 } from "./data/calendar-data";
 
+const DocumentViewerModal = dynamic(
+  () => import("./DocumentViewerModal").then((m) => m.DocumentViewerModal),
+  { ssr: false }
+);
+
 export function AkademikContentSection() {
   const [selectedDoc, setSelectedDoc] = useState<CalendarDocument | null>(null);
 
   return (
-    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-8 sm:py-10">
+    <section className="min-h-[calc(100vh-200px)] overflow-x-clip bg-[#F5F7FB] py-6 sm:py-8">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <PageSectionHeader
           badgeLabel="Akademik"
-          badgeIcon={CalendarDays}
           title="Kalender Akademik"
           rightSlot={
-            <span className="inline-flex rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white tabular-nums">
+            <span className="inline-flex rounded-lg border border-slate-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
               {CALENDAR_DOCUMENTS.length} Dokumen
             </span>
           }
