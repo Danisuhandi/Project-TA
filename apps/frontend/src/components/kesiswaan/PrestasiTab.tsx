@@ -62,7 +62,7 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
                       src={item.imageUrl}
                       alt={item.title}
                       fill
-                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20" />
@@ -75,7 +75,6 @@ export function PrestasiTab({ onSelectAchievement }: PrestasiTabProps) {
                         alt="Logo SD My Dolphin Christian School"
                         width={36}
                         height={36}
-                        unoptimized
                         className="h-full w-full object-contain"
                       />
                     </div>

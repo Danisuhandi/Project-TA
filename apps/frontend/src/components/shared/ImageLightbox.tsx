@@ -51,7 +51,7 @@ export function ImageLightbox({
             src={src}
             alt={alt}
             fill
-            unoptimized
+            sizes="(max-width: 768px) 95vw, 672px"
             className="object-contain p-2"
           />
         </div>

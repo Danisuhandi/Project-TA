@@ -94,7 +94,7 @@ export function GuruStaffTab() {
                     src={member.photo}
                     alt={member.name}
                     fill
-                    unoptimized
+                    sizes="64px"
                     className="object-cover object-top"
                   />
                 </div>

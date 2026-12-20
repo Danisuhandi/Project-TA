@@ -1,6 +1,10 @@
 import { Hono } from "hono";
 import { prisma } from "@spmb/db";
-import { isUploadFieldKey, validateUploadFile } from "@spmb/shared";
+import {
+  hasValidFileSignature,
+  isUploadFieldKey,
+  validateUploadFile,
+} from "@spmb/shared";
 import {
   deleteSpmbFile,
   getSpmbFileSignedUrl,
@@ -32,6 +36,16 @@ uploadRoutes.post("/", async (c) => {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (!hasValidFileSignature(buffer, file.type)) {
+      return c.json(
+        {
+          error:
+            "Isi file tidak sesuai dengan format berkas yang diizinkan (file korup atau tidak valid).",
+        },
+        400
+      );
+    }
+
     const uploaded = await uploadSpmbFile({
       fieldKey: rawFieldKey,
       fileName: file.name,

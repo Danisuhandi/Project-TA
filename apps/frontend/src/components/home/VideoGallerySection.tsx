@@ -84,7 +84,7 @@ export function VideoGallerySection() {
                         src={video.thumbnailUrl}
                         alt={video.title}
                         fill
-                        unoptimized
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-[#002875]/35" />

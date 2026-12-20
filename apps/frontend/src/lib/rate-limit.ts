@@ -15,12 +15,18 @@ function cleanupExpired(now: number): void {
   }
 }
 
-export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
+export function getClientIpFromHeaders(headerList: {
+  get(name: string): string | null;
+}): string {
+  const forwarded = headerList.get("x-forwarded-for");
   if (forwarded) {
     return forwarded.split(",")[0]?.trim() || "unknown";
   }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
+  return headerList.get("x-real-ip")?.trim() || "unknown";
+}
+
+export function getClientIp(request: Request): string {
+  return getClientIpFromHeaders(request.headers);
 }
 
 export function checkRateLimit(

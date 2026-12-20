@@ -17,7 +17,7 @@ description: Standar ringkas desain UI, komponen, performa, dan keamanan SPMB SD
 
 ## 3. Komponen & Layout Admin
 - Layout T-shape: top bar `h-14`, sidebar floating putih collapsible (`w-60` ↔ `w-16`), konten `w-full` tanpa `mx-auto max-w` agar jarak seragam `16px` (`p-4`, `gap-4`, `my-4 ml-4`).
-- Dropdown admin wajib pakai `AdminSelect` (dilarang `<select>` native browser).
+- Dilarang memakai dialog/kontrol native browser (`window.alert`, `window.confirm`, `window.prompt`, `<select>`, atau checkbox/radio bawaan) di admin maupun halaman publik; wajib pakai `ConfirmDialog`, `CustomSelect`/`AdminSelect`, `ToggleSwitch`, dan `CustomCheckbox`.
 - Avatar profil & seluruh tombol khusus ikon wajib bulat (`rounded-full`) tanpa border/stroke.
 
 ## 4. Modularitas, Performa & Keamanan

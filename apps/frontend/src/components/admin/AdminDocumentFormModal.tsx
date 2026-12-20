@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FileText, Loader2, Trash2, Upload, X } from "lucide-react";
+import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import {
   validateAcademicFile,
   type SerializedAcademicDocument,
@@ -312,15 +313,11 @@ export function AdminDocumentFormModal({
             )}
           </div>
 
-          <label className="flex cursor-pointer items-center justify-between rounded-xl bg-[#F5F7FB] px-3.5 py-2.5 text-xs font-semibold text-slate-700">
-            <span>Tampilkan di halaman publik Akademik</span>
-            <input
-              type="checkbox"
-              checked={isPublished}
-              onChange={(e) => setIsPublished(e.target.checked)}
-              className="h-4 w-4 accent-[#003696]"
-            />
-          </label>
+          <ToggleSwitch
+            checked={isPublished}
+            onChange={setIsPublished}
+            label="Tampilkan di halaman publik Akademik"
+          />
 
           {errorMsg ? (
             <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">

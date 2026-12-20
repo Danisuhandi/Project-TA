@@ -16,7 +16,7 @@ export function PrincipalGreetingCard() {
               src={MEDIA_ASSETS.staff.erminaDeasya}
               alt="Ermina Deasya Zwesty, S.Pd., M.Pd."
               fill
-              unoptimized
+              sizes="(max-width: 640px) 160px, 192px"
               className="object-cover object-top"
             />
           </div>

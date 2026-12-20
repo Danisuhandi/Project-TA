@@ -1,5 +1,6 @@
 "use client";
 
+import { CustomCheckbox } from "@/components/ui/CustomCheckbox";
 import { PROGRAM_MINAT_OPTIONS } from "./data/daftar-constants";
 import {
   FieldError,
@@ -88,22 +89,18 @@ export function Step1SchoolInterestFields({
           {PROGRAM_MINAT_OPTIONS.map((program) => {
             const checked = formData.programMinat.includes(program);
             return (
-              <label
+              <CustomCheckbox
                 key={program}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                checked={checked}
+                onChange={() => toggleProgramMinat(program)}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   checked
                     ? "border-[#003696] bg-blue-50/60 text-[#003696]"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                 }`}
               >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => toggleProgramMinat(program)}
-                  className="h-4 w-4 rounded accent-[#003696]"
-                />
-                <span>{program}</span>
-              </label>
+                {program}
+              </CustomCheckbox>
             );
           })}
         </div>

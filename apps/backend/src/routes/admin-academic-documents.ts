@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { prisma } from "@spmb/db";
 import {
   createAcademicDocSchema,
+  hasValidFileSignature,
   updateAcademicDocSchema,
   validateAcademicFile,
 } from "@spmb/shared";
@@ -53,6 +54,16 @@ adminAcademicDocumentRoutes.post("/upload", async (c) => {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (!hasValidFileSignature(buffer, file.type)) {
+      return c.json(
+        {
+          error:
+            "Isi file tidak cocok dengan format yang dipilih. Pastikan file PDF/gambar valid.",
+        },
+        400
+      );
+    }
+
     const uploaded = await uploadAcademicFile({
       fileName: file.name,
       contentType: file.type,

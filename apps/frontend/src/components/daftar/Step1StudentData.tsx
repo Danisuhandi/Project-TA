@@ -2,6 +2,7 @@
 
 import { User } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { BLOOD_TYPES, RELIGION_OPTIONS } from "./data/daftar-constants";
 import {
   FieldError,
@@ -59,8 +60,22 @@ export function Step1StudentData({
                       value={option}
                       checked={selected}
                       onChange={() => updateField("jenisPendaftaran", option)}
-                      className="h-4 w-4 accent-[#003696]"
+                      className="sr-only"
                     />
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                        selected
+                          ? "border-[#003696] bg-[#003696]"
+                          : "border-slate-300 bg-white"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full bg-white transition-transform ${
+                          selected ? "scale-100" : "scale-0"
+                        }`}
+                      />
+                    </span>
                     <span className="text-sm font-bold text-slate-900">
                       {option}
                     </span>
@@ -130,8 +145,22 @@ export function Step1StudentData({
                   value={gender}
                   checked={formData.jenisKelamin === gender}
                   onChange={() => updateField("jenisKelamin", gender)}
-                  className="h-4 w-4 accent-[#003696]"
+                  className="sr-only"
                 />
+                <span
+                  aria-hidden="true"
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                    formData.jenisKelamin === gender
+                      ? "border-[#003696] bg-[#003696]"
+                      : "border-slate-300 bg-white"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full bg-white transition-transform ${
+                      formData.jenisKelamin === gender ? "scale-100" : "scale-0"
+                    }`}
+                  />
+                </span>
                 <span>{gender}</span>
               </label>
             ))}
@@ -173,35 +202,34 @@ export function Step1StudentData({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <FieldLabel htmlFor="golonganDarah" label="Golongan Darah" />
-            <select
+            <CustomSelect
               id="golonganDarah"
+              size="lg"
+              ariaLabel="Golongan Darah"
               value={formData.golonganDarah}
-              onChange={(e) => updateField("golonganDarah", e.target.value)}
-              className={INPUT_BASE_CLASS}
-            >
-              {BLOOD_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateField("golonganDarah", val)}
+              options={BLOOD_TYPES.map((type) => ({
+                value: type,
+                label: type,
+              }))}
+            />
           </div>
 
           <div>
             <FieldLabel htmlFor="agama" label="Agama" required />
-            <select
+            <CustomSelect
               id="agama"
+              size="lg"
+              ariaLabel="Agama"
+              placeholder="Pilih Agama"
+              invalid={Boolean(errors.agama)}
               value={formData.agama}
-              onChange={(e) => updateField("agama", e.target.value)}
-              className={errors.agama ? INPUT_ERROR_CLASS : INPUT_BASE_CLASS}
-            >
-              <option value="">-- Pilih Agama --</option>
-              {RELIGION_OPTIONS.map((religion) => (
-                <option key={religion} value={religion}>
-                  {religion}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateField("agama", val)}
+              options={RELIGION_OPTIONS.map((religion) => ({
+                value: religion,
+                label: religion,
+              }))}
+            />
             <FieldError message={errors.agama} />
           </div>
         </div>

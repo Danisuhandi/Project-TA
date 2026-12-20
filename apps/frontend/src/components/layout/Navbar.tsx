@@ -100,7 +100,6 @@ function NavbarInner({ variant = "default" }: NavbarProps) {
               alt="Logo SD My Dolphin Christian School"
               width={40}
               height={40}
-              unoptimized
               priority
               className="h-7 w-7 object-contain sm:h-9 sm:w-9"
             />

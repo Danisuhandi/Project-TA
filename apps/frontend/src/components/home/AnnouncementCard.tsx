@@ -38,7 +38,7 @@ export function AnnouncementCard({
                 src={item.posterUrl}
                 alt=""
                 fill
-                unoptimized
+                sizes="(max-width: 768px) 100vw, 33vw"
                 className="scale-110 object-cover opacity-20 blur-md"
               />
               <div className="relative z-10 aspect-[3/4] h-full overflow-hidden rounded-lg bg-white shadow-md">
@@ -46,7 +46,7 @@ export function AnnouncementCard({
                   src={item.posterUrl}
                   alt={item.title}
                   fill
-                  unoptimized
+                  sizes="(max-width: 768px) 60vw, 200px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -59,7 +59,6 @@ export function AnnouncementCard({
                   alt="Logo SD My Dolphin"
                   width={16}
                   height={16}
-                  unoptimized
                   className="h-4 w-4 shrink-0 object-contain"
                 />
                 <span className="truncate text-[8px] font-bold tracking-wide text-slate-900 uppercase">

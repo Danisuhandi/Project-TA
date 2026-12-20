@@ -66,7 +66,7 @@ function TeacherCard({
             src={item.photoUrl}
             alt={item.name}
             fill
-            unoptimized
+            sizes="(max-width: 640px) 148px, 188px"
             className="object-cover object-top"
           />
         ) : (

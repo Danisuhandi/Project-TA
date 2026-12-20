@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react";
 import type { SerializedAcademicDocument } from "@spmb/shared";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AdminDocumentFormModal } from "./AdminDocumentFormModal";
 import { AdminPageBanner } from "./AdminPageBanner";
 
@@ -23,6 +24,8 @@ export function AdminDocumentsView({
   const [editing, setEditing] = useState<SerializedAcademicDocument | null>(
     null
   );
+  const [deleteTarget, setDeleteTarget] =
+    useState<SerializedAcademicDocument | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const openCreate = () => {
@@ -52,19 +55,17 @@ export function AdminDocumentsView({
     }
   };
 
-  const handleDelete = async (doc: SerializedAcademicDocument) => {
-    const confirmed = window.confirm(
-      `Hapus permanen dokumen "${doc.title}"?`
-    );
-    if (!confirmed) return;
-
-    setBusyId(doc.id);
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const target = deleteTarget;
+    setBusyId(target.id);
     try {
-      const res = await fetch(`/api/admin/academic-documents/${doc.id}`, {
+      const res = await fetch(`/api/admin/academic-documents/${target.id}`, {
         method: "DELETE",
       });
       if (res.ok) {
-        onDeleted(doc.id);
+        onDeleted(target.id);
+        setDeleteTarget(null);
       }
     } finally {
       setBusyId(null);
@@ -187,7 +188,7 @@ export function AdminDocumentsView({
                         <button
                           type="button"
                           disabled={busyId === doc.id}
-                          onClick={() => void handleDelete(doc)}
+                          onClick={() => setDeleteTarget(doc)}
                           aria-label={`Hapus ${doc.title}`}
                           className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-rose-50 text-rose-600 transition-colors hover:bg-rose-600 hover:text-white disabled:opacity-50"
                         >
@@ -211,6 +212,20 @@ export function AdminDocumentsView({
           onSaved={onSaved}
         />
       ) : null}
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Hapus Dokumen Akademik?"
+        description={
+          deleteTarget
+            ? `Dokumen "${deleteTarget.title}" beserta file lampirannya akan dihapus permanen dan tidak lagi tampil di halaman publik.`
+            : ""
+        }
+        confirmLabel="Hapus Permanen"
+        loading={Boolean(deleteTarget && busyId === deleteTarget.id)}
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

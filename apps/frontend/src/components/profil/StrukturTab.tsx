@@ -87,7 +87,7 @@ export function StrukturTab() {
               src={ORG_LEADER.photo}
               alt={ORG_LEADER.name}
               fill
-              unoptimized
+              sizes="96px"
               className="object-cover object-top"
             />
           </div>
@@ -113,7 +113,7 @@ export function StrukturTab() {
                 src={ORG_COMMITTEE.photo}
                 alt={ORG_COMMITTEE.name}
                 fill
-                unoptimized
+                sizes="80px"
                 className="object-cover object-top"
               />
             </div>
@@ -152,7 +152,7 @@ export function StrukturTab() {
                   src={staff.photo}
                   alt={staff.name}
                   fill
-                  unoptimized
+                  sizes="80px"
                   className="object-cover object-top"
                 />
               </div>

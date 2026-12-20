@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Loader2, X } from "lucide-react";
 import type { StaffAccountItem } from "@spmb/shared";
+import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 
 interface AdminRbacEditModalProps {
   account: StaffAccountItem;
@@ -115,15 +116,11 @@ export function AdminRbacEditModal({
         </div>
 
         {account.role === "ADMIN" ? (
-          <label className="flex cursor-pointer items-center justify-between rounded-xl bg-[#F5F7FB] px-3.5 py-2.5 text-xs font-semibold text-slate-700">
-            <span>Status Akun Aktif</span>
-            <input
-              type="checkbox"
-              checked={isActive}
-              onChange={(e) => setIsActive(e.target.checked)}
-              className="h-4 w-4 accent-[#003696]"
-            />
-          </label>
+          <ToggleSwitch
+            checked={isActive}
+            onChange={setIsActive}
+            label="Status Akun Aktif"
+          />
         ) : null}
 
         {errorMsg ? (

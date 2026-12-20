@@ -1,17 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { AlertCircle } from "lucide-react";
 import type {
-  AdminOverviewStats,
   AdminRegistrationDetail,
   AdminRegistrationListItem,
   RegistrationStatusCode,
-  SerializedAcademicDocument,
-  StaffAccountItem,
   StaffRole,
 } from "@spmb/shared";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AdminDocumentsView } from "./AdminDocumentsView";
 import { AdminHeader } from "./AdminHeader";
 import { AdminOverviewView } from "./AdminOverviewView";
@@ -22,6 +20,7 @@ import {
   exportRegistrationsToExcel,
   type AdminSectionKey,
 } from "./admin-utils";
+import { useAdminDashboardData } from "./useAdminDashboardData";
 
 const RegistrationDetailModal = dynamic(
   () =>
@@ -38,148 +37,49 @@ interface AdminDashboardShellProps {
   };
 }
 
-const EMPTY_STATS: AdminOverviewStats = {
-  total: 0,
-  menungguVerifikasi: 0,
-  perluRevisi: 0,
-  diterima: 0,
-  totalStaff: 2,
-  activeStaff: 2,
-};
-
 export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   const [activeSection, setActiveSection] =
     useState<AdminSectionKey>("overview");
   const [rail, setRail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const [stats, setStats] = useState<AdminOverviewStats>(EMPTY_STATS);
-  const [recentRegistrations, setRecentRegistrations] = useState<
-    AdminRegistrationListItem[]
-  >([]);
-
-  const [items, setItems] = useState<AdminRegistrationListItem[]>([]);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"" | RegistrationStatusCode>(
-    ""
-  );
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalCount, setTotalCount] = useState(0);
-
-  const [staffUsers, setStaffUsers] = useState<StaffAccountItem[]>([]);
-  const [academicDocs, setAcademicDocs] = useState<
-    SerializedAcademicDocument[]
-  >([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selectedDetail, setSelectedDetail] =
     useState<AdminRegistrationDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] =
+    useState<AdminRegistrationListItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [refreshTick, setRefreshTick] = useState(0);
+
+  const {
+    stats,
+    recentRegistrations,
+    items,
+    search,
+    setSearch,
+    debouncedSearch,
+    statusFilter,
+    setStatusFilter,
+    page,
+    setPage,
+    totalPages,
+    totalCount,
+    staffUsers,
+    setStaffUsers,
+    academicDocs,
+    setAcademicDocs,
+    coreLoading,
+    regLoading,
+    loadError,
+    refreshActive,
+  } = useAdminDashboardData(user.role);
 
   const showToast = (message: string) => {
     setToast(message);
     window.setTimeout(() => setToast(null), 3200);
   };
-
-  const refreshActive = useCallback(() => {
-    setIsLoading(true);
-    setRefreshTick((prev) => prev + 1);
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-
-    async function syncDashboard() {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: "10",
-      });
-      if (search.trim()) params.set("search", search.trim());
-      if (statusFilter) params.set("status", statusFilter);
-
-      try {
-        const [overviewRes, regRes, docsRes, usersRes] = await Promise.all([
-          fetch("/api/admin/overview", { cache: "no-store" }),
-          fetch(`/api/admin/registrations?${params.toString()}`, {
-            cache: "no-store",
-          }),
-          fetch("/api/admin/academic-documents", { cache: "no-store" }),
-          user.role === "SUPERADMIN"
-            ? fetch("/api/admin/users", { cache: "no-store" })
-            : Promise.resolve(null),
-        ]);
-
-        if (!active) return;
-
-        if (overviewRes.status === 401 || regRes.status === 401) {
-          setLoadError("Sesi login Anda telah berakhir. Silakan login kembali.");
-          return;
-        }
-
-        if (!overviewRes.ok || !regRes.ok) {
-          setLoadError(
-            "Sebagian data gagal dimuat dari server. Silakan coba muat ulang."
-          );
-        } else {
-          setLoadError(null);
-        }
-
-        if (overviewRes.ok) {
-          const data = (await overviewRes.json()) as {
-            stats?: AdminOverviewStats;
-            recentRegistrations?: AdminRegistrationListItem[];
-          };
-          if (active && data.stats) setStats(data.stats);
-          if (active && data.recentRegistrations) {
-            setRecentRegistrations(data.recentRegistrations);
-          }
-        }
-
-        if (regRes.ok) {
-          const data = (await regRes.json()) as {
-            items?: AdminRegistrationListItem[];
-            pagination?: { totalPages: number; total: number };
-          };
-          if (active) {
-            setItems(data.items ?? []);
-            setTotalPages(data.pagination?.totalPages ?? 1);
-            setTotalCount(data.pagination?.total ?? 0);
-          }
-        }
-
-        if (docsRes.ok) {
-          const data = (await docsRes.json()) as {
-            items?: SerializedAcademicDocument[];
-          };
-          if (active) setAcademicDocs(data.items ?? []);
-        }
-
-        if (usersRes && usersRes.ok) {
-          const data = (await usersRes.json()) as {
-            users?: StaffAccountItem[];
-          };
-          if (active) setStaffUsers(data.users ?? []);
-        }
-      } catch {
-        if (active) {
-          setLoadError("Gagal terhubung ke server. Periksa koneksi internet Anda.");
-        }
-      } finally {
-        if (active) setIsLoading(false);
-      }
-    }
-
-    void syncDashboard();
-    return () => {
-      active = false;
-    };
-  }, [page, search, statusFilter, user.role, refreshTick]);
 
   const handleOpenDetail = async (id: string) => {
     setSelectedId(id);
@@ -200,21 +100,23 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     }
   };
 
-  const handleDeleteRegistration = async (item: AdminRegistrationListItem) => {
-    const confirmed = window.confirm(
-      `Hapus permanen data pendaftar "${item.namaLengkap}" (${item.registrationNumber})?`
-    );
-    if (!confirmed) return;
-
-    const res = await fetch(`/api/admin/registrations/${item.id}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      showToast(`Data ${item.namaLengkap} dihapus.`);
-      refreshActive();
-    } else {
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-      showToast(data.error ?? "Gagal menghapus pendaftar.");
+  const confirmDeleteRegistration = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/registrations/${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        showToast(`Data ${deleteTarget.namaLengkap} dihapus.`);
+        setDeleteTarget(null);
+        refreshActive();
+      } else {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        showToast(data.error ?? "Gagal menghapus pendaftar.");
+      }
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -222,7 +124,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     setIsExporting(true);
     try {
       const params = new URLSearchParams();
-      if (search.trim()) params.set("search", search.trim());
+      if (debouncedSearch) params.set("search", debouncedSearch);
       if (statusFilter) params.set("status", statusFilter);
 
       const res = await fetch(
@@ -250,7 +152,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     <div className="flex h-dvh flex-col bg-[#F8FAFC] text-slate-900">
       <AdminHeader
         rail={rail}
-        isRefreshing={isLoading}
+        isRefreshing={coreLoading || regLoading}
         user={user}
         onToggleRail={() => setRail((prev) => !prev)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -285,6 +187,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                 </button>
               </div>
             ) : null}
+
             {activeSection === "overview" ? (
               <AdminOverviewView
                 stats={stats}
@@ -299,7 +202,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
             {activeSection === "registrations" ? (
               <AdminRegistrationsView
                 items={items}
-                loading={isLoading}
+                loading={regLoading}
                 search={search}
                 statusFilter={statusFilter}
                 page={page}
@@ -318,16 +221,14 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                 }}
                 onPageChange={setPage}
                 onSelectRegistration={(id) => void handleOpenDetail(id)}
-                onDeleteRegistration={(item) =>
-                  void handleDeleteRegistration(item)
-                }
+                onDeleteRegistration={(item) => setDeleteTarget(item)}
               />
             ) : null}
 
             {activeSection === "documents" ? (
               <AdminDocumentsView
                 documents={academicDocs}
-                loading={isLoading}
+                loading={coreLoading}
                 onSaved={(saved, isNew) => {
                   setAcademicDocs((prev) =>
                     isNew
@@ -350,7 +251,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
             {activeSection === "rbac" && user.role === "SUPERADMIN" ? (
               <AdminRbacView
                 users={staffUsers}
-                loading={isLoading}
+                loading={coreLoading}
                 onUpdated={(updated) => {
                   setStaffUsers((prev) =>
                     prev.map((u) => (u.id === updated.id ? updated : u))
@@ -365,7 +266,10 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       </div>
 
       {toast ? (
-        <div className="fixed right-4 bottom-4 z-50 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg">
+        <div
+          role="status"
+          className="fixed right-4 bottom-4 z-50 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+        >
           {toast}
         </div>
       ) : null}
@@ -386,6 +290,20 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
           }}
         />
       ) : null}
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Hapus Data Pendaftar?"
+        description={
+          deleteTarget
+            ? `Data pendaftar "${deleteTarget.namaLengkap}" (${deleteTarget.registrationNumber}) beserta seluruh berkasnya akan dihapus permanen.`
+            : ""
+        }
+        confirmLabel="Hapus Permanen"
+        loading={deleting}
+        onConfirm={() => void confirmDeleteRegistration()}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

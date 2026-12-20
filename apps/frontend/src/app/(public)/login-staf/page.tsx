@@ -29,7 +29,6 @@ export default function LoginStafPage() {
                   alt="Logo SD My Dolphin Christian School"
                   width={36}
                   height={36}
-                  unoptimized
                   priority
                   className="h-full w-full object-contain"
                 />

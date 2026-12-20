@@ -15,7 +15,6 @@ export function Footer() {
                 alt="Logo SD My Dolphin Christian School"
                 width={38}
                 height={38}
-                unoptimized
                 className="h-9 w-9 object-contain"
               />
             </span>

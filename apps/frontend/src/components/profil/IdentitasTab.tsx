@@ -52,7 +52,6 @@ export function IdentitasTab() {
               alt="Logo SD My Dolphin Christian School"
               width={56}
               height={56}
-              unoptimized
               className="h-full w-full object-contain"
             />
           </div>

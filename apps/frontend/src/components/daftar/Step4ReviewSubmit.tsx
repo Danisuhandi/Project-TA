@@ -2,6 +2,7 @@
 
 import { AlertCircle, CheckCircle2, FileCheck2 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CustomCheckbox } from "@/components/ui/CustomCheckbox";
 import { formatInputDate, UPLOAD_FIELDS_META } from "./data/daftar-constants";
 import { FieldError } from "./DaftarFormField";
 import type { DaftarFormData, StepNumber, UploadsMap } from "./types";
@@ -210,20 +211,17 @@ export function Step4ReviewSubmit({
               : "border-blue-200/80 bg-[#F4F8FF]"
           }`}
         >
-          <label className="flex cursor-pointer items-start gap-3">
-            <input
-              type="checkbox"
-              checked={formData.setujuPernyataan}
-              onChange={(e) => onToggleAgreement(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#003696]"
-            />
-            <span className="text-xs leading-relaxed font-medium text-slate-700 sm:text-[13px]">
-              Dengan mengirimkan formulir ini, saya selaku orang tua/wali murid
-              menyatakan bahwa seluruh informasi yang saya tulis di formulir ini
-              adalah benar dan bersedia mengikuti semua peraturan yang ada di SD
-              Swasta My Dolphin Christian School.
-            </span>
-          </label>
+          <CustomCheckbox
+            checked={formData.setujuPernyataan}
+            onChange={onToggleAgreement}
+            alignTop
+            className="flex text-xs leading-relaxed font-medium text-slate-700 sm:text-[13px]"
+          >
+            Dengan mengirimkan formulir ini, saya selaku orang tua/wali murid
+            menyatakan bahwa seluruh informasi yang saya tulis di formulir ini
+            adalah benar dan bersedia mengikuti semua peraturan yang ada di SD
+            Swasta My Dolphin Christian School.
+          </CustomCheckbox>
           <FieldError message={errors.setujuPernyataan} />
         </div>
 

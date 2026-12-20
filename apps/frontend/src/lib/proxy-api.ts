@@ -61,7 +61,19 @@ async function forwardToBackend(request: Request): Promise<Response> {
     if (upstreamContentType) {
       responseHeaders.set("content-type", upstreamContentType);
     }
-    responseHeaders.set("cache-control", "no-store, max-age=0");
+
+    const isCacheablePublicGet =
+      method === "GET" &&
+      upstream.ok &&
+      (incomingUrl.pathname === "/api/academic-documents" ||
+        incomingUrl.pathname === "/api/registrations/stats");
+
+    responseHeaders.set(
+      "cache-control",
+      isCacheablePublicGet
+        ? "public, s-maxage=30, stale-while-revalidate=60"
+        : "no-store, max-age=0"
+    );
 
     return new Response(await upstream.arrayBuffer(), {
       status: upstream.status,

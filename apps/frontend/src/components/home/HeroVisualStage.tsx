@@ -52,7 +52,6 @@ export function HeroVisualStage({
                 alt={slide.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                unoptimized
                 priority={index === 0}
                 className="object-cover object-top lg:object-[36%_center]"
               />

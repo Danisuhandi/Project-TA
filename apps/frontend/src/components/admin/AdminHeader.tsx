@@ -48,7 +48,6 @@ export function AdminHeader({
               alt="Logo SD My Dolphin"
               width={28}
               height={28}
-              unoptimized
               className="h-full w-full object-contain"
             />
           </span>

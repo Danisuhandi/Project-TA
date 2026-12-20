@@ -28,7 +28,6 @@ export function SchoolLetterhead({
           alt="Logo SD My Dolphin Christian School"
           width={logoSize}
           height={logoSize}
-          unoptimized
           className="h-full w-full object-contain"
         />
       </div>

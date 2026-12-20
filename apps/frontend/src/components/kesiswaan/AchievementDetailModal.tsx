@@ -56,7 +56,6 @@ export function AchievementDetailModal({
               alt={achievement.title}
               width={1000}
               height={1250}
-              unoptimized
               className="max-h-[60vh] w-full rounded-xl bg-slate-100 object-contain"
             />
           ) : (
@@ -68,7 +67,6 @@ export function AchievementDetailModal({
                     alt="Logo SD My Dolphin Christian School"
                     width={48}
                     height={48}
-                    unoptimized
                     className="h-full w-full object-contain"
                   />
                 </div>

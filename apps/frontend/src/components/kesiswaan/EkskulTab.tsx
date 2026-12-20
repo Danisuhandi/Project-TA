@@ -52,7 +52,6 @@ export function EkskulTab() {
                           alt={`Logo ${item.name}`}
                           width={36}
                           height={36}
-                          unoptimized
                           className="h-full w-full object-contain p-1"
                         />
                       ) : (

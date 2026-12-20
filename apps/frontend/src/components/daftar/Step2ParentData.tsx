@@ -2,6 +2,8 @@
 
 import { Users } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CustomCheckbox } from "@/components/ui/CustomCheckbox";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { EDUCATION_OPTIONS } from "./data/daftar-constants";
 import {
   FieldError,
@@ -94,19 +96,18 @@ function ParentSubform({
               htmlFor={pendidikanKey}
               label={`Pendidikan Terakhir ${role}`}
             />
-            <select
+            <CustomSelect
               id={pendidikanKey}
+              size="lg"
+              ariaLabel={`Pendidikan Terakhir ${role}`}
+              placeholder="Pilih Pendidikan"
               value={formData[pendidikanKey]}
-              onChange={(e) => updateField(pendidikanKey, e.target.value)}
-              className={INPUT_BASE_CLASS}
-            >
-              <option value="">-- Pilih Pendidikan --</option>
-              {EDUCATION_OPTIONS.map((edu) => (
-                <option key={edu} value={edu}>
-                  {edu}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => updateField(pendidikanKey, val)}
+              options={EDUCATION_OPTIONS.map((edu) => ({
+                value: edu,
+                label: edu,
+              }))}
+            />
           </div>
 
           <div>
@@ -190,15 +191,13 @@ export function Step2ParentData({
           </h3>
 
           <div className="mt-4 space-y-4">
-            <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700 sm:text-sm">
-              <input
-                type="checkbox"
-                checked={formData.samaDenganAlamatSiswa}
-                onChange={(e) => onSameAddressToggle(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#003696]"
-              />
-              <span>Alamat rumah sama dengan alamat siswa</span>
-            </label>
+            <CustomCheckbox
+              checked={formData.samaDenganAlamatSiswa}
+              onChange={onSameAddressToggle}
+              className="text-xs font-medium text-slate-700 sm:text-sm"
+            >
+              Alamat rumah sama dengan alamat siswa
+            </CustomCheckbox>
 
             <div>
               <FieldLabel
