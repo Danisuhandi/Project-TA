@@ -45,7 +45,7 @@ export function AdminOverviewView({
       label: "Diterima",
       count: stats.diterima,
       pct: Math.round((stats.diterima / safeTotal) * 100),
-      bar: "bg-emerald-500",
+      bar: "bg-emerald-600",
     },
     {
       label: "Menunggu Verifikasi",
@@ -66,26 +66,24 @@ export function AdminOverviewView({
 
   return (
     <div className="space-y-4">
-      {/* 4 Floating KPI Cards */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {kpiCards.map((card) => (
           <button
             key={card.label}
             type="button"
             onClick={() => onViewAll(card.filter)}
-            className="cursor-pointer rounded-2xl bg-white p-5 text-left shadow-[0_6px_24px_-14px_rgba(0,54,150,0.14)] transition-colors hover:bg-[#FAFBFD]"
+            className="cursor-pointer rounded-xl border border-slate-200/80 bg-white p-4 text-left shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50/50 sm:p-5"
           >
             <p className="truncate text-xs font-medium text-slate-500">
               {card.label}
             </p>
-            <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums sm:text-3xl">
+            <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 tabular-nums sm:text-3xl">
               {card.value}
             </p>
           </button>
         ))}
       </div>
 
-      {/* Balanced 12-Col Floating Content */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         <OverviewRecentTable
           recentRegistrations={recentRegistrations}
@@ -93,24 +91,24 @@ export function AdminOverviewView({
           onSelectRegistration={onSelectRegistration}
         />
 
-        <div className="flex flex-col justify-between gap-5 rounded-2xl bg-white p-5 shadow-[0_6px_24px_-14px_rgba(0,54,150,0.14)] xl:col-span-4">
+        <div className="flex flex-col justify-between gap-5 rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-4">
           <div>
-            <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+            <h2 className="text-sm font-semibold text-slate-900">
               Progres Verifikasi
             </h2>
 
-            <div className="mt-5 space-y-4">
+            <div className="mt-4 space-y-4">
               {distribution.map((row) => (
                 <div key={row.label}>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-600">
                       {row.label}
                     </span>
-                    <span className="font-bold text-slate-900 tabular-nums">
+                    <span className="font-semibold text-slate-900 tabular-nums">
                       {row.count} ({stats.total === 0 ? 0 : row.pct}%)
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#F5F7FB]">
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
                       style={{
                         width: `${stats.total === 0 ? 0 : row.pct}%`,
@@ -123,12 +121,12 @@ export function AdminOverviewView({
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#F5F7FB] p-4">
+          <div className="rounded-lg bg-[#F8FAFC] p-3.5 ring-1 ring-slate-200/70">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-600">
                 Rasio Diterima
               </span>
-              <span className="text-sm font-extrabold text-[#003696] tabular-nums">
+              <span className="text-sm font-bold text-[#003696] tabular-nums">
                 {verifiedRate}%
               </span>
             </div>

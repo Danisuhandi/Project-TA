@@ -29,6 +29,12 @@ interface AdminDashboardShellProps {
   };
 }
 
+const SECTION_HEADINGS: Record<AdminSectionKey, string> = {
+  overview: "Ringkasan SPMB",
+  registrations: "Data Pendaftar",
+  rbac: "Kelola Akses",
+};
+
 const EMPTY_STATS: AdminOverviewStats = {
   total: 0,
   menungguVerifikasi: 0,
@@ -41,6 +47,7 @@ const EMPTY_STATS: AdminOverviewStats = {
 export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   const [activeSection, setActiveSection] =
     useState<AdminSectionKey>("overview");
+  const [rail, setRail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [stats, setStats] = useState<AdminOverviewStats>(EMPTY_STATS);
@@ -208,79 +215,90 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F5F7FB] text-slate-900">
-      <AdminSidebar
+    <div className="flex h-dvh flex-col bg-[#F8FAFC] text-slate-900">
+      <AdminHeader
         activeSection={activeSection}
-        onSelectSection={setActiveSection}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
+        rail={rail}
+        isRefreshing={isLoading}
+        isExporting={isExporting}
         user={user}
+        onToggleRail={() => setRail((prev) => !prev)}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        onRefresh={refreshActive}
+        onExportExcel={() => void handleExportExcel()}
       />
 
-      <div className="flex min-h-dvh flex-col gap-4 p-4 lg:pl-[272px]">
-        <AdminHeader
+      <div className="flex min-h-0 flex-1">
+        <AdminSidebar
           activeSection={activeSection}
-          isRefreshing={isLoading}
-          isExporting={isExporting}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onRefresh={refreshActive}
-          onExportExcel={() => void handleExportExcel()}
+          onSelectSection={setActiveSection}
+          rail={rail}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+          pendingCount={stats.menungguVerifikasi}
+          user={user}
         />
 
-        <main className="flex-1">
-          {activeSection === "overview" ? (
-            <AdminOverviewView
-              stats={stats}
-              recentRegistrations={recentRegistrations}
-              onViewAll={jumpToRegistrations}
-              onSelectRegistration={(id) => void handleOpenDetail(id)}
-            />
-          ) : null}
+        <main className="min-w-0 flex-1 overflow-auto p-4">
+          <div className="mx-auto w-full max-w-[1360px] space-y-4">
+            <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              {SECTION_HEADINGS[activeSection]}
+            </h1>
 
-          {activeSection === "registrations" ? (
-            <AdminRegistrationsView
-              items={items}
-              loading={isLoading}
-              search={search}
-              statusFilter={statusFilter}
-              page={page}
-              totalPages={totalPages}
-              totalCount={totalCount}
-              role={user.role}
-              onSearchChange={(val) => {
-                setSearch(val);
-                setPage(1);
-              }}
-              onStatusChange={(st) => {
-                setStatusFilter(st);
-                setPage(1);
-              }}
-              onPageChange={setPage}
-              onSelectRegistration={(id) => void handleOpenDetail(id)}
-              onDeleteRegistration={(item) =>
-                void handleDeleteRegistration(item)
-              }
-            />
-          ) : null}
+            {activeSection === "overview" ? (
+              <AdminOverviewView
+                stats={stats}
+                recentRegistrations={recentRegistrations}
+                onViewAll={jumpToRegistrations}
+                onSelectRegistration={(id) => void handleOpenDetail(id)}
+              />
+            ) : null}
 
-          {activeSection === "rbac" && user.role === "SUPERADMIN" ? (
-            <AdminRbacView
-              users={staffUsers}
-              loading={isLoading}
-              onUpdated={(updated) => {
-                setStaffUsers((prev) =>
-                  prev.map((u) => (u.id === updated.id ? updated : u))
-                );
-                showToast(`Akun ${updated.name} berhasil diperbarui.`);
-                refreshActive();
-              }}
-            />
-          ) : null}
+            {activeSection === "registrations" ? (
+              <AdminRegistrationsView
+                items={items}
+                loading={isLoading}
+                search={search}
+                statusFilter={statusFilter}
+                page={page}
+                totalPages={totalPages}
+                totalCount={totalCount}
+                role={user.role}
+                onSearchChange={(val) => {
+                  setSearch(val);
+                  setPage(1);
+                }}
+                onStatusChange={(st) => {
+                  setStatusFilter(st);
+                  setPage(1);
+                }}
+                onPageChange={setPage}
+                onSelectRegistration={(id) => void handleOpenDetail(id)}
+                onDeleteRegistration={(item) =>
+                  void handleDeleteRegistration(item)
+                }
+              />
+            ) : null}
+
+            {activeSection === "rbac" && user.role === "SUPERADMIN" ? (
+              <AdminRbacView
+                users={staffUsers}
+                loading={isLoading}
+                onUpdated={(updated) => {
+                  setStaffUsers((prev) =>
+                    prev.map((u) => (u.id === updated.id ? updated : u))
+                  );
+                  showToast(`Akun ${updated.name} berhasil diperbarui.`);
+                  refreshActive();
+                }}
+              />
+            ) : null}
+          </div>
         </main>
       </div>
 
       {toast ? (
-        <div className="fixed right-4 bottom-4 z-50 rounded-xl bg-[#003696] px-4 py-2.5 text-xs font-semibold text-white shadow-lg">
+        <div className="fixed right-4 bottom-4 z-50 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg">
           {toast}
         </div>
       ) : null}

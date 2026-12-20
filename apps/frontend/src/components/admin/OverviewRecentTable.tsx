@@ -16,9 +16,9 @@ export function OverviewRecentTable({
   onSelectRegistration,
 }: OverviewRecentTableProps) {
   return (
-    <div className="flex flex-col rounded-2xl bg-white p-5 shadow-[0_6px_24px_-14px_rgba(0,54,150,0.14)] xl:col-span-8">
+    <div className="flex flex-col rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs xl:col-span-8">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+        <h2 className="text-sm font-semibold text-slate-900">
           Pendaftar Terbaru
         </h2>
         <button
@@ -32,9 +32,9 @@ export function OverviewRecentTable({
       </div>
 
       {recentRegistrations.length === 0 ? (
-        <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-xl bg-[#F5F7FB] py-14 text-center">
+        <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-lg bg-[#F8FAFC] py-14 text-center">
           <FileCheck2 className="h-8 w-8 text-slate-300" strokeWidth={1.75} />
-          <p className="mt-2.5 text-sm font-semibold text-slate-600">
+          <p className="mt-2.5 text-sm font-medium text-slate-600">
             Belum ada pendaftar masuk
           </p>
         </div>
@@ -42,7 +42,7 @@ export function OverviewRecentTable({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-100 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <tr className="border-b border-slate-200/80 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 <th className="pb-2.5">Siswa</th>
                 <th className="pb-2.5">Jenis</th>
                 <th className="pb-2.5">Berkas</th>
@@ -54,10 +54,10 @@ export function OverviewRecentTable({
                 <tr
                   key={item.id}
                   onClick={() => onSelectRegistration(item.id)}
-                  className="cursor-pointer transition-colors hover:bg-[#F5F7FB]"
+                  className="cursor-pointer transition-colors hover:bg-slate-50"
                 >
                   <td className="py-3 pr-3">
-                    <p className="font-bold text-slate-900">
+                    <p className="font-semibold text-slate-900">
                       {item.namaLengkap}
                     </p>
                     <p className="font-mono text-[11px] text-slate-500">
@@ -72,7 +72,7 @@ export function OverviewRecentTable({
                   </td>
                   <td className="py-3 text-right">
                     <span
-                      className={`inline-flex rounded-lg px-2.5 py-1 text-[11px] font-semibold ${STATUS_BADGE_STYLE[item.statusCode]}`}
+                      className={`inline-flex rounded-md px-2.5 py-1 text-[11px] font-semibold ${STATUS_BADGE_STYLE[item.statusCode]}`}
                     >
                       {STATUS_LABEL_SHORT[item.statusCode]}
                     </span>

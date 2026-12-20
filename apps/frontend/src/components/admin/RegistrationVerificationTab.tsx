@@ -9,7 +9,15 @@ import {
   type RegistrationStatusCode,
   type UploadFieldKey,
 } from "@spmb/shared";
+import { AdminSelect, type AdminSelectOption } from "./AdminSelect";
 import { DOC_STATUS_OPTIONS } from "./admin-utils";
+
+const REGISTRATION_STATUS_OPTIONS: readonly AdminSelectOption<RegistrationStatusCode>[] =
+  [
+    { value: "MENUNGGU_VERIFIKASI", label: "Menunggu Verifikasi" },
+    { value: "PERLU_REVISI_BERKAS", label: "Perlu Revisi Berkas" },
+    { value: "DITERIMA", label: "Diterima" },
+  ];
 
 export type DocReviewMap = Record<
   UploadFieldKey,
@@ -57,10 +65,9 @@ export function RegistrationVerificationTab({
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* Daftar Berkas dari Neon Object Storage */}
       <div className="space-y-3 lg:col-span-7">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+          <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
             Berkas Persyaratan
           </h3>
 
@@ -68,7 +75,7 @@ export function RegistrationVerificationTab({
             <button
               type="button"
               onClick={onVerifyAllDocs}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg bg-[#F5F7FB] px-2.5 text-[11px] font-semibold text-[#003696] transition-colors hover:bg-[#003696] hover:text-white"
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-[#003696] transition-colors hover:border-[#003696] hover:bg-[#003696] hover:text-white"
             >
               <CheckCheck className="h-3.5 w-3.5" strokeWidth={2} />
               <span>Validasi Semua</span>
@@ -83,17 +90,20 @@ export function RegistrationVerificationTab({
           const showInlinePreview = previewKey === doc.key && doc.signedUrl;
 
           return (
-            <div key={doc.key} className="rounded-xl bg-[#F5F7FB] p-3.5">
+            <div
+              key={doc.key}
+              className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3.5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-xs font-bold text-slate-900">
+                    <p className="text-xs font-semibold text-slate-900">
                       {doc.label}
                     </p>
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
                         isRequired
-                          ? "bg-white text-slate-600"
+                          ? "bg-white text-slate-600 ring-1 ring-slate-200/80"
                           : "bg-slate-200/70 text-slate-500"
                       }`}
                     >
@@ -115,7 +125,7 @@ export function RegistrationVerificationTab({
                             prev === doc.key ? null : doc.key
                           )
                         }
-                        className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:text-[#003696]"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:text-[#003696]"
                       >
                         <Eye className="h-3 w-3" />
                         <span>{showInlinePreview ? "Tutup" : "Pratinjau"}</span>
@@ -126,7 +136,7 @@ export function RegistrationVerificationTab({
                       href={doc.signedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#003696] transition-colors hover:bg-[#003696] hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#003696] transition-colors hover:border-[#003696] hover:bg-[#003696] hover:text-white"
                     >
                       <span>Buka</span>
                       <ExternalLink className="h-3 w-3" />
@@ -136,34 +146,30 @@ export function RegistrationVerificationTab({
               </div>
 
               {showInlinePreview && doc.signedUrl ? (
-                <div className="mt-3 overflow-hidden rounded-xl bg-white p-2">
+                <div className="mt-3 overflow-hidden rounded-lg border border-slate-200/80 bg-white p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={doc.signedUrl}
                     alt={doc.label}
-                    className="mx-auto max-h-60 rounded-lg object-contain"
+                    className="mx-auto max-h-60 rounded-md object-contain"
                   />
                 </div>
               ) : null}
 
               {doc.objectKey ? (
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <select
+                  <AdminSelect
+                    size="sm"
                     value={review?.status ?? "MENUNGGU_CEK_ADMIN"}
-                    onChange={(e) =>
+                    options={DOC_STATUS_OPTIONS}
+                    onChange={(nextStatus) =>
                       onDocReviewChange(doc.key, {
-                        status: e.target.value as DocumentStatusCode,
+                        status: nextStatus,
                         note: review?.note ?? "",
                       })
                     }
-                    className="h-8 rounded-lg bg-white px-2.5 text-xs font-medium text-slate-800 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
-                  >
-                    {DOC_STATUS_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                    ariaLabel={`Status ${doc.label}`}
+                  />
 
                   <input
                     type="text"
@@ -175,7 +181,7 @@ export function RegistrationVerificationTab({
                       })
                     }
                     placeholder="Catatan berkas (opsional)"
-                    className="h-8 rounded-lg bg-white px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+                    className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#003696] focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
                   />
                 </div>
               ) : null}
@@ -184,9 +190,8 @@ export function RegistrationVerificationTab({
         })}
       </div>
 
-      {/* Keputusan Verifikasi Panitia */}
-      <div className="space-y-3.5 rounded-xl bg-[#F5F7FB] p-4 lg:col-span-5">
-        <h3 className="text-xs font-bold tracking-wider text-[#003696] uppercase">
+      <div className="space-y-3.5 rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-4 lg:col-span-5">
+        <h3 className="text-xs font-semibold tracking-wider text-[#003696] uppercase">
           Keputusan Verifikasi
         </h3>
 
@@ -194,17 +199,12 @@ export function RegistrationVerificationTab({
           <label className="mb-1 block text-xs font-semibold text-slate-700">
             Status Pendaftaran
           </label>
-          <select
+          <AdminSelect
             value={status}
-            onChange={(e) =>
-              onStatusChange(e.target.value as RegistrationStatusCode)
-            }
-            className="h-10 w-full rounded-xl bg-white px-3 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
-          >
-            <option value="MENUNGGU_VERIFIKASI">Menunggu Verifikasi</option>
-            <option value="PERLU_REVISI_BERKAS">Perlu Revisi Berkas</option>
-            <option value="DITERIMA">Diterima</option>
-          </select>
+            options={REGISTRATION_STATUS_OPTIONS}
+            onChange={onStatusChange}
+            ariaLabel="Status pendaftaran"
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -217,7 +217,7 @@ export function RegistrationVerificationTab({
               value={nis}
               onChange={(e) => onNisChange(e.target.value)}
               placeholder="Mis. 2027001"
-              className="h-9 w-full rounded-xl bg-white px-3 text-xs text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-[#003696] focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
             />
           </div>
           <div>
@@ -229,7 +229,7 @@ export function RegistrationVerificationTab({
               value={entryDate}
               onChange={(e) => onEntryDateChange(e.target.value)}
               placeholder="13 Juli 2027"
-              className="h-9 w-full rounded-xl bg-white px-3 text-xs text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-[#003696] focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
             />
           </div>
         </div>
@@ -242,12 +242,12 @@ export function RegistrationVerificationTab({
             rows={4}
             value={committeeNote}
             onChange={(e) => onCommitteeNoteChange(e.target.value)}
-            className="w-full rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 focus:border-[#003696] focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
           />
         </div>
 
         {errorMsg ? (
-          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700">
             {errorMsg}
           </p>
         ) : null}
