@@ -25,6 +25,13 @@ authRoutes.post("/verify", async (c) => {
       return c.json({ error: "Email atau kata sandi tidak sesuai." }, 401);
     }
 
+    if (!user.isActive) {
+      return c.json(
+        { error: "Akun ini sedang dinonaktifkan oleh Superadmin." },
+        403
+      );
+    }
+
     const passwordMatch = await bcrypt.compare(
       parsed.data.password,
       user.password
@@ -39,6 +46,7 @@ authRoutes.post("/verify", async (c) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        isActive: user.isActive,
       },
     });
   } catch (error) {

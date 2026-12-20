@@ -8,6 +8,7 @@ import neonConfig from "../../../neon";
 export type {
   DocumentKey,
   DocumentVerificationStatus,
+  Prisma,
   Registration,
   RegistrationDocument,
   RegistrationStatus,

@@ -10,10 +10,10 @@ interface StaffNavbarProps {
 
 export function StaffNavbar({ userName, userRole }: StaffNavbarProps) {
   const roleLabel =
-    userRole === "ADMIN"
-      ? "Tata Usaha"
-      : userRole === "KEPALA_SEKOLAH"
-        ? "Kepala Sekolah"
+    userRole === "SUPERADMIN"
+      ? "Superadmin"
+      : userRole === "ADMIN"
+        ? "Admin"
         : null;
 
   return (

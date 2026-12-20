@@ -7,11 +7,37 @@ export const loginSchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>;
 
-export type StaffRole = "ADMIN" | "KEPALA_SEKOLAH";
+export type StaffRole = "SUPERADMIN" | "ADMIN";
 
 export interface AuthenticatedStaffUser {
   id: string;
   name: string;
   email: string;
   role: StaffRole;
+  isActive?: boolean;
 }
+
+export interface RolePermissions {
+  canViewRegistrations: boolean;
+  canVerifyRegistrations: boolean;
+  canExportRegistrations: boolean;
+  canDeleteRegistrations: boolean;
+  canManageUsers: boolean;
+}
+
+export const ROLE_PERMISSIONS: Record<StaffRole, RolePermissions> = {
+  SUPERADMIN: {
+    canViewRegistrations: true,
+    canVerifyRegistrations: true,
+    canExportRegistrations: true,
+    canDeleteRegistrations: true,
+    canManageUsers: true,
+  },
+  ADMIN: {
+    canViewRegistrations: true,
+    canVerifyRegistrations: true,
+    canExportRegistrations: true,
+    canDeleteRegistrations: false,
+    canManageUsers: false,
+  },
+};

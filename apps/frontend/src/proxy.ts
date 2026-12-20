@@ -33,28 +33,25 @@ export default auth((req) => {
   const session = req.auth;
 
   const isAdminRoute = pathname.startsWith("/admin");
-  const isKepsekRoute = pathname.startsWith("/kepala-sekolah");
+  const isLegacyKepsekRoute = pathname.startsWith("/kepala-sekolah");
 
-  if (!session && (isAdminRoute || isKepsekRoute)) {
+  if (!session && (isAdminRoute || isLegacyKepsekRoute)) {
     const loginUrl = new URL("/login-staf", req.nextUrl.origin);
-    loginUrl.searchParams.set("callbackUrl", pathname);
+    loginUrl.searchParams.set("callbackUrl", "/admin");
     return NextResponse.redirect(loginUrl);
   }
 
-  if (session && pathname === "/login-staf") {
-    const redirectPath =
-      session.user.role === "KEPALA_SEKOLAH" ? "/kepala-sekolah" : "/admin";
-    return NextResponse.redirect(new URL(redirectPath, req.nextUrl.origin));
-  }
-
-  if (session && isAdminRoute && session.user.role !== "ADMIN") {
-    return NextResponse.redirect(
-      new URL("/kepala-sekolah", req.nextUrl.origin)
-    );
-  }
-
-  if (session && isKepsekRoute && session.user.role !== "KEPALA_SEKOLAH") {
+  if (session && (pathname === "/login-staf" || isLegacyKepsekRoute)) {
     return NextResponse.redirect(new URL("/admin", req.nextUrl.origin));
+  }
+
+  if (
+    session &&
+    isAdminRoute &&
+    session.user.role !== "ADMIN" &&
+    session.user.role !== "SUPERADMIN"
+  ) {
+    return NextResponse.redirect(new URL("/login-staf", req.nextUrl.origin));
   }
 
   return NextResponse.next();

@@ -3,7 +3,7 @@
 import { AuthError } from "next-auth";
 import { loginSchema } from "@spmb/shared";
 import { signIn, signOut } from "@/lib/auth";
-import { verifyStaffCredentials } from "@/lib/api-client";
+import { verifyStaffCredentialsWithError } from "@/lib/api-client";
 import type { ActionResult } from "@/types";
 
 export async function loginAction(
@@ -21,14 +21,14 @@ export async function loginAction(
   const normalizedEmail = parsed.data.email.trim().toLowerCase();
 
   try {
-    const user = await verifyStaffCredentials(
+    const { user, error } = await verifyStaffCredentialsWithError(
       normalizedEmail,
       parsed.data.password
     );
     if (!user) {
       return {
         success: false,
-        message: "Email atau kata sandi staf tidak sesuai.",
+        message: error ?? "Email atau kata sandi tidak sesuai.",
       };
     }
 
@@ -38,19 +38,16 @@ export async function loginAction(
       redirect: false,
     });
 
-    const redirectTo =
-      user.role === "KEPALA_SEKOLAH" ? "/kepala-sekolah" : "/admin";
-
     return {
       success: true,
       message: "Autentikasi berhasil.",
-      data: { redirectTo },
+      data: { redirectTo: "/admin" },
     };
   } catch (error) {
     if (error instanceof AuthError) {
       return {
         success: false,
-        message: "Email atau kata sandi staf tidak sesuai.",
+        message: "Email atau kata sandi tidak sesuai.",
       };
     }
     throw error;

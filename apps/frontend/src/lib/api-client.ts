@@ -14,10 +14,10 @@ export function getBackendAuthHeaders(): Record<string, string> {
   return { "x-vercel-protection-bypass": bypassSecret };
 }
 
-export async function verifyStaffCredentials(
+export async function verifyStaffCredentialsWithError(
   email: string,
   password: string
-): Promise<AuthenticatedStaffUser | null> {
+): Promise<{ user: AuthenticatedStaffUser | null; error?: string }> {
   const response = await fetch(`${getApiBaseUrl()}/api/auth/verify`, {
     method: "POST",
     headers: {
@@ -28,12 +28,24 @@ export async function verifyStaffCredentials(
     cache: "no-store",
   });
 
+  const data = (await response.json().catch(() => ({}))) as {
+    user?: AuthenticatedStaffUser;
+    error?: string;
+  };
+
   if (!response.ok) {
-    return null;
+    return { user: null, error: data.error };
   }
 
-  const data = (await response.json()) as { user?: AuthenticatedStaffUser };
-  return data.user ?? null;
+  return { user: data.user ?? null };
+}
+
+export async function verifyStaffCredentials(
+  email: string,
+  password: string
+): Promise<AuthenticatedStaffUser | null> {
+  const result = await verifyStaffCredentialsWithError(email, password);
+  return result.user;
 }
 
 export async function fetchRegistrationStats(): Promise<number> {

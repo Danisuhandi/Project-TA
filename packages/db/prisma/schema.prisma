@@ -7,8 +7,8 @@ datasource db {
 }
 
 enum Role {
+  SUPERADMIN
   ADMIN
-  KEPALA_SEKOLAH
 }
 
 enum RegistrationStatus {
@@ -37,6 +37,7 @@ model User {
   email     String   @unique
   password  String
   role      Role     @default(ADMIN)
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

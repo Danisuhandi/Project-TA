@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { adminRegistrationRoutes } from "./routes/admin-registrations";
+import { adminUserRoutes } from "./routes/admin-users";
 import { authRoutes } from "./routes/auth";
 import { healthRoutes } from "./routes/health";
 import { registrationRoutes } from "./routes/registrations";
@@ -48,5 +50,7 @@ app.route("/api/health", healthRoutes);
 app.route("/api/auth", authRoutes);
 app.route("/api/uploads", uploadRoutes);
 app.route("/api/registrations", registrationRoutes);
+app.route("/api/admin", adminRegistrationRoutes);
+app.route("/api/admin/users", adminUserRoutes);
 
 export default app;

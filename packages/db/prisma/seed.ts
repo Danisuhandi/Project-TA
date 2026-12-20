@@ -25,39 +25,54 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const adminPassword = await bcrypt.hash("admin123", 10);
-  const kepsekPassword = await bcrypt.hash("kepsek123", 10);
+  const superadminPassword = await bcrypt.hash("superadmin123", 10);
+
+  // Hapus akun lama di luar 1 Admin + 1 Superadmin
+  await prisma.user.deleteMany({
+    where: {
+      email: {
+        notIn: ["admin@sdmydolphin.sch.id", "superadmin@sdmydolphin.sch.id"],
+      },
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: "superadmin@sdmydolphin.sch.id" },
+    update: {
+      name: "Superadmin SPMB",
+      password: superadminPassword,
+      role: "SUPERADMIN",
+      isActive: true,
+    },
+    create: {
+      name: "Superadmin SPMB",
+      email: "superadmin@sdmydolphin.sch.id",
+      password: superadminPassword,
+      role: "SUPERADMIN",
+      isActive: true,
+    },
+  });
 
   await prisma.user.upsert({
     where: { email: "admin@sdmydolphin.sch.id" },
     update: {
-      name: "Staf Tata Usaha",
+      name: "Admin Tata Usaha",
       password: adminPassword,
       role: "ADMIN",
+      isActive: true,
     },
     create: {
-      name: "Staf Tata Usaha",
+      name: "Admin Tata Usaha",
       email: "admin@sdmydolphin.sch.id",
       password: adminPassword,
       role: "ADMIN",
+      isActive: true,
     },
   });
 
-  await prisma.user.upsert({
-    where: { email: "kepsek@sdmydolphin.sch.id" },
-    update: {
-      name: "Kepala SD My Dolphin",
-      password: kepsekPassword,
-      role: "KEPALA_SEKOLAH",
-    },
-    create: {
-      name: "Kepala SD My Dolphin",
-      email: "kepsek@sdmydolphin.sch.id",
-      password: kepsekPassword,
-      role: "KEPALA_SEKOLAH",
-    },
-  });
-
-  console.log("Seed akun staf internal SPMB SD My Dolphin Christian School selesai.");
+  console.log(
+    "Seed 1 Superadmin & 1 Admin SPMB SD My Dolphin Christian School selesai."
+  );
 }
 
 main()
