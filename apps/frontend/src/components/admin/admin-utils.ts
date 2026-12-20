@@ -8,16 +8,9 @@ import type {
 export type AdminSectionKey = "overview" | "registrations" | "rbac";
 
 export const STATUS_BADGE_STYLE: Record<RegistrationStatusCode, string> = {
-  MENUNGGU_VERIFIKASI:
-    "bg-amber-50/90 text-amber-800 ring-1 ring-amber-200/80",
-  PERLU_REVISI_BERKAS: "bg-rose-50/90 text-rose-700 ring-1 ring-rose-200/80",
-  DITERIMA: "bg-emerald-50/90 text-emerald-700 ring-1 ring-emerald-200/80",
-};
-
-export const STATUS_DOT_STYLE: Record<RegistrationStatusCode, string> = {
-  MENUNGGU_VERIFIKASI: "bg-amber-500",
-  PERLU_REVISI_BERKAS: "bg-rose-500",
-  DITERIMA: "bg-emerald-500",
+  MENUNGGU_VERIFIKASI: "bg-amber-50 text-amber-700",
+  PERLU_REVISI_BERKAS: "bg-rose-50 text-rose-700",
+  DITERIMA: "bg-emerald-50 text-emerald-700",
 };
 
 export const STATUS_LABEL_SHORT: Record<RegistrationStatusCode, string> = {
@@ -34,13 +27,6 @@ export const DOC_STATUS_OPTIONS: readonly {
   { value: "TERVERIFIKASI", label: "Terverifikasi" },
   { value: "PERLU_DIUNGGAH_ULANG", label: "Unggah Ulang" },
 ];
-
-export function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "MD";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
 
 export function formatWhatsAppLink(phone: string): string {
   const digits = phone.replace(/\D/g, "");

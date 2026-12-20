@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
 import type {
   AdminOverviewStats,
   AdminRegistrationDetail,
@@ -209,37 +208,29 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F4F7FC] text-slate-900">
+    <div className="min-h-dvh bg-[#F5F7FB] text-slate-900">
       <AdminSidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        pendingCount={stats.menungguVerifikasi}
         user={user}
       />
 
-      <div className="flex min-h-dvh flex-col lg:pl-64">
+      <div className="flex min-h-dvh flex-col gap-4 p-4 lg:pl-[272px]">
         <AdminHeader
           activeSection={activeSection}
           role={user.role}
-          quickSearch={search}
           isRefreshing={isLoading}
           isExporting={isExporting}
-          onQuickSearchChange={(val) => {
-            setSearch(val);
-            setPage(1);
-            if (val.trim()) setActiveSection("registrations");
-          }}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onRefresh={refreshActive}
           onExportExcel={() => void handleExportExcel()}
         />
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1">
           {activeSection === "overview" ? (
             <AdminOverviewView
-              userName={user.name}
               role={user.role}
               stats={stats}
               recentRegistrations={recentRegistrations}
@@ -252,7 +243,6 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
           {activeSection === "registrations" ? (
             <AdminRegistrationsView
               items={items}
-              stats={stats}
               loading={isLoading}
               search={search}
               statusFilter={statusFilter}
@@ -292,11 +282,9 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         </main>
       </div>
 
-      {/* Floating Toast */}
       {toast ? (
-        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl bg-[#002875] px-4 py-3 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" strokeWidth={2.2} />
-          <span>{toast}</span>
+        <div className="fixed right-4 bottom-4 z-50 rounded-xl bg-[#003696] px-4 py-2.5 text-xs font-semibold text-white shadow-lg">
+          {toast}
         </div>
       ) : null}
 

@@ -6,12 +6,7 @@ import type {
   AdminRegistrationDetail,
   RegistrationStatusCode,
 } from "@spmb/shared";
-import {
-  formatWhatsAppLink,
-  getInitials,
-  STATUS_BADGE_STYLE,
-  STATUS_DOT_STYLE,
-} from "./admin-utils";
+import { formatWhatsAppLink, STATUS_BADGE_STYLE } from "./admin-utils";
 import {
   RegistrationParentTab,
   RegistrationStudentTab,
@@ -135,11 +130,11 @@ function RegistrationDetailContent({
       </div>
 
       {activeTab === "verifikasi" ? (
-        <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 bg-[#F8FAFE] px-5 py-3.5">
+        <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 bg-white px-5 py-3.5">
           <button
             type="button"
             onClick={onClose}
-            className="h-9 cursor-pointer rounded-xl bg-white px-4 text-xs font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+            className="h-9 cursor-pointer rounded-xl bg-[#F5F7FB] px-4 text-xs font-semibold text-slate-700 hover:bg-slate-200/70"
           >
             Tutup
           </button>
@@ -147,7 +142,7 @@ function RegistrationDetailContent({
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#003696] to-[#0B4EC2] px-5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-[#003696] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#002875] disabled:opacity-60"
           >
             {saving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -171,22 +166,17 @@ export function RegistrationDetailModal({
   const [activeTab, setActiveTab] = useState<DetailTabKey>("verifikasi");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-xs sm:p-5">
-      <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200/60">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[2px] sm:p-5">
+      <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* Header Modal */}
-        <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#003696] via-[#0645B4] to-[#00276E] px-5 py-4 text-white">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xs font-extrabold text-white ring-1 ring-white/20">
-              {detail ? getInitials(detail.namaLengkap) : "..."}
-            </span>
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] text-sky-200">
-                {detail?.registrationNumber ?? "Memuat..."}
-              </p>
-              <h2 className="truncate text-base font-extrabold sm:text-lg">
-                {detail?.namaLengkap ?? "Detail Pendaftar"}
-              </h2>
-            </div>
+        <div className="flex items-center justify-between gap-3 bg-[#003696] px-5 py-4 text-white">
+          <div className="min-w-0">
+            <p className="font-mono text-xs text-blue-200">
+              {detail?.registrationNumber ?? "Memuat..."}
+            </p>
+            <h2 className="truncate text-base font-bold sm:text-lg">
+              {detail?.namaLengkap ?? "Detail Pendaftar"}
+            </h2>
           </div>
 
           <div className="flex items-center gap-2">
@@ -195,7 +185,7 @@ export function RegistrationDetailModal({
                 href={formatWhatsAppLink(detail.noHpWhatsapp ?? detail.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-emerald-500 px-3 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-600"
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
               >
                 <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
                 <span className="hidden sm:inline">WhatsApp</span>
@@ -206,16 +196,16 @@ export function RegistrationDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup detail"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-sky-100 hover:bg-white/15"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-blue-100 hover:bg-white/15"
             >
-              <X className="h-4.5 w-4.5" strokeWidth={2} />
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </div>
         </div>
 
         {/* Sub-Tabs */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFE] px-5 py-2.5">
-          <div className="flex items-center gap-1 rounded-xl bg-slate-200/60 p-1">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-5 py-2.5">
+          <div className="flex items-center gap-1.5">
             {(
               [
                 ["verifikasi", "Berkas & Verifikasi"],
@@ -227,10 +217,10 @@ export function RegistrationDetailModal({
                 key={key}
                 type="button"
                 onClick={() => setActiveTab(key)}
-                className={`h-7.5 cursor-pointer rounded-lg px-3 text-xs font-bold transition ${
+                className={`h-8 cursor-pointer rounded-xl px-3 text-xs font-semibold transition-colors ${
                   activeTab === key
-                    ? "bg-white text-[#003696] shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#003696] text-white"
+                    : "bg-[#F5F7FB] text-slate-600 hover:bg-[#EDF2FA]"
                 }`}
               >
                 {label}
@@ -240,12 +230,9 @@ export function RegistrationDetailModal({
 
           {detail ? (
             <span
-              className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:inline-flex ${STATUS_BADGE_STYLE[detail.statusCode]}`}
+              className={`hidden rounded-lg px-2.5 py-1 text-[11px] font-semibold sm:inline-flex ${STATUS_BADGE_STYLE[detail.statusCode]}`}
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT_STYLE[detail.statusCode]}`}
-              />
-              <span>{detail.status}</span>
+              {detail.status}
             </span>
           ) : null}
         </div>
