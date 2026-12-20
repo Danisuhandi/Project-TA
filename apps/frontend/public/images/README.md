@@ -1,6 +1,6 @@
 # Dokumentasi Aset Gambar (`public/images`)
 
-Seluruh gambar di proyek ini dikelompokkan berdasarkan fungsi menggunakan penamaan **kebab-case** yang deskriptif dan didaftarkan terpusat di `apps/web/src/lib/media-assets.ts`.
+Seluruh gambar di proyek ini dikelompokkan berdasarkan fungsi menggunakan penamaan **kebab-case** yang deskriptif dan didaftarkan terpusat di `apps/frontend/src/lib/media-assets.ts`.
 
 ## Aturan Penamaan (*Naming Convention*)
 - Gunakan huruf kecil dan tanda hubung (`kebab-case`), tanpa spasi atau kode acak (`P1`, `P2`, dst.).

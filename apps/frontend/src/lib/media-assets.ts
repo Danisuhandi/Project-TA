@@ -1,6 +1,6 @@
 /**
  * Centralized manifest for all static image assets under `public/images/`.
- * Keep in sync with `apps/web/public/images/README.md`.
+ * Keep in sync with `apps/frontend/public/images/README.md`.
  */
 export const MEDIA_ASSETS = {
   brand: {

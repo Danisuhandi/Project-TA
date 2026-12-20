@@ -13,7 +13,7 @@ coverage/
 
 # next.js
 .next/
-apps/web/.next/
+apps/frontend/.next/
 out/
 
 # production

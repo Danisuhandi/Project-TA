@@ -7,14 +7,14 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:api": "npm run dev --workspace=@spmb/api",
-    "dev:web": "npm run dev --workspace=@spmb/web",
-    "build": "npm run db:generate && npm run build --workspace=@spmb/api && npm run build --workspace=@spmb/web",
-    "build:api": "npm run db:generate && npm run build --workspace=@spmb/api",
-    "build:web": "npm run build --workspace=@spmb/web",
-    "start:api": "npm run start --workspace=@spmb/api",
-    "start:web": "npm run start --workspace=@spmb/web",
-    "lint": "npm run lint --workspace=@spmb/web",
+    "dev:backend": "npm run dev --workspace=@spmb/backend",
+    "dev:frontend": "npm run dev --workspace=@spmb/frontend",
+    "build": "npm run db:generate && npm run build --workspace=@spmb/backend && npm run build --workspace=@spmb/frontend",
+    "build:backend": "npm run db:generate && npm run build --workspace=@spmb/backend",
+    "build:frontend": "npm run build --workspace=@spmb/frontend",
+    "start:backend": "npm run start --workspace=@spmb/backend",
+    "start:frontend": "npm run start --workspace=@spmb/frontend",
+    "lint": "npm run lint --workspace=@spmb/frontend",
     "db:generate": "npm run generate --workspace=@spmb/db",
     "db:push": "npm run push --workspace=@spmb/db",
     "db:seed": "npm run seed --workspace=@spmb/db"

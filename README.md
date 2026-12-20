@@ -6,8 +6,8 @@ Monorepo full-stack untuk portal SPMB SD Swasta My Dolphin Christian School deng
 
 ```text
 ├── apps/
-│   ├── web/              # Frontend Next.js 16 (Vercel Root Directory: apps/web)
-│   └── api/              # Backend terpisah Hono (Vercel Root Directory: apps/api)
+│   ├── frontend/         # Frontend Next.js 16 (Vercel Root Directory: apps/frontend)
+│   └── backend/          # Backend terpisah Hono (Vercel Root Directory: apps/backend)
 ├── packages/
 │   ├── db/               # Prisma 7 + Neon Postgres (@vercel/functions attachDatabasePool)
 │   ├── storage/          # Neon Object Storage (files-sdk/neon, bucket: uploads)
@@ -30,8 +30,8 @@ Monorepo full-stack untuk portal SPMB SD Swasta My Dolphin Christian School deng
    ```
 3. Jalankan backend dan frontend di dua terminal:
    ```bash
-   npm run dev:api   # http://127.0.0.1:4000
-   npm run dev:web   # http://localhost:3000
+   npm run dev:backend   # http://127.0.0.1:4000
+   npm run dev:frontend  # http://localhost:3000
    ```
 4. Build seluruh monorepo:
    ```bash
@@ -42,9 +42,9 @@ Monorepo full-stack untuk portal SPMB SD Swasta My Dolphin Christian School deng
 
 Buat 2 project di Vercel yang terhubung ke repository yang sama:
 
-### 1. Backend API (`apps/api`)
-- **Root Directory**: `apps/api`
-- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/api/vercel.json`)
+### 1. Backend API (`apps/backend`)
+- **Root Directory**: `apps/backend`
+- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/backend/vercel.json`)
 - **Build Command**: `npm run db:generate --prefix ../.. && npm run build`
 - **Environment Variables**:
   - `DATABASE_URL` (Neon pooled URL)
@@ -52,11 +52,11 @@ Buat 2 project di Vercel yang terhubung ke repository yang sama:
   - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`
   - `CORS_ORIGIN` (URL production frontend Vercel, contoh: `https://spmb-mydolphin.vercel.app`)
 
-### 2. Frontend Web (`apps/web`)
-- **Root Directory**: `apps/web`
+### 2. Frontend Web (`apps/frontend`)
+- **Root Directory**: `apps/frontend`
 - **Framework Preset**: Next.js
-- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/web/vercel.json`)
+- **Install Command**: `npm install --prefix ../..` (sudah diatur di `apps/frontend/vercel.json`)
 - **Build Command**: `npm run build`
 - **Environment Variables**:
-  - `API_BASE_URL` (URL production backend Vercel, contoh: `https://spmb-mydolphin-api.vercel.app`)
+  - `API_BASE_URL` (URL production backend Vercel, contoh: `https://spmb-mydolphin-backend.vercel.app`)
   - `AUTH_SECRET` (secret acak 32+ byte untuk NextAuth v5)
