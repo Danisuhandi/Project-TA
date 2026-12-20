@@ -60,7 +60,7 @@ export function RegistrationMobileList({
                 type="button"
                 onClick={() => onDelete(item)}
                 aria-label={`Hapus ${item.namaLengkap}`}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl bg-rose-50 text-rose-600"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-rose-50 text-rose-600"
               >
                 <Trash2 className="h-4 w-4" strokeWidth={2} />
               </button>

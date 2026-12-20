@@ -232,7 +232,7 @@ export function AdminRegistrationsView({
                               type="button"
                               onClick={() => onDeleteRegistration(item)}
                               aria-label={`Hapus ${item.namaLengkap}`}
-                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-rose-50 text-rose-600 transition-colors hover:bg-rose-600 hover:text-white"
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-rose-50 text-rose-600 transition-colors hover:bg-rose-600 hover:text-white"
                             >
                               <Trash2 className="h-3.5 w-3.5" strokeWidth={2} />
                             </button>
@@ -264,7 +264,7 @@ export function AdminRegistrationsView({
               type="button"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-slate-100/80 text-slate-700 transition-colors hover:bg-slate-200/80 disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Halaman sebelumnya"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -276,7 +276,7 @@ export function AdminRegistrationsView({
               type="button"
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-slate-100/80 text-slate-700 transition-colors hover:bg-slate-200/80 disabled:cursor-not-allowed disabled:opacity-40"
               aria-label="Halaman berikutnya"
             >
               <ChevronRight className="h-4 w-4" />

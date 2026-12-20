@@ -231,7 +231,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         />
 
         <main className="min-w-0 flex-1 overflow-auto p-4">
-          <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-4">
+          <div className="flex w-full flex-col gap-4">
             {activeSection === "overview" ? (
               <AdminOverviewView
                 stats={stats}

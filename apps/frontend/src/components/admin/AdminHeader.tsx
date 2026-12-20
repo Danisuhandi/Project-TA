@@ -36,13 +36,13 @@ export function AdminHeader({
           aria-label={rail ? "Lebarkan navigasi" : "Ciutkan navigasi"}
           title={rail ? "Lebarkan navigasi" : "Ciutkan navigasi"}
           aria-expanded={!rail}
-          className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 md:inline-flex"
+          className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 md:inline-flex"
         >
           <PanelLeft className="h-4.5 w-4.5" strokeWidth={2} />
         </button>
 
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white">
             <Image
               src={MEDIA_ASSETS.brand.logo}
               alt="Logo SD My Dolphin"
@@ -69,7 +69,7 @@ export function AdminHeader({
             disabled={isRefreshing}
             aria-label="Muat ulang data"
             title="Muat ulang data"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100/80 text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-slate-900 disabled:opacity-50"
           >
             <RefreshCw
               className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
@@ -85,7 +85,7 @@ export function AdminHeader({
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Buka menu navigasi"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100/80 text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-slate-900 md:hidden"
           >
             <Menu className="h-4.5 w-4.5" strokeWidth={2} />
           </button>

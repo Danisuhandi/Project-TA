@@ -68,7 +68,7 @@ export function AdminRbacEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-slate-400 hover:bg-[#F5F7FB]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-400 hover:bg-[#F5F7FB]"
           >
             <X className="h-4 w-4" />
           </button>

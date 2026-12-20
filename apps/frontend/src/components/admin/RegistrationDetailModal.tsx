@@ -244,7 +244,7 @@ export function RegistrationDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup detail"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-blue-100 hover:bg-white/15"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-blue-100 hover:bg-white/15"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
