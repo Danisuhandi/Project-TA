@@ -220,7 +220,6 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       <div className="flex min-h-dvh flex-col gap-4 p-4 lg:pl-[272px]">
         <AdminHeader
           activeSection={activeSection}
-          role={user.role}
           isRefreshing={isLoading}
           isExporting={isExporting}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -231,12 +230,10 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         <main className="flex-1">
           {activeSection === "overview" ? (
             <AdminOverviewView
-              role={user.role}
               stats={stats}
               recentRegistrations={recentRegistrations}
               onViewAll={jumpToRegistrations}
               onSelectRegistration={(id) => void handleOpenDetail(id)}
-              onOpenRbac={() => setActiveSection("rbac")}
             />
           ) : null}
 

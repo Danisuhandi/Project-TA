@@ -1,7 +1,6 @@
 "use client";
 
 import { Download, Menu, RefreshCw } from "lucide-react";
-import type { StaffRole } from "@spmb/shared";
 import type { AdminSectionKey } from "./admin-utils";
 
 const SECTION_TITLES: Record<AdminSectionKey, string> = {
@@ -12,7 +11,6 @@ const SECTION_TITLES: Record<AdminSectionKey, string> = {
 
 interface AdminHeaderProps {
   activeSection: AdminSectionKey;
-  role: StaffRole;
   isRefreshing: boolean;
   isExporting: boolean;
   onOpenMobileMenu: () => void;
@@ -22,7 +20,6 @@ interface AdminHeaderProps {
 
 export function AdminHeader({
   activeSection,
-  role,
   isRefreshing,
   isExporting,
   onOpenMobileMenu,
@@ -73,10 +70,6 @@ export function AdminHeader({
             strokeWidth={2}
           />
         </button>
-
-        <span className="hidden rounded-xl bg-[#F5F7FB] px-3 py-2 text-xs font-semibold text-[#003696] sm:inline-flex">
-          {role === "SUPERADMIN" ? "Superadmin" : "Admin"}
-        </span>
       </div>
     </header>
   );

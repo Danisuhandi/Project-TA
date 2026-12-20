@@ -4,26 +4,21 @@ import type {
   AdminOverviewStats,
   AdminRegistrationListItem,
   RegistrationStatusCode,
-  StaffRole,
 } from "@spmb/shared";
 import { OverviewRecentTable } from "./OverviewRecentTable";
 
 interface AdminOverviewViewProps {
-  role: StaffRole;
   stats: AdminOverviewStats;
   recentRegistrations: AdminRegistrationListItem[];
   onViewAll: (status?: "" | RegistrationStatusCode) => void;
   onSelectRegistration: (id: string) => void;
-  onOpenRbac: () => void;
 }
 
 export function AdminOverviewView({
-  role,
   stats,
   recentRegistrations,
   onViewAll,
   onSelectRegistration,
-  onOpenRbac,
 }: AdminOverviewViewProps) {
   const kpiCards: Array<{
     label: string;
@@ -65,6 +60,9 @@ export function AdminOverviewView({
       bar: "bg-rose-500",
     },
   ];
+
+  const verifiedRate =
+    stats.total > 0 ? Math.round((stats.diterima / stats.total) * 100) : 0;
 
   return (
     <div className="space-y-4">
@@ -125,28 +123,21 @@ export function AdminOverviewView({
             </div>
           </div>
 
-          <button
-            type="button"
-            disabled={role !== "SUPERADMIN"}
-            onClick={role === "SUPERADMIN" ? onOpenRbac : undefined}
-            className={`w-full rounded-xl bg-[#F5F7FB] p-4 text-left ${
-              role === "SUPERADMIN"
-                ? "cursor-pointer transition-colors hover:bg-[#EDF2FA]"
-                : "cursor-default"
-            }`}
-          >
+          <div className="rounded-xl bg-[#F5F7FB] p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-600">
-                Akun Internal Aktif
+              <span className="text-xs font-medium text-slate-600">
+                Rasio Diterima
               </span>
               <span className="text-sm font-extrabold text-[#003696] tabular-nums">
-                {stats.activeStaff} / {stats.totalStaff}
+                {verifiedRate}%
               </span>
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
-              RBAC: 1 Superadmin &amp; 1 Admin SPMB
+              {stats.menungguVerifikasi > 0
+                ? `${stats.menungguVerifikasi} pendaftar menunggu pemeriksaan berkas.`
+                : "Seluruh antrean verifikasi telah diperiksa."}
             </p>
-          </button>
+          </div>
         </div>
       </div>
     </div>

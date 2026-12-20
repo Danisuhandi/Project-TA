@@ -1,12 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, MessageCircle, Save, X } from "lucide-react";
+import { Loader2, MessageCircle, Printer, Save, X } from "lucide-react";
 import type {
   AdminRegistrationDetail,
   RegistrationStatusCode,
 } from "@spmb/shared";
-import { formatWhatsAppLink, STATUS_BADGE_STYLE } from "./admin-utils";
+import {
+  buildWhatsAppDraftMessage,
+  formatWhatsAppLink,
+  STATUS_BADGE_STYLE,
+} from "./admin-utils";
+import { printRegistrationSheet } from "./print-registration";
 import {
   RegistrationParentTab,
   RegistrationStudentTab,
@@ -58,6 +63,21 @@ function RegistrationDetailContent({
   );
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const handleVerifyAllDocs = () => {
+    setDocReviews((prev) => {
+      const next = { ...prev };
+      detail.adminDocuments.forEach((doc) => {
+        if (doc.objectKey) {
+          next[doc.key] = {
+            status: "TERVERIFIKASI",
+            note: prev[doc.key]?.note ?? "",
+          };
+        }
+      });
+      return next;
+    });
+  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -121,6 +141,7 @@ function RegistrationDetailContent({
             onDocReviewChange={(key, next) =>
               setDocReviews((prev) => ({ ...prev, [key]: next }))
             }
+            onVerifyAllDocs={handleVerifyAllDocs}
           />
         ) : activeTab === "siswa" ? (
           <RegistrationStudentTab detail={detail} />
@@ -164,32 +185,59 @@ export function RegistrationDetailModal({
   onSaved,
 }: RegistrationDetailModalProps) {
   const [activeTab, setActiveTab] = useState<DetailTabKey>("verifikasi");
+  const pasFotoUrl = detail?.adminDocuments.find(
+    (doc) => doc.key === "pasFoto" && doc.signedUrl
+  )?.signedUrl;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[2px] sm:p-5">
       <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* Header Modal */}
         <div className="flex items-center justify-between gap-3 bg-[#003696] px-5 py-4 text-white">
-          <div className="min-w-0">
-            <p className="font-mono text-xs text-blue-200">
-              {detail?.registrationNumber ?? "Memuat..."}
-            </p>
-            <h2 className="truncate text-base font-bold sm:text-lg">
-              {detail?.namaLengkap ?? "Detail Pendaftar"}
-            </h2>
+          <div className="flex min-w-0 items-center gap-3">
+            {pasFotoUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={pasFotoUrl}
+                alt={detail?.namaLengkap ?? "Pas Foto"}
+                className="h-10 w-10 shrink-0 rounded-xl bg-white object-cover"
+              />
+            ) : null}
+            <div className="min-w-0">
+              <p className="font-mono text-xs text-blue-200">
+                {detail?.registrationNumber ?? "Memuat..."}
+              </p>
+              <h2 className="truncate text-base font-bold sm:text-lg">
+                {detail?.namaLengkap ?? "Detail Pendaftar"}
+              </h2>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
             {detail ? (
-              <a
-                href={formatWhatsAppLink(detail.noHpWhatsapp ?? detail.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
-                <span className="hidden sm:inline">WhatsApp</span>
-              </a>
+              <>
+                <button
+                  type="button"
+                  onClick={() => printRegistrationSheet(detail)}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-white/15 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/25"
+                >
+                  <Printer className="h-3.5 w-3.5" strokeWidth={2} />
+                  <span className="hidden sm:inline">Cetak</span>
+                </button>
+
+                <a
+                  href={formatWhatsAppLink(
+                    detail.noHpWhatsapp ?? detail.whatsapp,
+                    buildWhatsAppDraftMessage(detail)
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                  <span className="hidden sm:inline">WhatsApp</span>
+                </a>
+              </>
             ) : null}
 
             <button

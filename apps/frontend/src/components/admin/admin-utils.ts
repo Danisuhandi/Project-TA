@@ -28,11 +28,62 @@ export const DOC_STATUS_OPTIONS: readonly {
   { value: "PERLU_DIUNGGAH_ULANG", label: "Unggah Ulang" },
 ];
 
-export function formatWhatsAppLink(phone: string): string {
+export function buildWhatsAppDraftMessage(
+  detail: AdminRegistrationDetail
+): string {
+  const header = `Halo Bapak/Ibu Wali Murid ${detail.namaLengkap}, kami dari Panitia SPMB SD My Dolphin Christian School.`;
+  const regInfo = `No. Registrasi: ${detail.registrationNumber}`;
+
+  if (detail.statusCode === "DITERIMA") {
+    const extras = [
+      detail.rawNis ? `NIS: ${detail.rawNis}` : null,
+      detail.rawEntryDate ? `Tanggal Masuk: ${detail.rawEntryDate}` : null,
+    ].filter(Boolean);
+    return [
+      header,
+      "",
+      `Selamat, pendaftaran ananda ${detail.namaLengkap} (${regInfo}) dinyatakan *DITERIMA*.`,
+      ...extras,
+      detail.committeeNote ? `Catatan: ${detail.committeeNote}` : null,
+      "",
+      "Terima kasih.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+  }
+
+  if (detail.statusCode === "PERLU_REVISI_BERKAS") {
+    const reviseDocs = detail.adminDocuments
+      .filter((d) => d.statusCode === "PERLU_DIUNGGAH_ULANG")
+      .map((d) => `- ${d.label}${d.note ? ` (${d.note})` : ""}`);
+
+    return [
+      header,
+      "",
+      `Terkait pendaftaran ananda ${detail.namaLengkap} (${regInfo}), terdapat berkas yang perlu diperbaiki:`,
+      ...(reviseDocs.length > 0 ? reviseDocs : ["- Mohon cek detail di halaman Cek Status"]),
+      detail.committeeNote ? `Catatan panitia: ${detail.committeeNote}` : null,
+      "",
+      "Mohon segera melengkapi berkas tersebut. Terima kasih.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+  }
+
+  return [
+    header,
+    "",
+    `Pendaftaran ananda ${detail.namaLengkap} (${regInfo}) saat ini sedang dalam proses verifikasi panitia.`,
+    "Terima kasih.",
+  ].join("\n");
+}
+
+export function formatWhatsAppLink(phone: string, message?: string): string {
   const digits = phone.replace(/\D/g, "");
   if (!digits) return "#";
   const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
-  return `https://wa.me/${normalized}`;
+  const query = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/${normalized}${query}`;
 }
 
 export function exportRegistrationsToExcel(

@@ -1,11 +1,13 @@
 "use client";
 
-import { CheckCircle2, ExternalLink } from "lucide-react";
-import type {
-  AdminRegistrationDetail,
-  DocumentStatusCode,
-  RegistrationStatusCode,
-  UploadFieldKey,
+import { useState } from "react";
+import { CheckCheck, ExternalLink, Eye } from "lucide-react";
+import {
+  UPLOAD_FIELD_RULES,
+  type AdminRegistrationDetail,
+  type DocumentStatusCode,
+  type RegistrationStatusCode,
+  type UploadFieldKey,
 } from "@spmb/shared";
 import { DOC_STATUS_OPTIONS } from "./admin-utils";
 
@@ -30,6 +32,7 @@ interface RegistrationVerificationTabProps {
     key: UploadFieldKey,
     next: { status: DocumentStatusCode; note: string }
   ) => void;
+  onVerifyAllDocs: () => void;
 }
 
 export function RegistrationVerificationTab({
@@ -45,42 +48,103 @@ export function RegistrationVerificationTab({
   onEntryDateChange,
   onCommitteeNoteChange,
   onDocReviewChange,
+  onVerifyAllDocs,
 }: RegistrationVerificationTabProps) {
+  const [previewKey, setPreviewKey] = useState<UploadFieldKey | null>(null);
+  const hasUploadedDocs = detail.adminDocuments.some(
+    (doc) => doc.objectKey !== null
+  );
+
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Daftar Berkas dari Neon Object Storage */}
       <div className="space-y-3 lg:col-span-7">
-        <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-          Berkas Persyaratan
-        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            Berkas Persyaratan
+          </h3>
+
+          {hasUploadedDocs ? (
+            <button
+              type="button"
+              onClick={onVerifyAllDocs}
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg bg-[#F5F7FB] px-2.5 text-[11px] font-semibold text-[#003696] transition-colors hover:bg-[#003696] hover:text-white"
+            >
+              <CheckCheck className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>Validasi Semua</span>
+            </button>
+          ) : null}
+        </div>
 
         {detail.adminDocuments.map((doc) => {
           const review = docReviews[doc.key];
+          const isRequired = doc.required ?? UPLOAD_FIELD_RULES[doc.key].required;
+          const isImage = /\.(png|jpe?g|webp)$/i.test(doc.fileName ?? "");
+          const showInlinePreview = previewKey === doc.key && doc.signedUrl;
+
           return (
-            <div
-              key={doc.key}
-              className="rounded-xl border border-slate-200/80 bg-[#F8FAFD] p-3.5"
-            >
+            <div key={doc.key} className="rounded-xl bg-[#F5F7FB] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-slate-900">{doc.label}</p>
-                  <p className="truncate text-[11px] text-slate-500">
+                  <div className="flex items-center gap-2">
+                    <p className="text-xs font-bold text-slate-900">
+                      {doc.label}
+                    </p>
+                    <span
+                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                        isRequired
+                          ? "bg-white text-slate-600"
+                          : "bg-slate-200/70 text-slate-500"
+                      }`}
+                    >
+                      {isRequired ? "Wajib" : "Opsional"}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-500">
                     {doc.fileName ?? "Belum diunggah"}
                   </p>
                 </div>
 
                 {doc.signedUrl ? (
-                  <a
-                    href={doc.signedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-[#003696] shadow-xs ring-1 ring-slate-200 hover:bg-blue-50"
-                  >
-                    <span>Lihat</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                  <div className="flex items-center gap-1.5">
+                    {isImage ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewKey((prev) =>
+                            prev === doc.key ? null : doc.key
+                          )
+                        }
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:text-[#003696]"
+                      >
+                        <Eye className="h-3 w-3" />
+                        <span>{showInlinePreview ? "Tutup" : "Pratinjau"}</span>
+                      </button>
+                    ) : null}
+
+                    <a
+                      href={doc.signedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#003696] transition-colors hover:bg-[#003696] hover:text-white"
+                    >
+                      <span>Buka</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 ) : null}
               </div>
+
+              {showInlinePreview && doc.signedUrl ? (
+                <div className="mt-3 overflow-hidden rounded-xl bg-white p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={doc.signedUrl}
+                    alt={doc.label}
+                    className="mx-auto max-h-60 rounded-lg object-contain"
+                  />
+                </div>
+              ) : null}
 
               {doc.objectKey ? (
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -92,7 +156,7 @@ export function RegistrationVerificationTab({
                         note: review?.note ?? "",
                       })
                     }
-                    className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 focus:border-[#003696] focus:outline-none"
+                    className="h-8 rounded-lg bg-white px-2.5 text-xs font-medium text-slate-800 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
                   >
                     {DOC_STATUS_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -111,7 +175,7 @@ export function RegistrationVerificationTab({
                       })
                     }
                     placeholder="Catatan berkas (opsional)"
-                    className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#003696] focus:outline-none"
+                    className="h-8 rounded-lg bg-white px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
                   />
                 </div>
               ) : null}
@@ -121,10 +185,9 @@ export function RegistrationVerificationTab({
       </div>
 
       {/* Keputusan Verifikasi Panitia */}
-      <div className="space-y-3.5 rounded-xl bg-[#F5F8FF] p-4 lg:col-span-5">
-        <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#003696] uppercase">
-          <CheckCircle2 className="h-4 w-4" />
-          <span>Keputusan Verifikasi</span>
+      <div className="space-y-3.5 rounded-xl bg-[#F5F7FB] p-4 lg:col-span-5">
+        <h3 className="text-xs font-bold tracking-wider text-[#003696] uppercase">
+          Keputusan Verifikasi
         </h3>
 
         <div>
@@ -136,7 +199,7 @@ export function RegistrationVerificationTab({
             onChange={(e) =>
               onStatusChange(e.target.value as RegistrationStatusCode)
             }
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-900 focus:border-[#003696] focus:outline-none"
+            className="h-10 w-full rounded-xl bg-white px-3 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
           >
             <option value="MENUNGGU_VERIFIKASI">Menunggu Verifikasi</option>
             <option value="PERLU_REVISI_BERKAS">Perlu Revisi Berkas</option>
@@ -154,7 +217,7 @@ export function RegistrationVerificationTab({
               value={nis}
               onChange={(e) => onNisChange(e.target.value)}
               placeholder="Mis. 2027001"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-[#003696] focus:outline-none"
+              className="h-9 w-full rounded-xl bg-white px-3 text-xs text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
             />
           </div>
           <div>
@@ -166,7 +229,7 @@ export function RegistrationVerificationTab({
               value={entryDate}
               onChange={(e) => onEntryDateChange(e.target.value)}
               placeholder="13 Juli 2027"
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-[#003696] focus:outline-none"
+              className="h-9 w-full rounded-xl bg-white px-3 text-xs text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
             />
           </div>
         </div>
@@ -179,12 +242,12 @@ export function RegistrationVerificationTab({
             rows={4}
             value={committeeNote}
             onChange={(e) => onCommitteeNoteChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 focus:border-[#003696] focus:outline-none"
+            className="w-full rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-900 focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
           />
         </div>
 
         {errorMsg ? (
-          <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">
             {errorMsg}
           </p>
         ) : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -57,24 +58,48 @@ export function AdminRegistrationsView({
   onSelectRegistration,
   onDeleteRegistration,
 }: AdminRegistrationsViewProps) {
+  const [jalurFilter, setJalurFilter] = useState<"" | "baru" | "pindahan">("");
   const canDelete = role === "SUPERADMIN";
+
+  const visibleItems = items.filter((item) => {
+    if (!jalurFilter) return true;
+    const normalized = item.jenisPendaftaran.toLowerCase();
+    return jalurFilter === "pindahan"
+      ? normalized.includes("pindah")
+      : !normalized.includes("pindah");
+  });
 
   return (
     <div className="space-y-4">
       {/* Floating Toolbar Pencarian & Filter */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-[0_6px_24px_-14px_rgba(0,54,150,0.14)] md:flex-row md:items-center md:justify-between">
-        <div className="relative flex-1 md:max-w-sm">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
-            strokeWidth={2}
-          />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Cari no. reg, nama, ortu, WA..."
-            className="h-10 w-full rounded-xl bg-[#F5F7FB] pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
-          />
+      <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-[0_6px_24px_-14px_rgba(0,54,150,0.14)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div className="relative flex-1 sm:max-w-sm">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              strokeWidth={2}
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Cari no. reg, nama, ortu, WA..."
+              className="h-10 w-full rounded-xl bg-[#F5F7FB] pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+            />
+          </div>
+
+          <select
+            aria-label="Filter jenis pendaftaran"
+            value={jalurFilter}
+            onChange={(e) =>
+              setJalurFilter(e.target.value as "" | "baru" | "pindahan")
+            }
+            className="h-10 rounded-xl bg-[#F5F7FB] px-3 text-xs font-semibold text-slate-700 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none sm:w-40"
+          >
+            <option value="">Semua Jalur</option>
+            <option value="baru">Siswa Baru</option>
+            <option value="pindahan">Siswa Pindahan</option>
+          </select>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -104,7 +129,7 @@ export function AdminRegistrationsView({
           <div className="flex items-center justify-center py-16 text-sm text-slate-400">
             Memuat data pendaftar...
           </div>
-        ) : items.length === 0 ? (
+        ) : visibleItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
             <FileSearch className="h-9 w-9 text-slate-300" strokeWidth={1.75} />
             <p className="mt-2.5 text-sm font-semibold text-slate-600">
@@ -126,7 +151,7 @@ export function AdminRegistrationsView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {items.map((item) => (
+                  {visibleItems.map((item) => (
                     <tr
                       key={item.id}
                       className="transition-colors hover:bg-[#F5F7FB]"
@@ -195,7 +220,7 @@ export function AdminRegistrationsView({
             </div>
 
             <RegistrationMobileList
-              items={items}
+              items={visibleItems}
               canDelete={canDelete}
               onSelect={onSelectRegistration}
               onDelete={onDeleteRegistration}
