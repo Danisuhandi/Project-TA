@@ -9,6 +9,7 @@ import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
 import type { DropdownItem, NavItem } from "./nav-items";
 import { MEDIA_ASSETS } from "@/lib/media-assets";
+import { AnnouncementBanner } from "./AnnouncementBanner";
 
 interface NavbarProps {
   variant?: "default" | "hero";
@@ -79,6 +80,7 @@ function NavbarInner({ variant = "default" }: NavbarProps) {
           : "bg-white/95 text-slate-900 shadow-[0_6px_24px_-14px_rgba(0,45,126,0.18)] backdrop-blur-md"
       }`}
     >
+      <AnnouncementBanner />
       <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-4 sm:h-20 sm:gap-6 sm:px-6 lg:px-8">
         <Link
           href="/"

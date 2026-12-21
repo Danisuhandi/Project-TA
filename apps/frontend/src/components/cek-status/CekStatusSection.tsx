@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { SearchCheck } from "lucide-react";
-import type { SerializedRegistration, SpmbTabKey } from "@spmb/shared";
+import { Lock, MessageCircle, SearchCheck } from "lucide-react";
+import type {
+  PublicSiteSettings,
+  SerializedRegistration,
+  SpmbTabKey,
+} from "@spmb/shared";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
-import {
-  DEMO_REGISTRATIONS,
-  STORAGE_KEY,
-} from "./data/demo-registrations";
+import { useSiteSettings } from "@/lib/use-site-settings";
+import { STORAGE_KEY } from "./data/demo-registrations";
 import {
   normalizeLocalRecord,
   type RawLocalRegistration,
@@ -20,13 +22,17 @@ import { StatusSummaryCard } from "./StatusSummaryCard";
 
 interface CekStatusSectionProps {
   embedded?: boolean;
+  settings?: PublicSiteSettings;
   onSwitchTab?: (tab: SpmbTabKey) => void;
 }
 
 export function CekStatusSection({
   embedded = false,
+  settings: providedSettings,
   onSwitchTab,
 }: CekStatusSectionProps) {
+  const { settings: fallbackSettings } = useSiteSettings();
+  const settings = providedSettings ?? fallbackSettings;
   const [localRecords, setLocalRecords] = useState<SerializedRegistration[]>(
     []
   );
@@ -63,17 +69,7 @@ export function CekStatusSection({
     }
   }, []);
 
-  const allRecords: SerializedRegistration[] = [
-    ...localRecords,
-    ...DEMO_REGISTRATIONS.filter(
-      (demo) =>
-        !localRecords.some(
-          (localItem) =>
-            localItem.registrationNumber.toLowerCase() ===
-            demo.registrationNumber.toLowerCase()
-        )
-    ),
-  ];
+  const allRecords: SerializedRegistration[] = localRecords;
 
   const executeSearch = async (rawTerm: string) => {
     const trimmed = rawTerm.trim();
@@ -184,41 +180,68 @@ export function CekStatusSection({
         </p>
       </div>
 
-      <StatusSearchCard
-        embedded={embedded}
-        query={query}
-        isSearching={isSearching}
-        hasSearched={hasSearched}
-        activeRegNo={result?.registrationNumber}
-        latestLocalRecord={localRecords[0] ?? null}
-        searchInputRef={searchInputRef}
-        onQueryChange={setQuery}
-        onSubmit={handleSubmit}
-        onQuickPick={handleQuickPick}
-        onClear={handleClearSearch}
-      />
-
-      {!hasSearched ? <StatusGuideGrid /> : null}
-
-      {hasSearched && result ? (
-        <div key={result.registrationNumber} className="mt-6 space-y-5">
-          <StatusSummaryCard
-            result={result}
-            copiedRegNo={copiedRegNo}
-            onCopyRegNo={handleCopyRegNo}
-            onPrint={() => window.print()}
-          />
-          <StatusDetailsGrid result={result} />
+      {!settings.statusCheckOpen ? (
+        <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-xs sm:p-10">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003696]/10 text-[#003696]">
+            <Lock className="h-5 w-5" strokeWidth={2} />
+          </div>
+          <h2 className="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">
+            Layanan Cek Status Dinonaktifkan Sementara
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-slate-600">
+            Panitia SPMB sedang melakukan pembaruan data verifikasi. Untuk
+            informasi status pendaftaran, silakan hubungi panitia melalui
+            WhatsApp.
+          </p>
+          <a
+            href={`https://wa.me/${settings.whatsappNumber.replace(/\D/g, "") || "628127249733"}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex h-10 items-center gap-2 rounded-xl bg-[#003696] px-5 text-xs font-bold text-white transition-colors hover:bg-[#002875] sm:text-sm"
+          >
+            <MessageCircle className="h-4 w-4" strokeWidth={2} />
+            <span>Hubungi Panitia WhatsApp</span>
+          </a>
         </div>
-      ) : null}
+      ) : (
+        <>
+          <StatusSearchCard
+            embedded={embedded}
+            query={query}
+            isSearching={isSearching}
+            hasSearched={hasSearched}
+            activeRegNo={result?.registrationNumber}
+            latestLocalRecord={localRecords[0] ?? null}
+            searchInputRef={searchInputRef}
+            onQueryChange={setQuery}
+            onSubmit={handleSubmit}
+            onQuickPick={handleQuickPick}
+            onClear={handleClearSearch}
+          />
 
-      {hasSearched && !result ? (
-        <StatusNotFoundCard
-          lastSearchedQuery={lastSearchedQuery}
-          onClearSearch={handleClearSearch}
-          onSwitchTab={onSwitchTab}
-        />
-      ) : null}
+          {!hasSearched ? <StatusGuideGrid /> : null}
+
+          {hasSearched && result ? (
+            <div key={result.registrationNumber} className="mt-6 space-y-5">
+              <StatusSummaryCard
+                result={result}
+                copiedRegNo={copiedRegNo}
+                onCopyRegNo={handleCopyRegNo}
+                onPrint={() => window.print()}
+              />
+              <StatusDetailsGrid result={result} />
+            </div>
+          ) : null}
+
+          {hasSearched && !result ? (
+            <StatusNotFoundCard
+              lastSearchedQuery={lastSearchedQuery}
+              onClearSearch={handleClearSearch}
+              onSwitchTab={onSwitchTab}
+            />
+          ) : null}
+        </>
+      )}
     </>
   );
 

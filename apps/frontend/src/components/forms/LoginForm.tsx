@@ -35,7 +35,7 @@ export function LoginForm() {
         Masuk Akun
       </h2>
       <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-        Gunakan akun Admin atau Superadmin terdaftar.
+        Masuk menggunakan akun Admin SPMB terdaftar.
       </p>
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4">

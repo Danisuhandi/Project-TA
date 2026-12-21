@@ -12,12 +12,13 @@ import {
   uploadAcademicFile,
 } from "@spmb/storage";
 import { serializeAcademicDocument } from "../lib/academic-serializer";
+import { recordAuditLog } from "../lib/site-settings";
 
 export const adminAcademicDocumentRoutes = new Hono();
 
 adminAcademicDocumentRoutes.use("*", async (c, next) => {
   const role = c.req.header("x-staff-role");
-  if (role !== "ADMIN" && role !== "SUPERADMIN") {
+  if (role !== "ADMIN") {
     return c.json({ error: "Akses admin diperlukan." }, 401);
   }
   await next();
@@ -106,6 +107,13 @@ adminAcademicDocumentRoutes.post("/", async (c) => {
       },
     });
 
+    await recordAuditLog({
+      actorEmail: c.req.header("x-staff-email"),
+      action: "CREATE_DOCUMENT",
+      target: created.title,
+      detail: `${created.category} (${created.academicYear})`,
+    });
+
     const item = await serializeAcademicDocument(created);
     return c.json({ item }, 201);
   } catch (error) {
@@ -167,6 +175,13 @@ adminAcademicDocumentRoutes.patch("/:id", async (c) => {
       });
     }
 
+    await recordAuditLog({
+      actorEmail: c.req.header("x-staff-email"),
+      action: "UPDATE_DOCUMENT",
+      target: updated.title,
+      detail: updated.isPublished ? "Status: Tayang" : "Status: Draf",
+    });
+
     const item = await serializeAcademicDocument(updated);
     return c.json({ item });
   } catch (error) {
@@ -190,6 +205,13 @@ adminAcademicDocumentRoutes.delete("/:id", async (c) => {
         console.warn("Failed to delete academic file from storage:", err);
       });
     }
+
+    await recordAuditLog({
+      actorEmail: c.req.header("x-staff-email"),
+      action: "DELETE_DOCUMENT",
+      target: existing.title,
+      detail: `${existing.category} (${existing.academicYear})`,
+    });
 
     return c.json({ deleted: true, id });
   } catch (error) {

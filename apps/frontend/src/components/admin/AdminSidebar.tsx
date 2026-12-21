@@ -7,7 +7,7 @@ import {
   FileText,
   LayoutDashboard,
   LogOut,
-  ShieldCheck,
+  Settings,
   Users,
   X,
 } from "lucide-react";
@@ -78,45 +78,37 @@ export function AdminSidebar({
   pendingCount,
   user,
 }: AdminSidebarProps) {
-  const isSuperadmin = user.role === "SUPERADMIN";
   const [desktopList, setDesktopList] = useState<HTMLDivElement | null>(null);
   const desktopMarker = useActiveMarker(desktopList, activeSection, rail);
 
-  const navItems: Array<{
+  const visibleItems: Array<{
     key: AdminSectionKey;
     label: string;
     icon: typeof LayoutDashboard;
     count?: number;
-    visible: boolean;
   }> = [
     {
       key: "overview",
       label: "Ringkasan",
       icon: LayoutDashboard,
-      visible: true,
     },
     {
       key: "registrations",
       label: "Data Pendaftar",
       icon: Users,
       count: pendingCount > 0 ? pendingCount : undefined,
-      visible: true,
     },
     {
       key: "documents",
       label: "Dokumen Akademik",
       icon: FileText,
-      visible: true,
     },
     {
-      key: "rbac",
-      label: "Kelola Akses",
-      icon: ShieldCheck,
-      visible: isSuperadmin,
+      key: "settings",
+      label: "Pengaturan",
+      icon: Settings,
     },
   ];
-
-  const visibleItems = navItems.filter((item) => item.visible);
 
   return (
     <>
@@ -239,7 +231,7 @@ export function AdminSidebar({
                   {user.name}
                 </p>
                 <p className="truncate text-[11px] text-slate-500">
-                  {isSuperadmin ? "Superadmin" : "Admin"} · {user.email}
+                  Admin SPMB · {user.email}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-1">

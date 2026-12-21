@@ -9,12 +9,7 @@ interface StaffNavbarProps {
 }
 
 export function StaffNavbar({ userName, userRole }: StaffNavbarProps) {
-  const roleLabel =
-    userRole === "SUPERADMIN"
-      ? "Superadmin"
-      : userRole === "ADMIN"
-        ? "Admin"
-        : null;
+  const roleLabel = userRole === "ADMIN" ? "Admin" : null;
 
   return (
     <header className="w-full border-b border-zinc-200/80 bg-white">

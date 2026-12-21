@@ -1,4 +1,5 @@
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { config as loadEnv } from "dotenv";
 import bcrypt from "bcryptjs";
@@ -23,81 +24,89 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
+const DEFAULT_ACADEMIC_DOCS = [
+  {
+    title: "Kalender Akademik Semester Ganjil & Genap",
+    category: "Kalender Akademik",
+    academicYear: "TA 2026/2027",
+    semester: "Semester I & II",
+    pageCountLabel: "1 Halaman",
+    isPublished: true,
+    sortOrder: 1,
+  },
+  {
+    title: "Kalender Kegiatan Rohani, Budaya 5S & Kokurikuler",
+    category: "Kalender Akademik",
+    academicYear: "TA 2026/2027",
+    semester: "Semester I & II",
+    pageCountLabel: "1 Halaman",
+    isPublished: true,
+    sortOrder: 2,
+  },
+];
+
 async function main() {
-  const adminPassword = await bcrypt.hash("admin123", 10);
-  const superadminPassword = await bcrypt.hash("superadmin123", 10);
+  const adminEmail = "admin@sdmydolphin.sch.id";
 
-  // Hapus akun lama di luar 1 Admin + 1 Superadmin
+  // Pastikan hanya 1 akun Admin yang ada (hapus Superadmin / akun lama)
   await prisma.user.deleteMany({
-    where: {
-      email: {
-        notIn: ["admin@sdmydolphin.sch.id", "superadmin@sdmydolphin.sch.id"],
+    where: { email: { not: adminEmail } },
+  });
+
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: adminEmail },
+  });
+
+  const envPassword = process.env.SEED_ADMIN_PASSWORD?.trim();
+  if (!existingAdmin) {
+    const initialPassword =
+      envPassword && envPassword.length >= 10
+        ? envPassword
+        : crypto.randomBytes(12).toString("base64url");
+    const passwordHash = await bcrypt.hash(initialPassword, 12);
+    await prisma.user.create({
+      data: {
+        name: "Admin Tata Usaha",
+        email: adminEmail,
+        password: passwordHash,
+        role: "ADMIN",
+        isActive: true,
       },
-    },
-  });
-
-  await prisma.user.upsert({
-    where: { email: "superadmin@sdmydolphin.sch.id" },
-    update: {
-      name: "Superadmin SPMB",
-      password: superadminPassword,
-      role: "SUPERADMIN",
-      isActive: true,
-    },
-    create: {
-      name: "Superadmin SPMB",
-      email: "superadmin@sdmydolphin.sch.id",
-      password: superadminPassword,
-      role: "SUPERADMIN",
-      isActive: true,
-    },
-  });
-
-  await prisma.user.upsert({
-    where: { email: "admin@sdmydolphin.sch.id" },
-    update: {
-      name: "Admin Tata Usaha",
-      password: adminPassword,
-      role: "ADMIN",
-      isActive: true,
-    },
-    create: {
-      name: "Admin Tata Usaha",
-      email: "admin@sdmydolphin.sch.id",
-      password: adminPassword,
-      role: "ADMIN",
-      isActive: true,
-    },
-  });
-
-  const existingDocsCount = await prisma.academicDocument.count();
-  if (existingDocsCount === 0) {
-    await prisma.academicDocument.createMany({
-      data: [
-        {
-          title: "Kalender Akademik Semester Ganjil & Genap",
-          category: "Kalender Akademik",
-          academicYear: "TA 2026/2027",
-          semester: "Semester I & II",
-          pageCountLabel: "1 Halaman",
-          isPublished: true,
-          sortOrder: 1,
-        },
-        {
-          title: "Kalender Kegiatan Rohani, Budaya 5S & Kokurikuler",
-          category: "Kalender Akademik",
-          academicYear: "TA 2026/2027",
-          semester: "Semester I & II",
-          pageCountLabel: "1 Halaman",
-          isPublished: true,
-          sortOrder: 2,
-        },
-      ],
     });
+    console.log(`Akun Admin awal dibuat untuk ${adminEmail}.`);
+  } else if (envPassword && envPassword.length >= 10) {
+    const passwordHash = await bcrypt.hash(envPassword, 12);
+    await prisma.user.update({
+      where: { email: adminEmail },
+      data: {
+        password: passwordHash,
+        role: "ADMIN",
+        isActive: true,
+      },
+    });
+    console.log(`Kata sandi Admin diperbarui dengan hash bcrypt cost 12.`);
   }
 
+  // Pulihkan dokumen akademik bawaan yang belum ada tanpa menduplikasi
+  for (const doc of DEFAULT_ACADEMIC_DOCS) {
+    const exists = await prisma.academicDocument.findFirst({
+      where: { title: doc.title },
+      select: { id: true },
+    });
+    if (!exists) {
+      await prisma.academicDocument.create({ data: doc });
+    }
+  }
+
+  // Pastikan konfigurasi situs default tersedia
+  await prisma.siteSettings.upsert({
+    where: { id: "default" },
+    update: {},
+    create: { id: "default" },
+  });
+
   console.log(
-    "Seed 1 Superadmin, 1 Admin & dokumen akademik awal SD My Dolphin selesai."
+    "Seed 1 Admin, SiteSettings & pemulihan dokumen akademik SD My Dolphin selesai."
   );
 }
 

@@ -7,6 +7,7 @@ import { AlurSyaratSection } from "@/components/alur-syarat/AlurSyaratSection";
 import { CekStatusSection } from "@/components/cek-status/CekStatusSection";
 import { DaftarSPMBSection } from "@/components/daftar/DaftarSPMBSection";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
+import { useSiteSettings } from "@/lib/use-site-settings";
 
 export type { SpmbTabKey };
 
@@ -26,6 +27,7 @@ export function SpmbHubSection() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTab = parseTabParam(searchParams.get("tab"));
+  const { settings } = useSiteSettings();
 
   const handleInnerSwitchTab = (nextTab: SpmbTabKey) => {
     router.replace(`/spmb?tab=${nextTab}`, { scroll: false });
@@ -37,7 +39,7 @@ export function SpmbHubSection() {
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <div className="print:hidden">
           <PageSectionHeader
-            badgeLabel="SPMB Online"
+            badgeLabel={`SPMB Online · TA ${settings.academicYear} · ${settings.registrationWave}`}
             badgeIcon={GraduationCap}
             title={SPMB_SECTION_TITLES[activeTab]}
           />
@@ -49,11 +51,19 @@ export function SpmbHubSection() {
           ) : null}
 
           {activeTab === "daftar" ? (
-            <DaftarSPMBSection embedded onSwitchTab={handleInnerSwitchTab} />
+            <DaftarSPMBSection
+              embedded
+              settings={settings}
+              onSwitchTab={handleInnerSwitchTab}
+            />
           ) : null}
 
           {activeTab === "cek-status" ? (
-            <CekStatusSection embedded onSwitchTab={handleInnerSwitchTab} />
+            <CekStatusSection
+              embedded
+              settings={settings}
+              onSwitchTab={handleInnerSwitchTab}
+            />
           ) : null}
         </div>
       </div>

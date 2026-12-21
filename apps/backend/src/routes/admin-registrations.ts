@@ -10,12 +10,13 @@ import {
   serializeAdminDetail,
   serializeAdminListItem,
 } from "../lib/admin-serializer";
+import { recordAuditLog } from "../lib/site-settings";
 
 export const adminRegistrationRoutes = new Hono();
 
 adminRegistrationRoutes.use("*", async (c, next) => {
   const role = c.req.header("x-staff-role");
-  if (role !== "ADMIN" && role !== "SUPERADMIN") {
+  if (role !== "ADMIN") {
     return c.json({ error: "Akses admin diperlukan." }, 401);
   }
   await next();
@@ -29,12 +30,23 @@ const VALID_STATUSES = new Set<RegistrationStatus>([
 
 function buildFilterWhere(
   search: string,
-  statusParam: string
+  statusParam: string,
+  jalurParam = ""
 ): Prisma.RegistrationWhereInput {
   const conditions: Prisma.RegistrationWhereInput[] = [];
 
   if (statusParam && VALID_STATUSES.has(statusParam as RegistrationStatus)) {
     conditions.push({ status: statusParam as RegistrationStatus });
+  }
+
+  if (jalurParam === "pindahan") {
+    conditions.push({
+      jenisPendaftaran: { contains: "pindah", mode: "insensitive" },
+    });
+  } else if (jalurParam === "baru") {
+    conditions.push({
+      NOT: { jenisPendaftaran: { contains: "pindah", mode: "insensitive" } },
+    });
   }
 
   if (search) {
@@ -95,7 +107,8 @@ adminRegistrationRoutes.get("/registrations/export", async (c) => {
   try {
     const search = c.req.query("search")?.trim() ?? "";
     const statusParam = c.req.query("status")?.trim() ?? "";
-    const where = buildFilterWhere(search, statusParam);
+    const jalurParam = c.req.query("jalur")?.trim() ?? "";
+    const where = buildFilterWhere(search, statusParam, jalurParam);
 
     const records = await prisma.registration.findMany({
       where,
@@ -115,12 +128,13 @@ adminRegistrationRoutes.get("/registrations", async (c) => {
   try {
     const search = c.req.query("search")?.trim() ?? "";
     const statusParam = c.req.query("status")?.trim() ?? "";
+    const jalurParam = c.req.query("jalur")?.trim() ?? "";
     const page = Math.max(1, Number(c.req.query("page") ?? 1) || 1);
     const limit = Math.min(
       50,
       Math.max(1, Number(c.req.query("limit") ?? 10) || 10)
     );
-    const where = buildFilterWhere(search, statusParam);
+    const where = buildFilterWhere(search, statusParam, jalurParam);
 
     const [total, records] = await Promise.all([
       prisma.registration.count({ where }),
@@ -221,6 +235,13 @@ adminRegistrationRoutes.patch("/registrations/:id", async (c) => {
       });
     });
 
+    await recordAuditLog({
+      actorEmail: c.req.header("x-staff-email"),
+      action: "VERIFY_REGISTRATION",
+      target: updated.registrationNumber,
+      detail: `${updated.namaLengkap} → ${status}`,
+    });
+
     return c.json({ registration: await serializeAdminDetail(updated) });
   } catch (error) {
     console.error("Failed to update registration review:", error);
@@ -229,14 +250,6 @@ adminRegistrationRoutes.patch("/registrations/:id", async (c) => {
 });
 
 adminRegistrationRoutes.delete("/registrations/:id", async (c) => {
-  const role = c.req.header("x-staff-role");
-  if (role !== "SUPERADMIN") {
-    return c.json(
-      { error: "Hanya Superadmin yang dapat menghapus data pendaftar." },
-      403
-    );
-  }
-
   try {
     const id = c.req.param("id");
     const existing = await prisma.registration.findUnique({
@@ -253,6 +266,13 @@ adminRegistrationRoutes.delete("/registrations/:id", async (c) => {
     await Promise.allSettled(
       existing.documents.map((doc) => deleteSpmbFile(doc.objectKey))
     );
+
+    await recordAuditLog({
+      actorEmail: c.req.header("x-staff-email"),
+      action: "DELETE_REGISTRATION",
+      target: existing.registrationNumber,
+      detail: `Hapus pendaftar ${existing.namaLengkap}`,
+    });
 
     return c.json({ deleted: true, id });
   } catch (error) {

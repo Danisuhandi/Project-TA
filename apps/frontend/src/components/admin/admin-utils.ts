@@ -4,7 +4,13 @@ import type {
   RegistrationStatusCode,
 } from "@spmb/shared";
 
-export type AdminSectionKey = "overview" | "registrations" | "documents" | "rbac";
+export type AdminSectionKey =
+  | "overview"
+  | "registrations"
+  | "documents"
+  | "settings";
+
+export type JalurFilter = "" | "baru" | "pindahan";
 
 export const STATUS_BADGE_STYLE: Record<RegistrationStatusCode, string> = {
   MENUNGGU_VERIFIKASI: "bg-amber-50 text-amber-700",

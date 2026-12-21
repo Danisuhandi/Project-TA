@@ -8,7 +8,7 @@ import { MEDIA_ASSETS } from "@/lib/media-assets";
 export const metadata: Metadata = {
   title: "Login Admin | SPMB SD My Dolphin Christian School",
   description:
-    "Portal login internal Admin dan Superadmin SPMB SD My Dolphin Christian School.",
+    "Portal login internal Admin SPMB SD My Dolphin Christian School.",
   robots: {
     index: false,
     follow: false,

@@ -47,7 +47,7 @@ export function AdminUserMenu({ user, align = "end" }: AdminUserMenuProps) {
     };
   }, [open]);
 
-  const roleLabel = user.role === "SUPERADMIN" ? "Superadmin" : "Admin SPMB";
+  const roleLabel = "Admin SPMB";
 
   return (
     <div ref={rootRef} className="relative">

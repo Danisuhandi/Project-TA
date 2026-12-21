@@ -7,7 +7,6 @@ datasource db {
 }
 
 enum Role {
-  SUPERADMIN
   ADMIN
 }
 
@@ -125,4 +124,30 @@ model AcademicDocument {
   updatedAt      DateTime @updatedAt
 
   @@index([isPublished, sortOrder])
+}
+
+model SiteSettings {
+  id                        String   @id @default("default")
+  registrationOpen          Boolean  @default(true)
+  statusCheckOpen           Boolean  @default(true)
+  chatbotEnabled            Boolean  @default(true)
+  academicYear              String   @default("2027/2028")
+  registrationWave          String   @default("Gelombang I")
+  registrationQuota         Int      @default(60)
+  registrationClosedMessage String   @default("Pendaftaran SPMB SD My Dolphin Christian School saat ini sedang ditutup. Silakan hubungi panitia melalui WhatsApp untuk informasi jadwal gelombang berikutnya.")
+  announcementBannerEnabled Boolean  @default(false)
+  announcementBannerText    String   @default("")
+  whatsappNumber            String   @default("628127249733")
+  updatedAt                 DateTime @updatedAt
+}
+
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  action     String
+  target     String
+  detail     String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
 }

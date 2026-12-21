@@ -1,9 +1,18 @@
 "use client";
 
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight, Send, UserPlus } from "lucide-react";
-import type { SpmbTabKey } from "@spmb/shared";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+  MessageCircle,
+  SearchCheck,
+  Send,
+  UserPlus,
+} from "lucide-react";
+import type { PublicSiteSettings, SpmbTabKey } from "@spmb/shared";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
+import { useSiteSettings } from "@/lib/use-site-settings";
 import { DaftarSidebar } from "./DaftarSidebar";
 import { DaftarStepIndicator } from "./DaftarStepIndicator";
 import { DaftarSuccessCard } from "./DaftarSuccessCard";
@@ -15,22 +24,71 @@ import { useDaftarForm } from "./useDaftarForm";
 
 interface DaftarSPMBSectionProps {
   embedded?: boolean;
+  settings?: PublicSiteSettings;
   onSwitchTab?: (tab: SpmbTabKey) => void;
 }
 
 export function DaftarSPMBSection({
   embedded = false,
+  settings: providedSettings,
   onSwitchTab,
 }: DaftarSPMBSectionProps) {
   const formCardRef = useRef<HTMLDivElement | null>(null);
   const form = useDaftarForm(formCardRef);
+  const { settings: fallbackSettings } = useSiteSettings();
+  const settings = providedSettings ?? fallbackSettings;
+
+  const waDigits = settings.whatsappNumber.replace(/\D/g, "") || "628127249733";
+  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Halo Panitia SPMB SD My Dolphin Christian School, saya ingin menanyakan informasi pendaftaran TA ${settings.academicYear}.`
+  )}`;
+
+  const closedCard = (
+    <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-xs sm:p-10">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003696]/10 text-[#003696]">
+        <Lock className="h-5 w-5" strokeWidth={2} />
+      </div>
+      <p className="mt-4 text-xs font-semibold tracking-wide text-[#003696] uppercase">
+        SPMB TA {settings.academicYear} · {settings.registrationWave}
+      </p>
+      <h2 className="mt-1.5 text-lg font-extrabold text-slate-900 sm:text-xl">
+        Pendaftaran SPMB Sedang Ditutup
+      </h2>
+      <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+        {settings.registrationClosedMessage}
+      </p>
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#003696] px-5 text-xs font-bold text-white transition-colors hover:bg-[#002875] sm:text-sm"
+        >
+          <MessageCircle className="h-4 w-4" strokeWidth={2} />
+          <span>Hubungi Panitia WhatsApp</span>
+        </a>
+
+        {settings.statusCheckOpen && onSwitchTab ? (
+          <button
+            type="button"
+            onClick={() => onSwitchTab("cek-status")}
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:text-sm"
+          >
+            <SearchCheck className="h-4 w-4 text-[#003696]" strokeWidth={2} />
+            <span>Cek Status Pendaftar</span>
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
 
   const content = (
     <>
       {!embedded ? (
         <div className="print:hidden">
           <PageSectionHeader
-            badgeLabel="SPMB Tahun Ajaran 2026/2027"
+            badgeLabel={`SPMB Tahun Ajaran ${settings.academicYear}`}
             badgeIcon={UserPlus}
             title="Formulir Pendaftaran Murid Baru"
             subtitle="Lengkapi data calon siswa, orang tua/wali, serta unggah berkas persyaratan dengan benar untuk mendapatkan nomor registrasi resmi."
@@ -40,7 +98,9 @@ export function DaftarSPMBSection({
 
       <div ref={formCardRef} />
 
-      {form.submittedRecord ? (
+      {!settings.registrationOpen ? (
+        closedCard
+      ) : form.submittedRecord ? (
         <DaftarSuccessCard
           embedded={embedded}
           submittedRecord={form.submittedRecord}

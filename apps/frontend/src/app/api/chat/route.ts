@@ -7,6 +7,7 @@ import {
   type UIMessage,
 } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { getApiBaseUrl, getBackendAuthHeaders } from "@/lib/api-client";
 import { SPMB_CHATBOT_SYSTEM_PROMPT } from "@/lib/chatbot-context";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -15,7 +16,24 @@ export const maxDuration = 30;
 const MAX_HISTORY_MESSAGES = 12;
 const MAX_MESSAGE_CHARS = 1000;
 const GEMINI_FLASH_MODEL =
-  process.env.GEMINI_FLASH_MODEL?.trim() || "gemini-3.5-flash-lite";
+  process.env.GEMINI_FLASH_MODEL?.trim() || "gemini-2.5-flash";
+
+async function isChatbotEnabled(): Promise<boolean> {
+  try {
+    const res = await fetch(`${getApiBaseUrl()}/api/settings`, {
+      headers: getBackendAuthHeaders(),
+      cache: "no-store",
+      signal: AbortSignal.timeout(4_000),
+    });
+    if (!res.ok) return true;
+    const data = (await res.json()) as {
+      settings?: { chatbotEnabled?: boolean };
+    };
+    return data.settings?.chatbotEnabled !== false;
+  } catch {
+    return true;
+  }
+}
 
 function getGeminiApiKey(): string | undefined {
   return (
@@ -48,6 +66,16 @@ export async function POST(req: Request) {
         status: 429,
         headers: { "Retry-After": String(rate.retryAfterSec) },
       }
+    );
+  }
+
+  if (!(await isChatbotEnabled())) {
+    return NextResponse.json(
+      {
+        error:
+          "Asisten AI SPMB sedang dinonaktifkan sementara oleh panitia sekolah.",
+      },
+      { status: 503 }
     );
   }
 

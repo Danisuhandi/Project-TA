@@ -10,11 +10,17 @@ import {
   getSpmbFileSignedUrl,
   uploadSpmbFile,
 } from "@spmb/storage";
+import { getSiteSettings } from "../lib/site-settings";
 
 export const uploadRoutes = new Hono();
 
 uploadRoutes.post("/", async (c) => {
   try {
+    const settings = await getSiteSettings();
+    if (!settings.registrationOpen) {
+      return c.json({ error: settings.registrationClosedMessage }, 403);
+    }
+
     const formData = await c.req.formData();
     const rawFieldKey = formData.get("fieldKey");
     const file = formData.get("file");

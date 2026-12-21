@@ -1,25 +1,28 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type {
-  AdminOverviewStats,
-  AdminRegistrationListItem,
-  RegistrationStatusCode,
-  SerializedAcademicDocument,
-  StaffAccountItem,
-  StaffRole,
+import {
+  DEFAULT_SITE_SETTINGS,
+  type AdminAuditLogItem,
+  type AdminOverviewStats,
+  type AdminRegistrationListItem,
+  type PublicSiteSettings,
+  type RegistrationStatusCode,
+  type SerializedAcademicDocument,
+  type StaffAccountItem,
 } from "@spmb/shared";
+import type { JalurFilter } from "./admin-utils";
 
 const EMPTY_STATS: AdminOverviewStats = {
   total: 0,
   menungguVerifikasi: 0,
   perluRevisi: 0,
   diterima: 0,
-  totalStaff: 2,
-  activeStaff: 2,
+  totalStaff: 1,
+  activeStaff: 1,
 };
 
-export function useAdminDashboardData(role: StaffRole) {
+export function useAdminDashboardData() {
   const [stats, setStats] = useState<AdminOverviewStats>(EMPTY_STATS);
   const [recentRegistrations, setRecentRegistrations] = useState<
     AdminRegistrationListItem[]
@@ -27,6 +30,7 @@ export function useAdminDashboardData(role: StaffRole) {
   const [items, setItems] = useState<AdminRegistrationListItem[]>([]);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [jalurFilter, setJalurFilter] = useState<JalurFilter>("");
   const [statusFilter, setStatusFilter] = useState<"" | RegistrationStatusCode>(
     ""
   );
@@ -34,10 +38,15 @@ export function useAdminDashboardData(role: StaffRole) {
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
 
-  const [staffUsers, setStaffUsers] = useState<StaffAccountItem[]>([]);
   const [academicDocs, setAcademicDocs] = useState<
     SerializedAcademicDocument[]
   >([]);
+  const [settings, setSettings] = useState<PublicSiteSettings>(
+    DEFAULT_SITE_SETTINGS
+  );
+  const [account, setAccount] = useState<StaffAccountItem | null>(null);
+  const [auditLogs, setAuditLogs] = useState<AdminAuditLogItem[]>([]);
+
   const [coreLoading, setCoreLoading] = useState(true);
   const [regLoading, setRegLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -57,19 +66,20 @@ export function useAdminDashboardData(role: StaffRole) {
     return () => window.clearTimeout(timer);
   }, [search]);
 
-  // Muat ringkasan, dokumen akademik, & daftar staf saat mount atau refresh eksplisit
+  // Muat ringkasan, dokumen akademik, pengaturan, akun & audit log saat mount atau refresh eksplisit
   useEffect(() => {
     let active = true;
 
     async function syncCore() {
       try {
-        const [overviewRes, docsRes, usersRes] = await Promise.all([
-          fetch("/api/admin/overview", { cache: "no-store" }),
-          fetch("/api/admin/academic-documents", { cache: "no-store" }),
-          role === "SUPERADMIN"
-            ? fetch("/api/admin/users", { cache: "no-store" })
-            : Promise.resolve(null),
-        ]);
+        const [overviewRes, docsRes, settingsRes, accountRes, logsRes] =
+          await Promise.all([
+            fetch("/api/admin/overview", { cache: "no-store" }),
+            fetch("/api/admin/academic-documents", { cache: "no-store" }),
+            fetch("/api/admin/settings", { cache: "no-store" }),
+            fetch("/api/admin/account", { cache: "no-store" }),
+            fetch("/api/admin/settings/audit-logs", { cache: "no-store" }),
+          ]);
 
         if (!active) return;
 
@@ -99,11 +109,25 @@ export function useAdminDashboardData(role: StaffRole) {
           if (active) setAcademicDocs(data.items ?? []);
         }
 
-        if (usersRes && usersRes.ok) {
-          const data = (await usersRes.json()) as {
-            users?: StaffAccountItem[];
+        if (settingsRes.ok) {
+          const data = (await settingsRes.json()) as {
+            settings?: PublicSiteSettings;
           };
-          if (active) setStaffUsers(data.users ?? []);
+          if (active && data.settings) setSettings(data.settings);
+        }
+
+        if (accountRes.ok) {
+          const data = (await accountRes.json()) as {
+            account?: StaffAccountItem;
+          };
+          if (active && data.account) setAccount(data.account);
+        }
+
+        if (logsRes.ok) {
+          const data = (await logsRes.json()) as {
+            logs?: AdminAuditLogItem[];
+          };
+          if (active) setAuditLogs(data.logs ?? []);
         }
       } catch {
         if (active) {
@@ -120,7 +144,7 @@ export function useAdminDashboardData(role: StaffRole) {
     return () => {
       active = false;
     };
-  }, [role, refreshTick]);
+  }, [refreshTick]);
 
   // Muat daftar pendaftar terpisah agar filter/search tidak memuat ulang overview & dokumen
   useEffect(() => {
@@ -133,6 +157,7 @@ export function useAdminDashboardData(role: StaffRole) {
       });
       if (debouncedSearch) params.set("search", debouncedSearch);
       if (statusFilter) params.set("status", statusFilter);
+      if (jalurFilter) params.set("jalur", jalurFilter);
 
       try {
         const regRes = await fetch(
@@ -168,7 +193,7 @@ export function useAdminDashboardData(role: StaffRole) {
     return () => {
       active = false;
     };
-  }, [page, debouncedSearch, statusFilter, refreshTick]);
+  }, [page, debouncedSearch, statusFilter, jalurFilter, refreshTick]);
 
   return {
     stats,
@@ -177,16 +202,21 @@ export function useAdminDashboardData(role: StaffRole) {
     search,
     setSearch,
     debouncedSearch,
+    jalurFilter,
+    setJalurFilter,
     statusFilter,
     setStatusFilter,
     page,
     setPage,
     totalPages,
     totalCount,
-    staffUsers,
-    setStaffUsers,
     academicDocs,
     setAcademicDocs,
+    settings,
+    setSettings,
+    account,
+    setAccount,
+    auditLogs,
     coreLoading,
     regLoading,
     loadError,

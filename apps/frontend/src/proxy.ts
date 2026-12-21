@@ -9,6 +9,8 @@ const { auth } = NextAuth({
   },
   session: {
     strategy: "jwt",
+    maxAge: 8 * 60 * 60,
+    updateAge: 60 * 60,
   },
   callbacks: {
     async jwt({ token, user }) {
@@ -31,8 +33,7 @@ const { auth } = NextAuth({
 export default auth((req) => {
   const { pathname } = req.nextUrl;
   const session = req.auth;
-  const hasValidRole =
-    session?.user?.role === "ADMIN" || session?.user?.role === "SUPERADMIN";
+  const hasValidRole = session?.user?.role === "ADMIN";
 
   const isAdminRoute = pathname.startsWith("/admin");
   const isLegacyKepsekRoute = pathname.startsWith("/kepala-sekolah");

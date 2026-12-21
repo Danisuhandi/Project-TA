@@ -2,6 +2,7 @@ import { randomInt } from "node:crypto";
 import { Hono } from "hono";
 import { prisma, type DocumentKey } from "@spmb/db";
 import {
+  hasValidFileSignature,
   registrationPayloadSchema,
   UPLOAD_FIELD_KEYS,
   UPLOAD_FIELD_RULES,
@@ -12,19 +13,24 @@ import {
 } from "@spmb/shared";
 import { spmbFileExists, uploadSpmbFile } from "@spmb/storage";
 import { serializeRegistrationWithSignedUrls } from "../lib/registration-serializer";
+import { getSiteSettings } from "../lib/site-settings";
 
 export const registrationRoutes = new Hono();
 
-async function generateUniqueRegistrationNumber(): Promise<string> {
+async function generateUniqueRegistrationNumber(
+  academicYear: string
+): Promise<string> {
+  const yearMatch = academicYear.match(/\d{4}/);
+  const yearPrefix = yearMatch?.[0] ?? String(new Date().getFullYear());
   for (let attempt = 0; attempt < 10; attempt++) {
-    const candidate = `SPMB-2026-${randomInt(10000, 99999)}`;
+    const candidate = `SPMB-${yearPrefix}-${randomInt(10000, 99999)}`;
     const existing = await prisma.registration.findUnique({
       where: { registrationNumber: candidate },
       select: { id: true },
     });
     if (!existing) return candidate;
   }
-  return `SPMB-2026-${Date.now().toString().slice(-6)}`;
+  return `SPMB-${yearPrefix}-${Date.now().toString().slice(-6)}`;
 }
 
 registrationRoutes.get("/stats", async (c) => {
@@ -39,6 +45,17 @@ registrationRoutes.get("/stats", async (c) => {
 
 registrationRoutes.get("/", async (c) => {
   try {
+    const settings = await getSiteSettings();
+    if (!settings.statusCheckOpen) {
+      return c.json(
+        {
+          error:
+            "Layanan Cek Status SPMB sedang dinonaktifkan sementara oleh panitia.",
+        },
+        403
+      );
+    }
+
     const rawQuery = c.req.query("q")?.trim() ?? "";
     if (!rawQuery) {
       return c.json({ error: "Parameter pencarian q wajib diisi." }, 400);
@@ -90,6 +107,14 @@ registrationRoutes.get("/", async (c) => {
 
 registrationRoutes.post("/", async (c) => {
   try {
+    const settings = await getSiteSettings();
+    if (!settings.registrationOpen) {
+      return c.json(
+        { error: settings.registrationClosedMessage },
+        403
+      );
+    }
+
     const contentTypeHeader = c.req.header("content-type") ?? "";
     let rawPayload: unknown;
     const filesToUpload: Partial<Record<UploadFieldKey, File>> = {};
@@ -177,6 +202,14 @@ registrationRoutes.post("/", async (c) => {
 
       if (file) {
         const buffer = Buffer.from(await file.arrayBuffer());
+        if (!hasValidFileSignature(buffer, file.type)) {
+          return c.json(
+            {
+              error: `Isi file ${rule.label} tidak sesuai format yang diizinkan (file korup atau tidak valid).`,
+            },
+            400
+          );
+        }
         const uploaded = await uploadSpmbFile({
           fieldKey: key,
           fileName: file.name,
@@ -208,7 +241,9 @@ registrationRoutes.post("/", async (c) => {
       }
     }
 
-    const registrationNumber = await generateUniqueRegistrationNumber();
+    const registrationNumber = await generateUniqueRegistrationNumber(
+      settings.academicYear
+    );
     const data = parsed.data;
 
     const created = await prisma.registration.create({

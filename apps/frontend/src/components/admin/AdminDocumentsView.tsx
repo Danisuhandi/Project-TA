@@ -27,18 +27,22 @@ export function AdminDocumentsView({
   const [deleteTarget, setDeleteTarget] =
     useState<SerializedAcademicDocument | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const openCreate = () => {
+    setActionError(null);
     setEditing(null);
     setModalOpen(true);
   };
 
   const openEdit = (doc: SerializedAcademicDocument) => {
+    setActionError(null);
     setEditing(doc);
     setModalOpen(true);
   };
 
   const handleTogglePublish = async (doc: SerializedAcademicDocument) => {
+    setActionError(null);
     setBusyId(doc.id);
     try {
       const res = await fetch(`/api/admin/academic-documents/${doc.id}`, {
@@ -46,10 +50,17 @@ export function AdminDocumentsView({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ isPublished: !doc.isPublished }),
       });
-      const data = (await res.json()) as { item?: SerializedAcademicDocument };
+      const data = (await res.json().catch(() => ({}))) as {
+        item?: SerializedAcademicDocument;
+        error?: string;
+      };
       if (res.ok && data.item) {
         onSaved(data.item, false);
+      } else {
+        setActionError(data.error ?? "Gagal mengubah status publikasi dokumen.");
       }
+    } catch {
+      setActionError("Gagal terhubung ke server.");
     } finally {
       setBusyId(null);
     }
@@ -57,6 +68,7 @@ export function AdminDocumentsView({
 
   const confirmDelete = async () => {
     if (!deleteTarget) return;
+    setActionError(null);
     const target = deleteTarget;
     setBusyId(target.id);
     try {
@@ -66,7 +78,14 @@ export function AdminDocumentsView({
       if (res.ok) {
         onDeleted(target.id);
         setDeleteTarget(null);
+      } else {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setActionError(data.error ?? "Gagal menghapus dokumen akademik.");
+        setDeleteTarget(null);
       }
+    } catch {
+      setActionError("Gagal terhubung ke server saat menghapus dokumen.");
+      setDeleteTarget(null);
     } finally {
       setBusyId(null);
     }
@@ -88,6 +107,15 @@ export function AdminDocumentsView({
           </button>
         }
       />
+
+      {actionError ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700"
+        >
+          {actionError}
+        </div>
+      ) : null}
 
       <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
         {loading ? (

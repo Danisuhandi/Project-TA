@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,11 +12,14 @@ import {
 import type {
   AdminRegistrationListItem,
   RegistrationStatusCode,
-  StaffRole,
 } from "@spmb/shared";
 import { AdminPageBanner } from "./AdminPageBanner";
 import { AdminSelect, type AdminSelectOption } from "./AdminSelect";
-import { STATUS_BADGE_STYLE, STATUS_LABEL_SHORT } from "./admin-utils";
+import {
+  STATUS_BADGE_STYLE,
+  STATUS_LABEL_SHORT,
+  type JalurFilter,
+} from "./admin-utils";
 import { RegistrationMobileList } from "./RegistrationMobileList";
 
 const STATUS_FILTERS: readonly {
@@ -30,8 +32,6 @@ const STATUS_FILTERS: readonly {
   { value: "DITERIMA", label: "Diterima" },
 ];
 
-type JalurFilter = "" | "baru" | "pindahan";
-
 const JALUR_OPTIONS: readonly AdminSelectOption<JalurFilter>[] = [
   { value: "", label: "Semua Jalur" },
   { value: "baru", label: "Siswa Baru" },
@@ -42,14 +42,15 @@ interface AdminRegistrationsViewProps {
   items: AdminRegistrationListItem[];
   loading: boolean;
   search: string;
+  jalurFilter: JalurFilter;
   statusFilter: "" | RegistrationStatusCode;
   page: number;
   totalPages: number;
   totalCount: number;
-  role: StaffRole;
   isExporting: boolean;
   onExportExcel: () => void;
   onSearchChange: (value: string) => void;
+  onJalurChange: (jalur: JalurFilter) => void;
   onStatusChange: (status: "" | RegistrationStatusCode) => void;
   onPageChange: (nextPage: number) => void;
   onSelectRegistration: (id: string) => void;
@@ -60,29 +61,22 @@ export function AdminRegistrationsView({
   items,
   loading,
   search,
+  jalurFilter,
   statusFilter,
   page,
   totalPages,
   totalCount,
-  role,
   isExporting,
   onExportExcel,
   onSearchChange,
+  onJalurChange,
   onStatusChange,
   onPageChange,
   onSelectRegistration,
   onDeleteRegistration,
 }: AdminRegistrationsViewProps) {
-  const [jalurFilter, setJalurFilter] = useState<JalurFilter>("");
-  const canDelete = role === "SUPERADMIN";
-
-  const visibleItems = items.filter((item) => {
-    if (!jalurFilter) return true;
-    const normalized = item.jenisPendaftaran.toLowerCase();
-    return jalurFilter === "pindahan"
-      ? normalized.includes("pindah")
-      : !normalized.includes("pindah");
-  });
+  const canDelete = true;
+  const visibleItems = items;
 
   return (
     <div className="flex flex-col gap-4">
@@ -122,7 +116,7 @@ export function AdminRegistrationsView({
           <AdminSelect
             value={jalurFilter}
             options={JALUR_OPTIONS}
-            onChange={setJalurFilter}
+            onChange={onJalurChange}
             ariaLabel="Filter jenis pendaftaran"
             className="sm:w-44"
           />

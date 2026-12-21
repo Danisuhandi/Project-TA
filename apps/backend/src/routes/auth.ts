@@ -27,7 +27,7 @@ authRoutes.post("/verify", async (c) => {
 
     if (!user.isActive) {
       return c.json(
-        { error: "Akun ini sedang dinonaktifkan oleh Superadmin." },
+        { error: "Akun admin sedang dinonaktifkan." },
         403
       );
     }

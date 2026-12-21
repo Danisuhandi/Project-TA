@@ -14,29 +14,17 @@ async function handleAdminProxy(
     );
   }
 
+  const role = session.user.role;
+  if (role !== "ADMIN") {
+    return NextResponse.json(
+      { error: "Akses ditolak. Diperlukan akun Admin." },
+      { status: 403 }
+    );
+  }
+
   const { path: pathSegments } = await context.params;
   const subPath = pathSegments.join("/");
   const method = request.method.toUpperCase();
-  const role = session.user.role;
-
-  // Enforce RBAC di Next.js sebelum diteruskan ke backend privat
-  if (subPath.startsWith("users") && role !== "SUPERADMIN") {
-    return NextResponse.json(
-      { error: "Akses ditolak. Fitur ini khusus Superadmin." },
-      { status: 403 }
-    );
-  }
-
-  if (
-    method === "DELETE" &&
-    subPath.startsWith("registrations/") &&
-    role !== "SUPERADMIN"
-  ) {
-    return NextResponse.json(
-      { error: "Hanya Superadmin yang dapat menghapus pendaftar." },
-      { status: 403 }
-    );
-  }
 
   const incomingUrl = new URL(request.url);
   const targetUrl = `${getApiBaseUrl()}/api/admin/${subPath}${incomingUrl.search}`;
@@ -44,6 +32,9 @@ async function handleAdminProxy(
   const headers = new Headers(getBackendAuthHeaders());
   headers.set("x-staff-id", session.user.id);
   headers.set("x-staff-role", role);
+  if (session.user.email) {
+    headers.set("x-staff-email", session.user.email);
+  }
 
   const contentType = request.headers.get("content-type");
   if (contentType) headers.set("content-type", contentType);
@@ -57,11 +48,13 @@ async function handleAdminProxy(
       headers,
       body,
       cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
     });
 
     const responseHeaders = new Headers();
     const upstreamType = upstream.headers.get("content-type");
     if (upstreamType) responseHeaders.set("content-type", upstreamType);
+    responseHeaders.set("cache-control", "no-store, max-age=0");
 
     return new Response(await upstream.arrayBuffer(), {
       status: upstream.status,

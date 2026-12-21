@@ -8,10 +8,7 @@ export default async function AdminLayout({
 }) {
   const session = await auth();
 
-  if (
-    !session?.user ||
-    (session.user.role !== "ADMIN" && session.user.role !== "SUPERADMIN")
-  ) {
+  if (!session?.user || session.user.role !== "ADMIN") {
     redirect("/login-staf");
   }
 

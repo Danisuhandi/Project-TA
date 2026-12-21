@@ -4,10 +4,12 @@ import { secureHeaders } from "hono/secure-headers";
 import { academicDocumentRoutes } from "./routes/academic-documents";
 import { adminAcademicDocumentRoutes } from "./routes/admin-academic-documents";
 import { adminRegistrationRoutes } from "./routes/admin-registrations";
+import { adminSettingsRoutes } from "./routes/admin-settings";
 import { adminUserRoutes } from "./routes/admin-users";
 import { authRoutes } from "./routes/auth";
 import { healthRoutes } from "./routes/health";
 import { registrationRoutes } from "./routes/registrations";
+import { settingsRoutes } from "./routes/settings";
 import { uploadRoutes } from "./routes/uploads";
 
 const app = new Hono();
@@ -41,13 +43,15 @@ app.get("/", (c) =>
 );
 
 app.route("/api/health", healthRoutes);
+app.route("/api/settings", settingsRoutes);
 app.route("/api/auth", authRoutes);
 app.route("/api/uploads", uploadRoutes);
 app.route("/api/registrations", registrationRoutes);
 app.route("/api/academic-documents", academicDocumentRoutes);
 app.route("/api/admin/academic-documents", adminAcademicDocumentRoutes);
+app.route("/api/admin/settings", adminSettingsRoutes);
+app.route("/api/admin/account", adminUserRoutes);
 app.route("/api/admin", adminRegistrationRoutes);
-app.route("/api/admin/users", adminUserRoutes);
 
 app.notFound((c) => c.json({ error: "Endpoint tidak ditemukan." }, 404));
 

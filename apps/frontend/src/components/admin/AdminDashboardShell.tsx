@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import type {
   AdminRegistrationDetail,
@@ -13,8 +13,8 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AdminDocumentsView } from "./AdminDocumentsView";
 import { AdminHeader } from "./AdminHeader";
 import { AdminOverviewView } from "./AdminOverviewView";
-import { AdminRbacView } from "./AdminRbacView";
 import { AdminRegistrationsView } from "./AdminRegistrationsView";
+import { AdminSettingsView } from "./AdminSettingsView";
 import { AdminSidebar } from "./AdminSidebar";
 import {
   exportRegistrationsToExcel,
@@ -52,6 +52,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     useState<AdminRegistrationListItem | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const {
     stats,
@@ -60,25 +61,44 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     search,
     setSearch,
     debouncedSearch,
+    jalurFilter,
+    setJalurFilter,
     statusFilter,
     setStatusFilter,
     page,
     setPage,
     totalPages,
     totalCount,
-    staffUsers,
-    setStaffUsers,
     academicDocs,
     setAcademicDocs,
+    settings,
+    setSettings,
+    account,
+    setAccount,
+    auditLogs,
     coreLoading,
     regLoading,
     loadError,
     refreshActive,
-  } = useAdminDashboardData(user.role);
+  } = useAdminDashboardData();
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const showToast = (message: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
     setToast(message);
-    window.setTimeout(() => setToast(null), 3200);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 3400);
   };
 
   const handleOpenDetail = async (id: string) => {
@@ -89,12 +109,19 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       const res = await fetch(`/api/admin/registrations/${id}`, {
         cache: "no-store",
       });
-      if (res.ok) {
-        const data = (await res.json()) as {
-          registration?: AdminRegistrationDetail;
-        };
-        setSelectedDetail(data.registration ?? null);
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setSelectedId(null);
+        showToast(data.error ?? "Gagal memuat detail pendaftar.");
+        return;
       }
+      const data = (await res.json()) as {
+        registration?: AdminRegistrationDetail;
+      };
+      setSelectedDetail(data.registration ?? null);
+    } catch {
+      setSelectedId(null);
+      showToast("Gagal terhubung ke server saat memuat detail.");
     } finally {
       setDetailLoading(false);
     }
@@ -115,6 +142,8 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
         showToast(data.error ?? "Gagal menghapus pendaftar.");
       }
+    } catch {
+      showToast("Gagal terhubung ke server saat menghapus data.");
     } finally {
       setDeleting(false);
     }
@@ -126,15 +155,21 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
       const params = new URLSearchParams();
       if (debouncedSearch) params.set("search", debouncedSearch);
       if (statusFilter) params.set("status", statusFilter);
+      if (jalurFilter) params.set("jalur", jalurFilter);
 
       const res = await fetch(
         `/api/admin/registrations/export?${params.toString()}`,
         { cache: "no-store" }
       );
-      if (!res.ok) return;
+      if (!res.ok) {
+        showToast("Gagal menyiapkan file Excel.");
+        return;
+      }
       const data = (await res.json()) as { items?: AdminRegistrationDetail[] };
       await exportRegistrationsToExcel(data.items ?? []);
       showToast("File Excel berhasil diunduh.");
+    } catch {
+      showToast("Gagal mengekspor Excel. Coba ulangi.");
     } finally {
       setIsExporting(false);
     }
@@ -148,12 +183,16 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
     setActiveSection("registrations");
   };
 
+  const activeUser = account
+    ? { ...user, name: account.name, email: account.email }
+    : user;
+
   return (
     <div className="flex h-dvh flex-col bg-[#F8FAFC] text-slate-900">
       <AdminHeader
         rail={rail}
         isRefreshing={coreLoading || regLoading}
-        user={user}
+        user={activeUser}
         onToggleRail={() => setRail((prev) => !prev)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onRefresh={refreshActive}
@@ -167,7 +206,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
           pendingCount={stats.menungguVerifikasi}
-          user={user}
+          user={activeUser}
         />
 
         <main className="min-w-0 flex-1 overflow-auto p-4">
@@ -191,9 +230,11 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
             {activeSection === "overview" ? (
               <AdminOverviewView
                 stats={stats}
+                settings={settings}
                 recentRegistrations={recentRegistrations}
                 isExporting={isExporting}
                 onExportExcel={() => void handleExportExcel()}
+                onOpenSettings={() => setActiveSection("settings")}
                 onViewAll={jumpToRegistrations}
                 onSelectRegistration={(id) => void handleOpenDetail(id)}
               />
@@ -204,15 +245,19 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                 items={items}
                 loading={regLoading}
                 search={search}
+                jalurFilter={jalurFilter}
                 statusFilter={statusFilter}
                 page={page}
                 totalPages={totalPages}
                 totalCount={totalCount}
-                role={user.role}
                 isExporting={isExporting}
                 onExportExcel={() => void handleExportExcel()}
                 onSearchChange={(val) => {
                   setSearch(val);
+                  setPage(1);
+                }}
+                onJalurChange={(val) => {
+                  setJalurFilter(val);
                   setPage(1);
                 }}
                 onStatusChange={(st) => {
@@ -240,23 +285,36 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
                       ? `Dokumen "${saved.title}" ditambahkan.`
                       : `Dokumen "${saved.title}" diperbarui.`
                   );
+                  refreshActive();
                 }}
                 onDeleted={(id) => {
                   setAcademicDocs((prev) => prev.filter((d) => d.id !== id));
                   showToast("Dokumen akademik dihapus.");
+                  refreshActive();
                 }}
               />
             ) : null}
 
-            {activeSection === "rbac" && user.role === "SUPERADMIN" ? (
-              <AdminRbacView
-                users={staffUsers}
+            {activeSection === "settings" ? (
+              <AdminSettingsView
+                key={settings.updatedAt || "default"}
+                settings={settings}
+                account={account}
+                fallbackUser={activeUser}
+                auditLogs={auditLogs}
                 loading={coreLoading}
-                onUpdated={(updated) => {
-                  setStaffUsers((prev) =>
-                    prev.map((u) => (u.id === updated.id ? updated : u))
+                onSettingsSaved={(next) => {
+                  setSettings(next);
+                  showToast("Pengaturan SPMB berhasil disimpan.");
+                  refreshActive();
+                }}
+                onAccountSaved={(updated, passwordChanged) => {
+                  setAccount(updated);
+                  showToast(
+                    passwordChanged
+                      ? "Kata sandi & profil admin diperbarui."
+                      : "Profil akun admin diperbarui."
                   );
-                  showToast(`Akun ${updated.name} berhasil diperbarui.`);
                   refreshActive();
                 }}
               />

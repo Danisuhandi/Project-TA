@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Bot, X } from "lucide-react";
+import { useSiteSettings } from "@/lib/use-site-settings";
 
 const ChatbotPanel = dynamic(
   () => import("./ChatbotPanel").then((m) => m.ChatbotPanel),
@@ -11,6 +12,11 @@ const ChatbotPanel = dynamic(
 
 export function ChatbotFloatingButton() {
   const [isOpen, setIsOpen] = useState(false);
+  const { settings } = useSiteSettings();
+
+  if (!settings.chatbotEnabled) {
+    return null;
+  }
 
   return (
     <>

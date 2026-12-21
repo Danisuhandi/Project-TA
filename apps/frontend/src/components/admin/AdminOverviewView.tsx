@@ -10,6 +10,7 @@ import {
 import type {
   AdminOverviewStats,
   AdminRegistrationListItem,
+  PublicSiteSettings,
   RegistrationStatusCode,
 } from "@spmb/shared";
 import { AdminPageBanner } from "./AdminPageBanner";
@@ -17,18 +18,22 @@ import { OverviewRecentTable } from "./OverviewRecentTable";
 
 interface AdminOverviewViewProps {
   stats: AdminOverviewStats;
+  settings: PublicSiteSettings;
   recentRegistrations: AdminRegistrationListItem[];
   isExporting: boolean;
   onExportExcel: () => void;
+  onOpenSettings: () => void;
   onViewAll: (status?: "" | RegistrationStatusCode) => void;
   onSelectRegistration: (id: string) => void;
 }
 
 export function AdminOverviewView({
   stats,
+  settings,
   recentRegistrations,
   isExporting,
   onExportExcel,
+  onOpenSettings,
   onViewAll,
   onSelectRegistration,
 }: AdminOverviewViewProps) {
@@ -133,17 +138,32 @@ export function AdminOverviewView({
     <div className="flex flex-col gap-4">
       <AdminPageBanner
         title="Ringkasan SPMB"
-        subtitle="Pantauan pendaftaran calon peserta didik Tahun Ajaran 2027/2028."
+        subtitle={`TA ${settings.academicYear} · ${settings.registrationWave} · Kuota ${settings.registrationQuota} siswa.`}
         actions={
-          <button
-            type="button"
-            onClick={onExportExcel}
-            disabled={isExporting}
-            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3.5 text-xs font-semibold text-[#003696] transition-colors hover:bg-blue-50 disabled:opacity-60"
-          >
-            <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
-            <span>{isExporting ? "Menyiapkan..." : "Export Excel"}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className={`inline-flex h-9 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold transition-colors ${
+                settings.registrationOpen
+                  ? "bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30"
+                  : "bg-rose-500/25 text-rose-100 hover:bg-rose-500/35"
+              }`}
+            >
+              {settings.registrationOpen
+                ? "Pendaftaran Dibuka"
+                : "Pendaftaran Ditutup"}
+            </button>
+            <button
+              type="button"
+              onClick={onExportExcel}
+              disabled={isExporting}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3.5 text-xs font-semibold text-[#003696] transition-colors hover:bg-blue-50 disabled:opacity-60"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
+              <span>{isExporting ? "Menyiapkan..." : "Export Excel"}</span>
+            </button>
+          </div>
         }
         stats={statGrid}
       />
