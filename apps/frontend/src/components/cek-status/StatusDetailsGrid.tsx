@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BellRing,
   FileCheck2,
@@ -7,6 +9,7 @@ import {
 } from "lucide-react";
 import type { SerializedRegistration } from "@spmb/shared";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { useSiteSettings } from "@/lib/use-site-settings";
 import {
   getDocumentPillClass,
   getStatusStyleConfig,
@@ -18,6 +21,8 @@ interface StatusDetailsGridProps {
 }
 
 export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
+  const { settings } = useSiteSettings();
+  const waDigits = settings.whatsappNumber.replace(/\D/g, "") || "628127249733";
   const statusStyle = getStatusStyleConfig(result.status);
 
   return (
@@ -190,17 +195,15 @@ export function StatusDetailsGrid({ result }: StatusDetailsGridProps) {
               {result.status === "Perlu Revisi Berkas" ? (
                 <div className="mt-3.5 print:hidden">
                   <a
-                    href={`https://wa.me/628127249733?text=${encodeURIComponent(
-                      `Halo Ms. Dea, saya ingin mengirim revisi berkas SPMB untuk nomor registrasi ${result.registrationNumber} (${result.namaLengkap}).`
+                    href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
+                      `Halo Panitia SPMB, saya ingin mengirim revisi berkas SPMB untuk nomor registrasi ${result.registrationNumber} (${result.namaLengkap}).`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={2} />
-                    <span>
-                      Kirim Revisi via WhatsApp (0812-7249-733, Ms. Dea)
-                    </span>
+                    <span>Kirim Revisi via WhatsApp Panitia</span>
                   </a>
                 </div>
               ) : null}

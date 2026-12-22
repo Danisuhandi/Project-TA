@@ -14,7 +14,10 @@ function row(label: string, value?: string | null): string {
   return `<tr><td class="lbl">${esc(label)}</td><td class="val">${esc(value)}</td></tr>`;
 }
 
-export function printRegistrationSheet(detail: AdminRegistrationDetail): void {
+export function printRegistrationSheet(
+  detail: AdminRegistrationDetail,
+  academicYear = "2027/2028"
+): void {
   const pasFoto = detail.adminDocuments.find(
     (d) => d.key === "pasFoto" && d.signedUrl
   );
@@ -56,7 +59,7 @@ export function printRegistrationSheet(detail: AdminRegistrationDetail): void {
     <div class="school">
       <h1>SD MY DOLPHIN CHRISTIAN SCHOOL</h1>
       <p>Jl. Selat Malaka III Gg. Selat Sunda IV No. 9, Kec. Panjang, Kota Bandar Lampung</p>
-      <p><strong>Bukti &amp; Ringkasan Pendaftaran SPMB TA 2027/2028</strong></p>
+      <p><strong>Bukti &amp; Ringkasan Pendaftaran SPMB TA ${esc(academicYear)}</strong></p>
     </div>
     ${pasFoto?.signedUrl ? `<img class="photo" src="${esc(pasFoto.signedUrl)}" alt="Pas Foto" />` : ""}
   </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FileText, Loader2, Trash2, Upload, X } from "lucide-react";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import {
@@ -61,6 +61,47 @@ export function AdminDocumentFormModal({
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [orphanKeys, setOrphanKeys] = useState<string[]>([]);
+
+  const cleanupTempFiles = useCallback(async (keys: string[]) => {
+    const tempOnly = keys.filter((key) => key !== initial?.objectKey);
+    if (tempOnly.length === 0) return;
+    await Promise.allSettled(
+      tempOnly.map((objectKey) =>
+        fetch("/api/admin/academic-documents/upload", {
+          method: "DELETE",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ objectKey }),
+        })
+      )
+    );
+  }, [initial]);
+
+  const handleRequestClose = useCallback(() => {
+    if (saving || uploading) return;
+    const toRemove = [...orphanKeys];
+    if (fileMeta?.objectKey && fileMeta.objectKey !== initial?.objectKey) {
+      toRemove.push(fileMeta.objectKey);
+    }
+    void cleanupTempFiles(Array.from(new Set(toRemove)));
+    onClose();
+  }, [
+    cleanupTempFiles,
+    fileMeta,
+    initial,
+    onClose,
+    orphanKeys,
+    saving,
+    uploading,
+  ]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") handleRequestClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [handleRequestClose]);
 
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -92,6 +133,10 @@ export function AdminDocumentFormModal({
       if (!res.ok || !data.objectKey) {
         setErrorMsg(data.error ?? "Gagal mengunggah file.");
         return;
+      }
+
+      if (fileMeta?.objectKey && fileMeta.objectKey !== initial?.objectKey) {
+        setOrphanKeys((prev) => [...prev, fileMeta.objectKey]);
       }
 
       setFileMeta({
@@ -144,6 +189,10 @@ export function AdminDocumentFormModal({
         return;
       }
 
+      if (orphanKeys.length > 0) {
+        void cleanupTempFiles(orphanKeys);
+      }
+
       onSaved(data.item, !isEdit);
       onClose();
     } catch {
@@ -154,9 +203,13 @@ export function AdminDocumentFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]">
+    <div
+      onClick={handleRequestClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
+    >
       <form
         onSubmit={handleSubmit}
+        onClick={(e) => e.stopPropagation()}
         className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
       >
         <div className="flex items-center justify-between bg-[#003696] px-5 py-4 text-white">
@@ -165,7 +218,7 @@ export function AdminDocumentFormModal({
           </h3>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleRequestClose}
             aria-label="Tutup modal"
             className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-blue-100 hover:bg-white/15"
           >
@@ -281,7 +334,15 @@ export function AdminDocumentFormModal({
                   </label>
                   <button
                     type="button"
-                    onClick={() => setFileMeta(null)}
+                    onClick={() => {
+                      if (
+                        fileMeta.objectKey &&
+                        fileMeta.objectKey !== initial?.objectKey
+                      ) {
+                        setOrphanKeys((prev) => [...prev, fileMeta.objectKey]);
+                      }
+                      setFileMeta(null);
+                    }}
                     aria-label="Hapus lampiran"
                     className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white"
                   >
@@ -329,7 +390,7 @@ export function AdminDocumentFormModal({
         <div className="flex justify-end gap-2 border-t border-slate-100 px-5 py-3.5">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleRequestClose}
             className="h-9 cursor-pointer rounded-xl bg-[#F5F7FB] px-4 text-xs font-semibold text-slate-700 hover:bg-slate-200/70"
           >
             Batal

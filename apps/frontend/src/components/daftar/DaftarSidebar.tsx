@@ -1,12 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { FileCheck2, MapPin, Phone } from "lucide-react";
 import type { SpmbTabKey } from "@spmb/shared";
+import { useSiteSettings } from "@/lib/use-site-settings";
 
 interface DaftarSidebarProps {
   onSwitchTab?: (tab: SpmbTabKey) => void;
 }
 
 export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
+  const { settings } = useSiteSettings();
+  const waDigits = settings.whatsappNumber.replace(/\D/g, "") || "628127249733";
+  const displayWa = waDigits.startsWith("62")
+    ? `0${waDigits.slice(2)}`
+    : waDigits;
+
   return (
     <aside className="lg:sticky lg:top-24 lg:col-span-4">
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
@@ -38,14 +47,14 @@ export function DaftarSidebar({ onSwitchTab }: DaftarSidebarProps) {
               strokeWidth={1.75}
             />
             <span className="font-semibold text-slate-800 tabular-nums">
-              0812-7249-733 (Ms. Dea)
+              {displayWa} (Panitia SPMB)
             </span>
           </li>
         </ul>
 
         <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-4">
           <a
-            href="https://wa.me/628127249733"
+            href={`https://wa.me/${waDigits}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-semibold text-white transition hover:bg-emerald-700"

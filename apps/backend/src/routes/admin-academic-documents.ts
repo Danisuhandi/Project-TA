@@ -79,6 +79,35 @@ adminAcademicDocumentRoutes.post("/upload", async (c) => {
   }
 });
 
+adminAcademicDocumentRoutes.delete("/upload", async (c) => {
+  try {
+    const body = (await c.req.json()) as { objectKey?: unknown };
+    if (
+      typeof body.objectKey !== "string" ||
+      !body.objectKey.startsWith("academic/")
+    ) {
+      return c.json({ error: "Object key tidak valid." }, 400);
+    }
+
+    const linked = await prisma.academicDocument.findFirst({
+      where: { objectKey: body.objectKey },
+      select: { id: true },
+    });
+    if (linked) {
+      return c.json(
+        { error: "Berkas masih terhubung dengan dokumen akademik aktif." },
+        409
+      );
+    }
+
+    await deleteSpmbFile(body.objectKey);
+    return c.json({ deleted: true, objectKey: body.objectKey });
+  } catch (error) {
+    console.error("Failed to clean up academic upload:", error);
+    return c.json({ error: "Gagal menghapus berkas sementara." }, 500);
+  }
+});
+
 adminAcademicDocumentRoutes.post("/", async (c) => {
   try {
     const body = await c.req.json();

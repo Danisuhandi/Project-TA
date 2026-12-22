@@ -93,38 +93,22 @@ export function validateDaftarStep(
   return nextErrors;
 }
 
-export function buildRegistrationFormData(
-  formData: DaftarFormData,
-  uploads: UploadsMap
-): FormData {
-  const body = new FormData();
-  body.append(
-    "payload",
-    JSON.stringify({
-      ...formData,
-      namaLengkap: formData.namaLengkap.trim(),
-      namaPanggilan: formData.namaPanggilan.trim(),
-      tempatLahir: formData.tempatLahir.trim(),
-      alamatSiswa: formData.alamatSiswa.trim(),
-      teleponSiswa: formData.teleponSiswa.trim(),
-      sekolahAsal: formData.sekolahAsal.trim(),
-      alamatSekolahAsal: formData.alamatSekolahAsal.trim(),
-      namaAyah: formData.namaAyah.trim(),
-      pekerjaanAyah: formData.pekerjaanAyah.trim(),
-      namaIbu: formData.namaIbu.trim(),
-      pekerjaanIbu: formData.pekerjaanIbu.trim(),
-      alamatOrangTua: formData.alamatOrangTua.trim(),
-      noHpWhatsapp: formData.noHpWhatsapp.trim(),
-      emailOrangTua: formData.emailOrangTua.trim(),
-    })
-  );
-
-  for (const field of UPLOAD_FIELDS_META) {
-    const uploaded = uploads[field.key];
-    if (uploaded?.file) {
-      body.append(field.key, uploaded.file);
-    }
-  }
-
-  return body;
+export function buildRegistrationPayload(formData: DaftarFormData) {
+  return {
+    ...formData,
+    namaLengkap: formData.namaLengkap.trim(),
+    namaPanggilan: formData.namaPanggilan.trim(),
+    tempatLahir: formData.tempatLahir.trim(),
+    alamatSiswa: formData.alamatSiswa.trim(),
+    teleponSiswa: formData.teleponSiswa.trim(),
+    sekolahAsal: formData.sekolahAsal.trim(),
+    alamatSekolahAsal: formData.alamatSekolahAsal.trim(),
+    namaAyah: formData.namaAyah.trim(),
+    pekerjaanAyah: formData.pekerjaanAyah.trim(),
+    namaIbu: formData.namaIbu.trim(),
+    pekerjaanIbu: formData.pekerjaanIbu.trim(),
+    alamatOrangTua: formData.alamatOrangTua.trim(),
+    noHpWhatsapp: formData.noHpWhatsapp.trim(),
+    emailOrangTua: formData.emailOrangTua.trim(),
+  };
 }

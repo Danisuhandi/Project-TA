@@ -337,6 +337,7 @@ export function AdminDashboardShell({ user }: AdminDashboardShellProps) {
           key={selectedDetail?.id ?? "loading"}
           detail={selectedDetail}
           loading={detailLoading}
+          academicYear={settings.academicYear}
           onClose={() => {
             setSelectedId(null);
             setSelectedDetail(null);

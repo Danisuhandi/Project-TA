@@ -16,9 +16,7 @@ const DocumentViewerModal = dynamic(
 );
 
 export function AkademikContentSection() {
-  const [documents, setDocuments] = useState<CalendarDocument[]>([
-    ...FALLBACK_CALENDAR_DOCUMENTS,
-  ]);
+  const [documents, setDocuments] = useState<CalendarDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedDoc, setSelectedDoc] = useState<CalendarDocument | null>(null);
 
@@ -27,16 +25,17 @@ export function AkademikContentSection() {
 
     async function loadDocuments() {
       try {
-        const res = await fetch("/api/academic-documents", {
-          cache: "no-store",
-        });
-        if (!res.ok) return;
+        const res = await fetch("/api/academic-documents");
+        if (!res.ok) {
+          if (active) setDocuments([...FALLBACK_CALENDAR_DOCUMENTS]);
+          return;
+        }
         const data = (await res.json()) as { items?: CalendarDocument[] };
         if (active && Array.isArray(data.items)) {
           setDocuments(data.items);
         }
       } catch {
-        // Pertahankan data fallback jika jaringan bermasalah
+        if (active) setDocuments([...FALLBACK_CALENDAR_DOCUMENTS]);
       } finally {
         if (active) setLoading(false);
       }
@@ -55,13 +54,15 @@ export function AkademikContentSection() {
           badgeLabel="Akademik"
           title="Kalender & Informasi Akademik"
           rightSlot={
-            <span className="inline-flex rounded-lg border border-slate-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
-              {documents.length} Dokumen
-            </span>
+            loading ? null : (
+              <span className="inline-flex rounded-lg border border-slate-200/80 bg-white px-3 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+                {documents.length} Dokumen
+              </span>
+            )
           }
         />
 
-        {loading && documents.length === 0 ? (
+        {loading ? (
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="h-48 animate-pulse rounded-2xl bg-white" />
             <div className="h-48 animate-pulse rounded-2xl bg-white" />

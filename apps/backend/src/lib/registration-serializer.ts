@@ -42,7 +42,8 @@ function mapDocumentStatusLabel(
 }
 
 export async function serializeRegistrationWithSignedUrls(
-  record: Registration & { documents: RegistrationDocument[] }
+  record: Registration & { documents: RegistrationDocument[] },
+  defaultEntryLabel = "Menunggu daftar ulang"
 ): Promise<SerializedRegistration> {
   const statusLabel = mapRegistrationStatusLabel(record.status);
   const docsByPrismaKey = new Map(
@@ -112,7 +113,7 @@ export async function serializeRegistrationWithSignedUrls(
         : "Ditetapkan setelah diterima"),
     entryDate:
       record.entryDate ??
-      (statusLabel === "Diterima" ? "13 Juli 2026" : "Menunggu verifikasi"),
+      (statusLabel === "Diterima" ? defaultEntryLabel : "Menunggu verifikasi"),
     committeeNote: record.committeeNote,
     uploadedFiles,
     documents,

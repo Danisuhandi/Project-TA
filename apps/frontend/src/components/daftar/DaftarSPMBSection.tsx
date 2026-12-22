@@ -205,7 +205,7 @@ export function DaftarSPMBSection({
                       <Send className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                       <span>
                         {form.isSubmitting
-                          ? "Mengirim..."
+                          ? (form.submitStatus ?? "Mengirim...")
                           : "Kirim Pendaftaran"}
                       </span>
                     </button>

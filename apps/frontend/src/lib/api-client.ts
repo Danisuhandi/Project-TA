@@ -26,6 +26,7 @@ export async function verifyStaffCredentialsWithError(
     },
     body: JSON.stringify({ email, password }),
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   });
 
   const data = (await response.json().catch(() => ({}))) as {
@@ -53,6 +54,7 @@ export async function fetchRegistrationStats(): Promise<number> {
     const response = await fetch(`${getApiBaseUrl()}/api/registrations/stats`, {
       headers: getBackendAuthHeaders(),
       cache: "no-store",
+      signal: AbortSignal.timeout(6_000),
     });
     if (!response.ok) return 0;
     const data = (await response.json()) as { totalRegistrations?: number };

@@ -11,7 +11,7 @@ import {
   type UploadedObjectRef,
   type UploadFieldKey,
 } from "@spmb/shared";
-import { spmbFileExists, uploadSpmbFile } from "@spmb/storage";
+import { deleteSpmbFile, spmbFileExists, uploadSpmbFile } from "@spmb/storage";
 import { serializeRegistrationWithSignedUrls } from "../lib/registration-serializer";
 import { getSiteSettings } from "../lib/site-settings";
 
@@ -57,8 +57,14 @@ registrationRoutes.get("/", async (c) => {
     }
 
     const rawQuery = c.req.query("q")?.trim() ?? "";
-    if (!rawQuery) {
-      return c.json({ error: "Parameter pencarian q wajib diisi." }, 400);
+    if (!rawQuery || rawQuery.length < 3) {
+      return c.json(
+        {
+          error:
+            "Masukkan minimal 3 karakter (No. Registrasi, Nama Lengkap, atau No. WhatsApp).",
+        },
+        400
+      );
     }
 
     const exact = await prisma.registration.findFirst({
@@ -75,12 +81,24 @@ registrationRoutes.get("/", async (c) => {
     }
 
     const digitsOnly = rawQuery.replace(/\D/g, "");
-    const orFilters: Array<Record<string, unknown>> = [
-      { registrationNumber: { contains: rawQuery, mode: "insensitive" } },
-      { namaLengkap: { contains: rawQuery, mode: "insensitive" } },
-    ];
-    if (digitsOnly.length >= 4) {
+    const orFilters: Array<Record<string, unknown>> = [];
+
+    if (rawQuery.length >= 6) {
+      orFilters.push({
+        registrationNumber: { contains: rawQuery, mode: "insensitive" },
+      });
+    }
+    if (rawQuery.length >= 4) {
+      orFilters.push({
+        namaLengkap: { contains: rawQuery, mode: "insensitive" },
+      });
+    }
+    if (digitsOnly.length >= 8) {
       orFilters.push({ noHpWhatsapp: { contains: digitsOnly } });
+    }
+
+    if (orFilters.length === 0) {
+      return c.json({ registration: null }, 404);
     }
 
     const matched = await prisma.registration.findFirst({
@@ -106,13 +124,12 @@ registrationRoutes.get("/", async (c) => {
 });
 
 registrationRoutes.post("/", async (c) => {
+  const newlyUploadedKeys: string[] = [];
+
   try {
     const settings = await getSiteSettings();
     if (!settings.registrationOpen) {
-      return c.json(
-        { error: settings.registrationClosedMessage },
-        403
-      );
+      return c.json({ error: settings.registrationClosedMessage }, 403);
     }
 
     const contentTypeHeader = c.req.header("content-type") ?? "";
@@ -162,12 +179,16 @@ registrationRoutes.post("/", async (c) => {
     if (!parsed.success) {
       return c.json(
         {
-          error: parsed.error.issues[0]?.message ?? "Data formulir tidak lengkap.",
+          error:
+            parsed.error.issues[0]?.message ?? "Data formulir tidak lengkap.",
           issues: parsed.error.issues,
         },
         400
       );
     }
+
+    // Validasi ukuran, tipe, dan signature biner seluruh file SEBELUM upload ke S3
+    const validatedBuffers: Partial<Record<UploadFieldKey, Buffer>> = {};
 
     for (const key of UPLOAD_FIELD_KEYS) {
       const rule = UPLOAD_FIELD_RULES[key];
@@ -177,10 +198,27 @@ registrationRoutes.post("/", async (c) => {
       if (file) {
         const err = validateUploadFile(key, { type: file.type, size: file.size });
         if (err) return c.json({ error: err }, 400);
+
+        const buffer = Buffer.from(await file.arrayBuffer());
+        if (!hasValidFileSignature(buffer, file.type)) {
+          return c.json(
+            {
+              error: `Isi file ${rule.label} tidak sesuai format yang diizinkan (file korup atau tidak valid).`,
+            },
+            400
+          );
+        }
+        validatedBuffers[key] = buffer;
       } else if (existingRef) {
         const refCheck = uploadedObjectRefSchema.safeParse(existingRef);
-        if (!refCheck.success) {
-          return c.json({ error: `Metadata berkas ${rule.label} tidak valid.` }, 400);
+        if (
+          !refCheck.success ||
+          !refCheck.data.objectKey.startsWith(`spmb/${key}/`)
+        ) {
+          return c.json(
+            { error: `Metadata berkas ${rule.label} tidak valid.` },
+            400
+          );
         }
       } else if (rule.required) {
         return c.json({ error: `${rule.label} wajib diunggah.` }, 400);
@@ -198,24 +236,17 @@ registrationRoutes.post("/", async (c) => {
     for (const key of UPLOAD_FIELD_KEYS) {
       const rule = UPLOAD_FIELD_RULES[key];
       const file = filesToUpload[key];
+      const validatedBuffer = validatedBuffers[key];
       const existingRef = preUploadedObjects[key];
 
-      if (file) {
-        const buffer = Buffer.from(await file.arrayBuffer());
-        if (!hasValidFileSignature(buffer, file.type)) {
-          return c.json(
-            {
-              error: `Isi file ${rule.label} tidak sesuai format yang diizinkan (file korup atau tidak valid).`,
-            },
-            400
-          );
-        }
+      if (file && validatedBuffer) {
         const uploaded = await uploadSpmbFile({
           fieldKey: key,
           fileName: file.name,
           contentType: file.type,
-          body: buffer,
+          body: validatedBuffer,
         });
+        newlyUploadedKeys.push(uploaded.objectKey);
         documentCreates.push({
           docKey: rule.prismaKey,
           objectKey: uploaded.objectKey,
@@ -224,11 +255,23 @@ registrationRoutes.post("/", async (c) => {
           fileSize: uploaded.fileSize,
         });
       } else if (existingRef) {
-        const exists = await spmbFileExists(existingRef.objectKey);
+        const [exists, alreadyLinked] = await Promise.all([
+          spmbFileExists(existingRef.objectKey),
+          prisma.registrationDocument.findFirst({
+            where: { objectKey: existingRef.objectKey },
+            select: { id: true },
+          }),
+        ]);
         if (!exists) {
           return c.json(
             { error: `Berkas ${rule.label} tidak ditemukan di penyimpanan.` },
             400
+          );
+        }
+        if (alreadyLinked) {
+          return c.json(
+            { error: `Berkas ${rule.label} sudah digunakan pendaftaran lain.` },
+            409
           );
         }
         documentCreates.push({
@@ -286,6 +329,11 @@ registrationRoutes.post("/", async (c) => {
     const serialized = await serializeRegistrationWithSignedUrls(created);
     return c.json({ registration: serialized }, 201);
   } catch (error) {
+    if (newlyUploadedKeys.length > 0) {
+      await Promise.allSettled(
+        newlyUploadedKeys.map((key) => deleteSpmbFile(key))
+      );
+    }
     console.error("Failed to submit SPMB registration:", error);
     return c.json(
       { error: "Terjadi kesalahan saat menyimpan pendaftaran SPMB." },

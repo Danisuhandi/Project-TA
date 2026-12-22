@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, MessageCircle, Printer, Save, X } from "lucide-react";
 import type {
   AdminRegistrationDetail,
@@ -24,6 +24,7 @@ import {
 interface RegistrationDetailModalProps {
   detail: AdminRegistrationDetail | null;
   loading: boolean;
+  academicYear?: string;
   onClose: () => void;
   onSaved: (updated: AdminRegistrationDetail) => void;
 }
@@ -181,6 +182,7 @@ function RegistrationDetailContent({
 export function RegistrationDetailModal({
   detail,
   loading,
+  academicYear,
   onClose,
   onSaved,
 }: RegistrationDetailModalProps) {
@@ -189,9 +191,23 @@ export function RegistrationDetailModal({
     (doc) => doc.key === "pasFoto" && doc.signedUrl
   )?.signedUrl;
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[2px] sm:p-5">
-      <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[2px] sm:p-5"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+      >
         {/* Header Modal */}
         <div className="flex items-center justify-between gap-3 bg-[#003696] px-5 py-4 text-white">
           <div className="flex min-w-0 items-center gap-3">
@@ -218,7 +234,7 @@ export function RegistrationDetailModal({
               <>
                 <button
                   type="button"
-                  onClick={() => printRegistrationSheet(detail)}
+                  onClick={() => printRegistrationSheet(detail, academicYear)}
                   className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-white/15 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/25"
                 >
                   <Printer className="h-3.5 w-3.5" strokeWidth={2} />

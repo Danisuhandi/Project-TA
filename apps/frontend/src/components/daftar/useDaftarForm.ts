@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { UploadFieldKey } from "@spmb/shared";
+import type { UploadedObjectRef, UploadFieldKey } from "@spmb/shared";
 import {
   INITIAL_FORM_DATA,
   INITIAL_UPLOADS,
@@ -10,7 +10,7 @@ import {
   UPLOAD_FIELDS_META,
 } from "./data/daftar-constants";
 import {
-  buildRegistrationFormData,
+  buildRegistrationPayload,
   validateDaftarStep,
 } from "./daftar-validation";
 import type {
@@ -20,6 +20,19 @@ import type {
   UploadsMap,
 } from "./types";
 
+async function cleanupUploadedObjects(keys: string[]): Promise<void> {
+  if (keys.length === 0) return;
+  await Promise.allSettled(
+    keys.map((objectKey) =>
+      fetch("/api/uploads", {
+        method: "DELETE",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ objectKey }),
+      })
+    )
+  );
+}
+
 export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
   const [step, setStep] = useState<StepNumber>(1);
   const [maxReachedStep, setMaxReachedStep] = useState<StepNumber>(1);
@@ -28,6 +41,7 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [dragOverKey, setDragOverKey] = useState<UploadFieldKey | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRecord, setSubmittedRecord] =
     useState<SubmittedRegistration | null>(null);
@@ -112,6 +126,14 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
       return;
     }
 
+    if (file.size <= 0) {
+      setErrors((prev) => ({
+        ...prev,
+        [key]: "File tidak boleh kosong.",
+      }));
+      return;
+    }
+
     if (file.size > MAX_FILE_SIZE_BYTES) {
       setErrors((prev) => ({
         ...prev,
@@ -184,17 +206,75 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
     setIsSubmitting(true);
     setSubmitError(null);
 
+    // Unggah setiap berkas <= 2MB secara terpisah agar tidak pernah melewati batas payload 4.5MB Vercel
+    const filesToUpload = UPLOAD_FIELDS_META.filter(
+      (field) => uploads[field.key]?.file
+    );
+    const uploadedObjects: Partial<Record<UploadFieldKey, UploadedObjectRef>> =
+      {};
+    const uploadedKeys: string[] = [];
+
     try {
+      for (let i = 0; i < filesToUpload.length; i += 1) {
+        const field = filesToUpload[i];
+        const fileItem = uploads[field.key];
+        if (!fileItem?.file) continue;
+
+        setSubmitStatus(
+          `Mengunggah berkas (${i + 1}/${filesToUpload.length})...`
+        );
+
+        const body = new FormData();
+        body.append("fieldKey", field.key);
+        body.append("file", fileItem.file);
+
+        const uploadRes = await fetch("/api/uploads", {
+          method: "POST",
+          body,
+        });
+        const uploadData = (await uploadRes.json().catch(() => ({}))) as {
+          objectKey?: string;
+          fileName?: string;
+          contentType?: string;
+          fileSize?: number;
+          error?: string;
+        };
+
+        if (!uploadRes.ok || !uploadData.objectKey) {
+          await cleanupUploadedObjects(uploadedKeys);
+          setSubmitError(
+            uploadData.error ?? `Gagal mengunggah ${field.label}.`
+          );
+          scrollToFormTop();
+          return;
+        }
+
+        uploadedKeys.push(uploadData.objectKey);
+        uploadedObjects[field.key] = {
+          objectKey: uploadData.objectKey,
+          fileName: uploadData.fileName ?? fileItem.name,
+          contentType: uploadData.contentType ?? fileItem.type,
+          fileSize: uploadData.fileSize ?? fileItem.size,
+        };
+      }
+
+      setSubmitStatus("Menyimpan formulir...");
+
       const response = await fetch("/api/registrations", {
         method: "POST",
-        body: buildRegistrationFormData(formData, uploads),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          payload: buildRegistrationPayload(formData),
+          uploadedObjects,
+        }),
       });
-      const data = (await response.json()) as {
+      const data = (await response.json().catch(() => ({}))) as {
         registration?: SubmittedRegistration;
         error?: string;
       };
 
       if (!response.ok || !data.registration) {
+        await cleanupUploadedObjects(uploadedKeys);
         setSubmitError(
           data.error ?? "Gagal mengirim pendaftaran SPMB. Silakan coba lagi."
         );
@@ -222,12 +302,14 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
       setSubmittedRecord(data.registration);
       scrollToFormTop();
     } catch {
+      await cleanupUploadedObjects(uploadedKeys);
       setSubmitError(
         "Tidak dapat terhubung ke server. Periksa koneksi Anda dan coba lagi."
       );
       scrollToFormTop();
     } finally {
       setIsSubmitting(false);
+      setSubmitStatus(null);
     }
   };
 
@@ -249,6 +331,7 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
     setUploads(INITIAL_UPLOADS);
     setErrors({});
     setSubmitError(null);
+    setSubmitStatus(null);
     setStep(1);
     setMaxReachedStep(1);
     setSubmittedRecord(null);
@@ -265,6 +348,7 @@ export function useDaftarForm(formCardRef: RefObject<HTMLDivElement | null>) {
     dragOverKey,
     setDragOverKey,
     isSubmitting,
+    submitStatus,
     submitError,
     submittedRecord,
     copiedRegNumber,
