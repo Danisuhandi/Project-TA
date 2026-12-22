@@ -2,7 +2,7 @@
 
 import { Eye, Trash2 } from "lucide-react";
 import type { AdminRegistrationListItem } from "@spmb/shared";
-import { STATUS_BADGE_STYLE, STATUS_LABEL_SHORT } from "./admin-utils";
+import { STATUS_BADGE_STYLE, STATUS_LABEL_SHORT } from "../utils/admin-utils";
 
 interface RegistrationMobileListProps {
   items: AdminRegistrationListItem[];

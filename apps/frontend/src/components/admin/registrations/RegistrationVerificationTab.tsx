@@ -9,10 +9,13 @@ import {
   type RegistrationStatusCode,
   type UploadFieldKey,
 } from "@spmb/shared";
-import { AdminSelect, type AdminSelectOption } from "./AdminSelect";
-import { DOC_STATUS_OPTIONS } from "./admin-utils";
+import {
+  CustomSelect,
+  type CustomSelectOption,
+} from "@/components/ui/CustomSelect";
+import { DOC_STATUS_OPTIONS } from "../utils/admin-utils";
 
-const REGISTRATION_STATUS_OPTIONS: readonly AdminSelectOption<RegistrationStatusCode>[] =
+const REGISTRATION_STATUS_OPTIONS: readonly CustomSelectOption<RegistrationStatusCode>[] =
   [
     { value: "MENUNGGU_VERIFIKASI", label: "Menunggu Verifikasi" },
     { value: "PERLU_REVISI_BERKAS", label: "Perlu Revisi Berkas" },
@@ -158,7 +161,7 @@ export function RegistrationVerificationTab({
 
               {doc.objectKey ? (
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <AdminSelect
+                  <CustomSelect
                     size="sm"
                     value={review?.status ?? "MENUNGGU_CEK_ADMIN"}
                     options={DOC_STATUS_OPTIONS}
@@ -199,7 +202,7 @@ export function RegistrationVerificationTab({
           <label className="mb-1 block text-xs font-semibold text-slate-700">
             Status Pendaftaran
           </label>
-          <AdminSelect
+          <CustomSelect
             value={status}
             options={REGISTRATION_STATUS_OPTIONS}
             onChange={onStatusChange}

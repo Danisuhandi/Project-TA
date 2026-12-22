@@ -10,7 +10,7 @@ import {
   buildWhatsAppDraftMessage,
   formatWhatsAppLink,
   STATUS_BADGE_STYLE,
-} from "./admin-utils";
+} from "../utils/admin-utils";
 import { printRegistrationSheet } from "./print-registration";
 import {
   RegistrationParentTab,

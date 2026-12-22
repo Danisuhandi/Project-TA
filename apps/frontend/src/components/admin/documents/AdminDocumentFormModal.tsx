@@ -1,12 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FileText, Loader2, Trash2, Upload, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import {
   validateAcademicFile,
   type SerializedAcademicDocument,
 } from "@spmb/shared";
+import {
+  DocumentFileUploadBox,
+  type UploadedAcademicFileMeta,
+} from "./DocumentFileUploadBox";
 
 interface AdminDocumentFormModalProps {
   initial: SerializedAcademicDocument | null;
@@ -14,18 +18,8 @@ interface AdminDocumentFormModalProps {
   onSaved: (item: SerializedAcademicDocument, isNew: boolean) => void;
 }
 
-interface UploadedFileMeta {
-  objectKey: string;
-  fileName: string;
-  contentType: string;
-  fileSize: number;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
+const INPUT_CLASS =
+  "h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none";
 
 export function AdminDocumentFormModal({
   initial,
@@ -47,8 +41,11 @@ export function AdminDocumentFormModal({
     initial?.pageCountLabel ?? "1 Halaman"
   );
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? true);
-  const [fileMeta, setFileMeta] = useState<UploadedFileMeta | null>(
-    initial?.objectKey && initial.fileName && initial.contentType && initial.fileSize
+  const [fileMeta, setFileMeta] = useState<UploadedAcademicFileMeta | null>(
+    initial?.objectKey &&
+      initial.fileName &&
+      initial.contentType &&
+      initial.fileSize
       ? {
           objectKey: initial.objectKey,
           fileName: initial.fileName,
@@ -63,19 +60,22 @@ export function AdminDocumentFormModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [orphanKeys, setOrphanKeys] = useState<string[]>([]);
 
-  const cleanupTempFiles = useCallback(async (keys: string[]) => {
-    const tempOnly = keys.filter((key) => key !== initial?.objectKey);
-    if (tempOnly.length === 0) return;
-    await Promise.allSettled(
-      tempOnly.map((objectKey) =>
-        fetch("/api/admin/academic-documents/upload", {
-          method: "DELETE",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ objectKey }),
-        })
-      )
-    );
-  }, [initial]);
+  const cleanupTempFiles = useCallback(
+    async (keys: string[]) => {
+      const tempOnly = keys.filter((key) => key !== initial?.objectKey);
+      if (tempOnly.length === 0) return;
+      await Promise.allSettled(
+        tempOnly.map((objectKey) =>
+          fetch("/api/admin/academic-documents/upload", {
+            method: "DELETE",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ objectKey }),
+          })
+        )
+      );
+    },
+    [initial]
+  );
 
   const handleRequestClose = useCallback(() => {
     if (saving || uploading) return;
@@ -129,7 +129,9 @@ export function AdminDocumentFormModal({
         method: "POST",
         body: formData,
       });
-      const data = (await res.json()) as UploadedFileMeta & { error?: string };
+      const data = (await res.json()) as UploadedAcademicFileMeta & {
+        error?: string;
+      };
       if (!res.ok || !data.objectKey) {
         setErrorMsg(data.error ?? "Gagal mengunggah file.");
         return;
@@ -238,7 +240,7 @@ export function AdminDocumentFormModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Mis. Kalender Akademik Semester Ganjil & Genap"
-              className="h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -253,7 +255,7 @@ export function AdminDocumentFormModal({
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="Kalender Akademik"
-                className="h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
@@ -267,7 +269,7 @@ export function AdminDocumentFormModal({
                 value={academicYear}
                 onChange={(e) => setAcademicYear(e.target.value)}
                 placeholder="TA 2026/2027"
-                className="h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
@@ -283,7 +285,7 @@ export function AdminDocumentFormModal({
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
                 placeholder="Semester I & II"
-                className="h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
@@ -297,82 +299,25 @@ export function AdminDocumentFormModal({
                 value={pageCountLabel}
                 onChange={(e) => setPageCountLabel(e.target.value)}
                 placeholder="1 Halaman"
-                className="h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              File Lampiran (PDF, JPG, PNG, WEBP — maks. 10MB)
-            </label>
-
-            {fileMeta ? (
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <FileText className="h-4.5 w-4.5 shrink-0 text-[#003696]" />
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-900">
-                      {fileMeta.fileName}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      {formatBytes(fileMeta.fileSize)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <label className="inline-flex h-8 cursor-pointer items-center rounded-lg bg-white px-2.5 text-xs font-semibold text-[#003696] ring-1 ring-slate-200 hover:bg-blue-50">
-                    <span>{uploading ? "Mengunggah..." : "Ganti"}</span>
-                    <input
-                      type="file"
-                      accept=".pdf,image/jpeg,image/png,image/webp"
-                      onChange={handleFileChange}
-                      disabled={uploading}
-                      className="hidden"
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (
-                        fileMeta.objectKey &&
-                        fileMeta.objectKey !== initial?.objectKey
-                      ) {
-                        setOrphanKeys((prev) => [...prev, fileMeta.objectKey]);
-                      }
-                      setFileMeta(null);
-                    }}
-                    aria-label="Hapus lampiran"
-                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] px-4 py-6 text-center transition-colors hover:border-[#003696] hover:bg-blue-50/30">
-                {uploading ? (
-                  <Loader2 className="h-5 w-5 animate-spin text-[#003696]" />
-                ) : (
-                  <Upload className="h-5 w-5 text-[#003696]" />
-                )}
-                <span className="text-xs font-semibold text-slate-700">
-                  {uploading ? "Mengunggah file..." : "Pilih File PDF atau Gambar"}
-                </span>
-                <span className="text-[11px] text-slate-400">
-                  Opsional — bisa disimpan dulu dan diunggah nanti
-                </span>
-                <input
-                  type="file"
-                  accept=".pdf,image/jpeg,image/png,image/webp"
-                  onChange={handleFileChange}
-                  disabled={uploading}
-                  className="hidden"
-                />
-              </label>
-            )}
-          </div>
+          <DocumentFileUploadBox
+            fileMeta={fileMeta}
+            uploading={uploading}
+            onFileChange={handleFileChange}
+            onRemove={() => {
+              if (
+                fileMeta?.objectKey &&
+                fileMeta.objectKey !== initial?.objectKey
+              ) {
+                setOrphanKeys((prev) => [...prev, fileMeta.objectKey]);
+              }
+              setFileMeta(null);
+            }}
+          />
 
           <ToggleSwitch
             checked={isPublished}

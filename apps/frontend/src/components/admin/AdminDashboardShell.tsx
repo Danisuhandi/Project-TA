@@ -10,21 +10,23 @@ import type {
   StaffRole,
 } from "@spmb/shared";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { AdminDocumentsView } from "./AdminDocumentsView";
-import { AdminHeader } from "./AdminHeader";
-import { AdminOverviewView } from "./AdminOverviewView";
-import { AdminRegistrationsView } from "./AdminRegistrationsView";
-import { AdminSettingsView } from "./AdminSettingsView";
-import { AdminSidebar } from "./AdminSidebar";
+import { AdminDocumentsView } from "./documents/AdminDocumentsView";
+import { AdminHeader } from "./layout/AdminHeader";
+import { AdminSidebar } from "./layout/AdminSidebar";
+import { AdminOverviewView } from "./overview/AdminOverviewView";
+import { AdminRegistrationsView } from "./registrations/AdminRegistrationsView";
+import { AdminSettingsView } from "./settings/AdminSettingsView";
 import {
   exportRegistrationsToExcel,
   type AdminSectionKey,
-} from "./admin-utils";
-import { useAdminDashboardData } from "./useAdminDashboardData";
+} from "./utils/admin-utils";
+import { useAdminDashboardData } from "./hooks/useAdminDashboardData";
 
 const RegistrationDetailModal = dynamic(
   () =>
-    import("./RegistrationDetailModal").then((m) => m.RegistrationDetailModal),
+    import("./registrations/RegistrationDetailModal").then(
+      (m) => m.RegistrationDetailModal
+    ),
   { ssr: false }
 );
 

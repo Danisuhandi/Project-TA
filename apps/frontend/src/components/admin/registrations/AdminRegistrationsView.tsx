@@ -13,13 +13,16 @@ import type {
   AdminRegistrationListItem,
   RegistrationStatusCode,
 } from "@spmb/shared";
-import { AdminPageBanner } from "./AdminPageBanner";
-import { AdminSelect, type AdminSelectOption } from "./AdminSelect";
+import {
+  CustomSelect,
+  type CustomSelectOption,
+} from "@/components/ui/CustomSelect";
+import { AdminPageBanner } from "../layout/AdminPageBanner";
 import {
   STATUS_BADGE_STYLE,
   STATUS_LABEL_SHORT,
   type JalurFilter,
-} from "./admin-utils";
+} from "../utils/admin-utils";
 import { RegistrationMobileList } from "./RegistrationMobileList";
 
 const STATUS_FILTERS: readonly {
@@ -32,7 +35,7 @@ const STATUS_FILTERS: readonly {
   { value: "DITERIMA", label: "Diterima" },
 ];
 
-const JALUR_OPTIONS: readonly AdminSelectOption<JalurFilter>[] = [
+const JALUR_OPTIONS: readonly CustomSelectOption<JalurFilter>[] = [
   { value: "", label: "Semua Jalur" },
   { value: "baru", label: "Siswa Baru" },
   { value: "pindahan", label: "Siswa Pindahan" },
@@ -113,7 +116,7 @@ export function AdminRegistrationsView({
             />
           </div>
 
-          <AdminSelect
+          <CustomSelect
             value={jalurFilter}
             options={JALUR_OPTIONS}
             onChange={onJalurChange}

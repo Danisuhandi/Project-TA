@@ -5,7 +5,7 @@ import { ExternalLink, FileText, Pencil, Plus, Trash2 } from "lucide-react";
 import type { SerializedAcademicDocument } from "@spmb/shared";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AdminDocumentFormModal } from "./AdminDocumentFormModal";
-import { AdminPageBanner } from "./AdminPageBanner";
+import { AdminPageBanner } from "../layout/AdminPageBanner";
 
 interface AdminDocumentsViewProps {
   documents: SerializedAcademicDocument[];

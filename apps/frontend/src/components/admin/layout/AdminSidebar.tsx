@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import type { StaffRole } from "@spmb/shared";
 import { logoutAction } from "@/actions/auth";
-import type { AdminSectionKey } from "./admin-utils";
+import type { AdminSectionKey } from "../utils/admin-utils";
 
 interface AdminSidebarProps {
   activeSection: AdminSectionKey;

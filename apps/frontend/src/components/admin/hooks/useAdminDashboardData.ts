@@ -11,7 +11,7 @@ import {
   type SerializedAcademicDocument,
   type StaffAccountItem,
 } from "@spmb/shared";
-import type { JalurFilter } from "./admin-utils";
+import type { JalurFilter } from "../utils/admin-utils";
 
 const EMPTY_STATS: AdminOverviewStats = {
   total: 0,

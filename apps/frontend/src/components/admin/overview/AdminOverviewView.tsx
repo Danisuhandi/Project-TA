@@ -13,7 +13,7 @@ import type {
   PublicSiteSettings,
   RegistrationStatusCode,
 } from "@spmb/shared";
-import { AdminPageBanner } from "./AdminPageBanner";
+import { AdminPageBanner } from "../layout/AdminPageBanner";
 import { OverviewRecentTable } from "./OverviewRecentTable";
 
 interface AdminOverviewViewProps {
