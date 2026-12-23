@@ -10,15 +10,22 @@ import {
   getSpmbFileSignedUrl,
   uploadSpmbFile,
 } from "@spmb/storage";
-import { getSiteSettings } from "../lib/site-settings";
+import {
+  getSiteSettings,
+  isRegistrationAcceptingSubmissions,
+} from "../lib/site-settings";
 
 export const uploadRoutes = new Hono();
 
 uploadRoutes.post("/", async (c) => {
   try {
     const settings = await getSiteSettings();
-    if (!settings.registrationOpen) {
-      return c.json({ error: settings.registrationClosedMessage }, 403);
+    const admissionState = isRegistrationAcceptingSubmissions(settings);
+    if (!admissionState.open) {
+      return c.json(
+        { error: admissionState.reason ?? settings.registrationClosedMessage },
+        403
+      );
     }
 
     const formData = await c.req.formData();

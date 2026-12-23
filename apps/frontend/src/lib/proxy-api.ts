@@ -1,26 +1,26 @@
 import { NextResponse } from "next/server";
 import { getApiBaseUrl, getBackendAuthHeaders } from "@/lib/api-client";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rate-limit";
 
 function enforcePublicRateLimit(request: Request, pathname: string) {
   const ip = getClientIp(request);
   const method = request.method.toUpperCase();
 
   if (pathname.startsWith("/api/uploads")) {
-    return checkRateLimit("uploads", ip, 25, 10 * 60_000);
+    return checkRateLimitAsync("uploads", ip, 25, 10 * 60_000);
   }
   if (pathname.startsWith("/api/registrations") && method === "POST") {
-    return checkRateLimit("reg-submit", ip, 10, 10 * 60_000);
+    return checkRateLimitAsync("reg-submit", ip, 10, 10 * 60_000);
   }
   if (pathname.startsWith("/api/registrations") && method === "GET") {
-    return checkRateLimit("reg-lookup", ip, 30, 60_000);
+    return checkRateLimitAsync("reg-lookup", ip, 30, 60_000);
   }
-  return { allowed: true, retryAfterSec: 0 };
+  return Promise.resolve({ allowed: true, retryAfterSec: 0 });
 }
 
 async function forwardToBackend(request: Request): Promise<Response> {
   const incomingUrl = new URL(request.url);
-  const rate = enforcePublicRateLimit(request, incomingUrl.pathname);
+  const rate = await enforcePublicRateLimit(request, incomingUrl.pathname);
 
   if (!rate.allowed) {
     return NextResponse.json(

@@ -26,6 +26,25 @@ export function validateDaftarStep(
     }
     if (!formData.tanggalLahir) {
       nextErrors.tanggalLahir = "Tanggal lahir wajib diisi.";
+    } else {
+      const birthDate = new Date(`${formData.tanggalLahir}T00:00:00`);
+      const now = new Date();
+      if (Number.isNaN(birthDate.getTime()) || birthDate > now) {
+        nextErrors.tanggalLahir = "Tanggal lahir tidak valid.";
+      } else {
+        const refYear = now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear();
+        const julyFirst = new Date(refYear, 6, 1);
+        const ageMonths =
+          (julyFirst.getFullYear() - birthDate.getFullYear()) * 12 +
+          (julyFirst.getMonth() - birthDate.getMonth());
+        if (formData.jenisPendaftaran.startsWith("Siswa Baru") && ageMonths < 66) {
+          nextErrors.tanggalLahir =
+            "Usia minimal Kelas I SD adalah 5 tahun 6 bulan per 1 Juli (prioritas 6–7 tahun).";
+        } else if (ageMonths > 180) {
+          nextErrors.tanggalLahir =
+            "Usia melebihi rentang pendaftaran jenjang Sekolah Dasar.";
+        }
+      }
     }
     if (!formData.agama) {
       nextErrors.agama = "Pilih agama calon siswa.";

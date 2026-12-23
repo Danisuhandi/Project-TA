@@ -15,6 +15,7 @@
     "start:backend": "npm run start --workspace=@spmb/backend",
     "start:frontend": "npm run start --workspace=@spmb/frontend",
     "lint": "npm run lint --workspace=@spmb/frontend",
+    "test": "node --test tests/*.test.mjs",
     "db:generate": "npm run generate --workspace=@spmb/db",
     "db:push": "npm run push --workspace=@spmb/db",
     "db:seed": "npm run seed --workspace=@spmb/db"

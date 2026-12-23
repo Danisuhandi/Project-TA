@@ -9,7 +9,7 @@ import {
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { getApiBaseUrl, getBackendAuthHeaders } from "@/lib/api-client";
 import { SPMB_CHATBOT_SYSTEM_PROMPT } from "@/lib/chatbot-context";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimitAsync, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 30;
 
@@ -55,7 +55,7 @@ function getMessageTextLength(message: UIMessage): number {
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
-  const rate = checkRateLimit("chat", ip, 15, 60_000);
+  const rate = await checkRateLimitAsync("chat", ip, 15, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(
       {

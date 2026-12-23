@@ -5,7 +5,7 @@ import { AuthError } from "next-auth";
 import { loginSchema } from "@spmb/shared";
 import { signIn, signOut } from "@/lib/auth";
 import { verifyStaffCredentialsWithError } from "@/lib/api-client";
-import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
+import { checkRateLimitAsync, getClientIpFromHeaders } from "@/lib/rate-limit";
 import type { ActionResult } from "@/types";
 
 export async function loginAction(
@@ -24,13 +24,10 @@ export async function loginAction(
   const headerStore = await headers();
   const ip = getClientIpFromHeaders(headerStore);
 
-  const accountLimit = checkRateLimit(
-    "login-account",
-    `${ip}:${normalizedEmail}`,
-    8,
-    10 * 60_000
-  );
-  const ipLimit = checkRateLimit("login-ip", ip, 20, 10 * 60_000);
+  const [accountLimit, ipLimit] = await Promise.all([
+    checkRateLimitAsync("login-account", `${ip}:${normalizedEmail}`, 8, 10 * 60_000),
+    checkRateLimitAsync("login-ip", ip, 20, 10 * 60_000),
+  ]);
   if (!accountLimit.allowed || !ipLimit.allowed) {
     const waitMinutes = Math.max(
       1,

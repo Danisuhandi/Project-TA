@@ -1,6 +1,6 @@
 import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { STATUS_GUIDE_ITEMS } from "./data/demo-registrations";
+import { STATUS_GUIDE_ITEMS } from "./data/status-constants";
 
 function renderStatusGuideIcon(icon: "clock" | "alert" | "check") {
   if (icon === "clock") return <Clock className="h-5 w-5" strokeWidth={1.9} />;

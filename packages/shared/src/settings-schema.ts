@@ -7,6 +7,8 @@ export interface PublicSiteSettings {
   academicYear: string;
   registrationWave: string;
   registrationQuota: number;
+  acceptedCount?: number;
+  quotaFull?: boolean;
   registrationClosedMessage: string;
   announcementBannerEnabled: boolean;
   announcementBannerText: string;
@@ -21,6 +23,8 @@ export const DEFAULT_SITE_SETTINGS: PublicSiteSettings = {
   academicYear: "2027/2028",
   registrationWave: "Gelombang I",
   registrationQuota: 60,
+  acceptedCount: 0,
+  quotaFull: false,
   registrationClosedMessage:
     "Pendaftaran SPMB SD My Dolphin Christian School saat ini sedang ditutup. Silakan hubungi panitia melalui WhatsApp untuk informasi jadwal gelombang berikutnya.",
   announcementBannerEnabled: false,

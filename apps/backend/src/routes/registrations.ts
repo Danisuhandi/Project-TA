@@ -13,7 +13,32 @@ import {
 } from "@spmb/shared";
 import { deleteSpmbFile, spmbFileExists, uploadSpmbFile } from "@spmb/storage";
 import { serializeRegistrationWithSignedUrls } from "../lib/registration-serializer";
-import { getSiteSettings } from "../lib/site-settings";
+import {
+  getSiteSettings,
+  isRegistrationAcceptingSubmissions,
+} from "../lib/site-settings";
+
+function matchesVerificationFactor(
+  record: { tanggalLahir: string; noHpWhatsapp: string },
+  verifyParam: string
+): boolean {
+  const trimmed = verifyParam.trim();
+  if (!trimmed) return false;
+
+  // Match exact birth date (YYYY-MM-DD)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return record.tanggalLahir === trimmed;
+  }
+
+  // Match last 4 digits of registered WhatsApp number
+  const verifyDigits = trimmed.replace(/\D/g, "");
+  const phoneDigits = record.noHpWhatsapp.replace(/\D/g, "");
+  if (verifyDigits.length === 4 && phoneDigits.length >= 4) {
+    return phoneDigits.endsWith(verifyDigits);
+  }
+
+  return false;
+}
 
 export const registrationRoutes = new Hono();
 
@@ -57,11 +82,35 @@ registrationRoutes.get("/", async (c) => {
     }
 
     const rawQuery = c.req.query("q")?.trim() ?? "";
+    const verifyParam = c.req.query("verify")?.trim() ?? "";
     if (!rawQuery || rawQuery.length < 3) {
       return c.json(
         {
           error:
             "Masukkan minimal 3 karakter (No. Registrasi, Nama Lengkap, atau No. WhatsApp).",
+        },
+        400
+      );
+    }
+
+    if (!verifyParam) {
+      return c.json(
+        {
+          error:
+            "Masukkan 4 digit terakhir nomor WhatsApp atau Tanggal Lahir (YYYY-MM-DD) untuk verifikasi.",
+        },
+        400
+      );
+    }
+
+    const isValidVerifyFormat =
+      /^\d{4}-\d{2}-\d{2}$/.test(verifyParam) ||
+      verifyParam.replace(/\D/g, "").length === 4;
+    if (!isValidVerifyFormat) {
+      return c.json(
+        {
+          error:
+            "Format verifikasi tidak valid. Gunakan 4 digit terakhir nomor WhatsApp atau Tanggal Lahir.",
         },
         400
       );
@@ -75,6 +124,9 @@ registrationRoutes.get("/", async (c) => {
     });
 
     if (exact) {
+      if (!matchesVerificationFactor(exact, verifyParam)) {
+        return c.json({ registration: null }, 404);
+      }
       return c.json({
         registration: await serializeRegistrationWithSignedUrls(exact),
       });
@@ -101,11 +153,16 @@ registrationRoutes.get("/", async (c) => {
       return c.json({ registration: null }, 404);
     }
 
-    const matched = await prisma.registration.findFirst({
+    const candidates = await prisma.registration.findMany({
       where: { OR: orFilters },
       include: { documents: true },
       orderBy: { createdAt: "desc" },
+      take: 10,
     });
+
+    const matched = candidates.find((rec) =>
+      matchesVerificationFactor(rec, verifyParam)
+    );
 
     if (!matched) {
       return c.json({ registration: null }, 404);
@@ -128,8 +185,12 @@ registrationRoutes.post("/", async (c) => {
 
   try {
     const settings = await getSiteSettings();
-    if (!settings.registrationOpen) {
-      return c.json({ error: settings.registrationClosedMessage }, 403);
+    const admissionState = isRegistrationAcceptingSubmissions(settings);
+    if (!admissionState.open) {
+      return c.json(
+        { error: admissionState.reason ?? settings.registrationClosedMessage },
+        403
+      );
     }
 
     const contentTypeHeader = c.req.header("content-type") ?? "";

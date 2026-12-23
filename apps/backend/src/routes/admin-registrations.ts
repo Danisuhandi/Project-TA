@@ -10,7 +10,10 @@ import {
   serializeAdminDetail,
   serializeAdminListItem,
 } from "../lib/admin-serializer";
-import { recordAuditLog } from "../lib/site-settings";
+import {
+  invalidateSiteSettingsCache,
+  recordAuditLog,
+} from "../lib/site-settings";
 
 export const adminRegistrationRoutes = new Hono();
 
@@ -235,6 +238,8 @@ adminRegistrationRoutes.patch("/registrations/:id", async (c) => {
       });
     });
 
+    invalidateSiteSettingsCache();
+
     await recordAuditLog({
       actorEmail: c.req.header("x-staff-email"),
       action: "VERIFY_REGISTRATION",
@@ -266,6 +271,8 @@ adminRegistrationRoutes.delete("/registrations/:id", async (c) => {
     await Promise.allSettled(
       existing.documents.map((doc) => deleteSpmbFile(doc.objectKey))
     );
+
+    invalidateSiteSettingsCache();
 
     await recordAuditLog({
       actorEmail: c.req.header("x-staff-email"),

@@ -5,7 +5,7 @@ import type {
   SerializedRegistration,
   UploadFieldKey,
 } from "@spmb/shared";
-import { DOCUMENT_META } from "./data/demo-registrations";
+import { DOCUMENT_META } from "./data/status-constants";
 
 export interface RawLocalRegistration {
   registrationNumber?: string;
@@ -13,6 +13,7 @@ export interface RawLocalRegistration {
   status?: string;
   jenisPendaftaran?: string;
   namaLengkap?: string;
+  tanggalLahir?: string;
   sekolahAsal?: string;
   namaAyah?: string;
   namaIbu?: string;
@@ -61,6 +62,7 @@ export function normalizeLocalRecord(
     jenisPendaftaran:
       item.jenisPendaftaran?.trim() || "Siswa Baru (Kelas I SD)",
     namaLengkap: item.namaLengkap?.trim() || "Calon Siswa",
+    tanggalLahir: item.tanggalLahir?.trim() || undefined,
     sekolahAsal: item.sekolahAsal?.trim() || "-",
     parentName: parentParts.length > 0 ? parentParts.join(" / ") : "-",
     whatsapp: item.noHpWhatsapp?.trim() || "-",

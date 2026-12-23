@@ -11,15 +11,13 @@ import {
   DocumentFileUploadBox,
   type UploadedAcademicFileMeta,
 } from "./DocumentFileUploadBox";
+import { DocumentMetadataFields } from "./DocumentMetadataFields";
 
 interface AdminDocumentFormModalProps {
   initial: SerializedAcademicDocument | null;
   onClose: () => void;
   onSaved: (item: SerializedAcademicDocument, isNew: boolean) => void;
 }
-
-const INPUT_CLASS =
-  "h-10 w-full rounded-xl bg-[#F5F7FB] px-3.5 text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#003696]/20 focus:outline-none";
 
 export function AdminDocumentFormModal({
   initial,
@@ -229,80 +227,18 @@ export function AdminDocumentFormModal({
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Judul Dokumen / Informasi
-            </label>
-            <input
-              type="text"
-              required
-              minLength={3}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Mis. Kalender Akademik Semester Ganjil & Genap"
-              className={INPUT_CLASS}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Kategori
-              </label>
-              <input
-                type="text"
-                required
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                placeholder="Kalender Akademik"
-                className={INPUT_CLASS}
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Tahun Ajaran
-              </label>
-              <input
-                type="text"
-                required
-                value={academicYear}
-                onChange={(e) => setAcademicYear(e.target.value)}
-                placeholder="TA 2026/2027"
-                className={INPUT_CLASS}
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Semester / Periode
-              </label>
-              <input
-                type="text"
-                required
-                value={semester}
-                onChange={(e) => setSemester(e.target.value)}
-                placeholder="Semester I & II"
-                className={INPUT_CLASS}
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Keterangan Halaman
-              </label>
-              <input
-                type="text"
-                required
-                value={pageCountLabel}
-                onChange={(e) => setPageCountLabel(e.target.value)}
-                placeholder="1 Halaman"
-                className={INPUT_CLASS}
-              />
-            </div>
-          </div>
+          <DocumentMetadataFields
+            title={title}
+            category={category}
+            academicYear={academicYear}
+            semester={semester}
+            pageCountLabel={pageCountLabel}
+            onTitleChange={setTitle}
+            onCategoryChange={setCategory}
+            onAcademicYearChange={setAcademicYear}
+            onSemesterChange={setSemester}
+            onPageCountLabelChange={setPageCountLabel}
+          />
 
           <DocumentFileUploadBox
             fileMeta={fileMeta}

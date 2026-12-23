@@ -145,14 +145,16 @@ export function AdminOverviewView({
               type="button"
               onClick={onOpenSettings}
               className={`inline-flex h-9 cursor-pointer items-center rounded-lg px-3 text-xs font-semibold transition-colors ${
-                settings.registrationOpen
+                settings.registrationOpen && !settings.quotaFull
                   ? "bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30"
                   : "bg-rose-500/25 text-rose-100 hover:bg-rose-500/35"
               }`}
             >
-              {settings.registrationOpen
-                ? "Pendaftaran Dibuka"
-                : "Pendaftaran Ditutup"}
+              {!settings.registrationOpen
+                ? "Pendaftaran Ditutup"
+                : settings.quotaFull
+                  ? `Kuota Penuh (${stats.diterima}/${settings.registrationQuota})`
+                  : "Pendaftaran Dibuka"}
             </button>
             <button
               type="button"

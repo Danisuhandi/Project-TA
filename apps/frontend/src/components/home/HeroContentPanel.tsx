@@ -7,23 +7,29 @@ import { useSiteSettings } from "@/lib/use-site-settings";
 export function HeroContentPanel() {
   const { settings } = useSiteSettings();
 
+  const isEffectivelyOpen = settings.registrationOpen && !settings.quotaFull;
+
   return (
     <div className="relative z-30 flex flex-col justify-center px-4 pt-3 pb-10 text-white sm:px-8 sm:pt-4 sm:pb-12 lg:col-span-5 lg:py-24 lg:pr-10 lg:pl-4 xl:pr-14">
       {/* Eyebrow Status */}
       <div className="inline-flex w-fit items-center gap-2 text-xs font-semibold tracking-wide text-sky-100 sm:text-sm">
         <span className="relative flex h-2 w-2">
-          {settings.registrationOpen ? (
+          {isEffectivelyOpen ? (
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-200 opacity-80" />
           ) : null}
           <span
             className={`relative inline-flex h-2 w-2 rounded-full ${
-              settings.registrationOpen ? "bg-white" : "bg-amber-300"
+              isEffectivelyOpen ? "bg-white" : "bg-amber-300"
             }`}
           />
         </span>
         <span>
           SPMB TA {settings.academicYear}{" "}
-          {settings.registrationOpen ? "Dibuka" : "Ditutup"}
+          {isEffectivelyOpen
+            ? "Dibuka"
+            : settings.quotaFull
+              ? "Kuota Penuh"
+              : "Ditutup"}
         </span>
       </div>
 
@@ -55,9 +61,7 @@ export function HeroContentPanel() {
       <div className="mt-6 flex items-center sm:mt-8">
         <Link
           href={
-            settings.registrationOpen
-              ? "/spmb?tab=daftar"
-              : "/spmb?tab=alur-syarat"
+            isEffectivelyOpen ? "/spmb?tab=daftar" : "/spmb?tab=alur-syarat"
           }
           className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold whitespace-nowrap text-[#003696] shadow-[0_12px_30px_-8px_rgba(0,22,68,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-50 active:scale-[0.98] sm:w-auto sm:px-8"
         >
@@ -66,7 +70,7 @@ export function HeroContentPanel() {
             strokeWidth={2.25}
           />
           <span>
-            {settings.registrationOpen
+            {isEffectivelyOpen
               ? "Daftar SPMB Sekarang"
               : "Lihat Alur & Syarat"}
           </span>

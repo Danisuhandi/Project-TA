@@ -9,7 +9,7 @@ import type {
 } from "@spmb/shared";
 import { PageSectionHeader } from "@/components/shared/PageSectionHeader";
 import { useSiteSettings } from "@/lib/use-site-settings";
-import { STORAGE_KEY } from "./data/demo-registrations";
+import { STORAGE_KEY } from "./data/status-constants";
 import {
   normalizeLocalRecord,
   type RawLocalRegistration,
@@ -37,6 +37,8 @@ export function CekStatusSection({
     []
   );
   const [query, setQuery] = useState("");
+  const [verifyCode, setVerifyCode] = useState("");
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
   const [lastSearchedQuery, setLastSearchedQuery] = useState("");
@@ -71,52 +73,69 @@ export function CekStatusSection({
 
   const allRecords: SerializedRegistration[] = localRecords;
 
-  const executeSearch = async (rawTerm: string) => {
+  const executeSearch = async (rawTerm: string, rawVerify: string) => {
     const trimmed = rawTerm.trim();
+    const verifyTrimmed = rawVerify.trim();
     if (!trimmed) {
-      setHasSearched(false);
-      setResult(null);
-      setLastSearchedQuery("");
+      setSearchError("Masukkan Nomor Registrasi, Nama Siswa, atau Nomor WhatsApp.");
+      return;
+    }
+    if (!verifyTrimmed) {
+      setSearchError(
+        "Masukkan 4 digit terakhir nomor WhatsApp atau Tanggal Lahir (YYYY-MM-DD)."
+      );
       return;
     }
 
+    setSearchError(null);
     setIsSearching(true);
     setCopiedRegNo(false);
 
     let matched: SerializedRegistration | null = null;
 
     try {
-      const response = await fetch(
-        `/api/registrations?q=${encodeURIComponent(trimmed)}`
-      );
+      const params = new URLSearchParams({
+        q: trimmed,
+        verify: verifyTrimmed,
+      });
+      const response = await fetch(`/api/registrations?${params.toString()}`);
       if (response.ok) {
         const data = (await response.json()) as {
           registration?: SerializedRegistration | null;
         };
         if (data.registration) matched = data.registration;
+      } else if (response.status === 400) {
+        const errData = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        setSearchError(errData.error ?? "Format pencarian tidak valid.");
+        setIsSearching(false);
+        return;
       }
     } catch {
-      // Fallback to local/demo records
+      // Fallback to local records only when offline
     }
 
     if (!matched) {
       const lowerTerm = trimmed.toLowerCase();
-      const digitsTerm = trimmed.replace(/\D/g, "");
+      const verifyDigits = verifyTrimmed.replace(/\D/g, "");
 
       matched =
-        allRecords.find(
-          (rec) => rec.registrationNumber.toLowerCase() === lowerTerm
-        ) ??
         allRecords.find((rec) => {
-          if (rec.registrationNumber.toLowerCase().includes(lowerTerm)) return true;
-          if (rec.namaLengkap.toLowerCase().includes(lowerTerm)) return true;
-          if (digitsTerm.length >= 4) {
-            const recDigits = rec.whatsapp.replace(/\D/g, "");
-            if (recDigits && recDigits.includes(digitsTerm)) return true;
+          const matchesQuery =
+            rec.registrationNumber.toLowerCase() === lowerTerm ||
+            rec.namaLengkap.toLowerCase().includes(lowerTerm);
+          if (!matchesQuery) return false;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(verifyTrimmed)) {
+            return rec.tanggalLahir === verifyTrimmed;
           }
-          return false;
-        }) ??
-        null;
+          const recDigits = rec.whatsapp.replace(/\D/g, "");
+          return (
+            verifyDigits.length === 4 &&
+            recDigits.length >= 4 &&
+            recDigits.endsWith(verifyDigits)
+          );
+        }) ?? null;
     }
 
     setLastSearchedQuery(trimmed);
@@ -127,16 +146,24 @@ export function CekStatusSection({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    void executeSearch(query);
+    void executeSearch(query, verifyCode);
   };
 
-  const handleQuickPick = (regNo: string) => {
-    setQuery(regNo);
-    void executeSearch(regNo);
+  const handleQuickPick = (rec: SerializedRegistration) => {
+    const phoneDigits = rec.whatsapp.replace(/\D/g, "");
+    const autoVerify =
+      phoneDigits.length >= 4
+        ? phoneDigits.slice(-4)
+        : (rec.tanggalLahir ?? "");
+    setQuery(rec.registrationNumber);
+    setVerifyCode(autoVerify);
+    void executeSearch(rec.registrationNumber, autoVerify);
   };
 
   const handleClearSearch = () => {
     setQuery("");
+    setVerifyCode("");
+    setSearchError(null);
     setHasSearched(false);
     setResult(null);
     setLastSearchedQuery("");
@@ -208,12 +235,19 @@ export function CekStatusSection({
           <StatusSearchCard
             embedded={embedded}
             query={query}
+            verifyCode={verifyCode}
             isSearching={isSearching}
-            hasSearched={hasSearched}
-            activeRegNo={result?.registrationNumber}
+            searchError={searchError}
             latestLocalRecord={localRecords[0] ?? null}
             searchInputRef={searchInputRef}
-            onQueryChange={setQuery}
+            onQueryChange={(val) => {
+              setQuery(val);
+              if (searchError) setSearchError(null);
+            }}
+            onVerifyChange={(val) => {
+              setVerifyCode(val);
+              if (searchError) setSearchError(null);
+            }}
             onSubmit={handleSubmit}
             onQuickPick={handleQuickPick}
             onClear={handleClearSearch}

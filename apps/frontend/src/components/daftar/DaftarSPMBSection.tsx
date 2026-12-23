@@ -43,6 +43,14 @@ export function DaftarSPMBSection({
     `Halo Panitia SPMB SD My Dolphin Christian School, saya ingin menanyakan informasi pendaftaran TA ${settings.academicYear}.`
   )}`;
 
+  const isEffectivelyClosed = !settings.registrationOpen || Boolean(settings.quotaFull);
+  const closedHeading = settings.quotaFull
+    ? "Kuota Pendaftaran Telah Terpenuhi"
+    : "Pendaftaran SPMB Sedang Ditutup";
+  const closedBody = settings.quotaFull
+    ? `Kuota penerimaan TA ${settings.academicYear} (${settings.registrationQuota} siswa) telah terpenuhi. Silakan hubungi panitia melalui WhatsApp untuk informasi jadwal gelombang berikutnya.`
+    : settings.registrationClosedMessage;
+
   const closedCard = (
     <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-xs sm:p-10">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#003696]/10 text-[#003696]">
@@ -52,10 +60,10 @@ export function DaftarSPMBSection({
         SPMB TA {settings.academicYear} · {settings.registrationWave}
       </p>
       <h2 className="mt-1.5 text-lg font-extrabold text-slate-900 sm:text-xl">
-        Pendaftaran SPMB Sedang Ditutup
+        {closedHeading}
       </h2>
       <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
-        {settings.registrationClosedMessage}
+        {closedBody}
       </p>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -98,7 +106,7 @@ export function DaftarSPMBSection({
 
       <div ref={formCardRef} />
 
-      {!settings.registrationOpen ? (
+      {isEffectivelyClosed ? (
         closedCard
       ) : form.submittedRecord ? (
         <DaftarSuccessCard
